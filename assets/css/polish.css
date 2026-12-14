@@ -235,27 +235,14 @@ html[dir="rtl"] .read-bar{transform-origin:right center}
 }
 
 /* ---------- 6. the logo tile as a mark ----------
-   The arrow glyph is replaced by his initials, set in the theme gradient.
-   Two switches, so the four combinations are all reachable:
-   <html data-wordmark="off">  hides the "IK" wordmark next to the tile,
-                               the professional title stays underneath
-   <html data-brand="fill">    initials in white on the gradient tile
-                               (default is the gradient set in the letters) */
+   The arrow glyph is gone. The tile carries his initials in white on the theme
+   gradient, and the header wordmark next to it is gone too, so the tile is the
+   brand and the professional title sits underneath it. */
 .brand-mark{
-  background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 86%,var(--brand) 14%),var(--surface-2));
-  border:1px solid color-mix(in srgb,var(--brand) 24%,var(--line));
-  box-shadow:0 6px 18px -8px color-mix(in srgb,var(--brand) 45%,transparent);
-}
-.brand-mark .ik{
-  font-weight:800;font-size:.95rem;line-height:1;letter-spacing:-.02em;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-}
-html[data-wordmark="off"] .brand-name{display:none}
-html[data-brand="fill"] .brand-mark{
   background:var(--grad);border-color:transparent;
   box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 40%,transparent);
 }
-html[data-brand="fill"] .brand-mark .ik{
-  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+.brand-mark .ik{
+  font-weight:800;font-size:.95rem;line-height:1;letter-spacing:-.02em;
   color:#fff;-webkit-text-fill-color:#fff;
 }
