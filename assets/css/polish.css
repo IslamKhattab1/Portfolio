@@ -1,7 +1,7 @@
 /* Islam Khattab — polish layer.
    Loaded after style.css on every page. Three things only:
    1) an icon for each tool chip / tool tag,
-   2) flowing lines behind the hero with a slow continuous drift,
+   2) soft drifting glows behind the hero (no grid, no lines),
    3) the about page cards given the same treatment as the home cards.
    No layout, copy or number changes. */
 
@@ -22,14 +22,14 @@
   --i-reports:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E");
 }
 .chip[data-tool],.tool-tag[data-tool]{
-  display:inline-flex;align-items:center;gap:6px;
+  display:inline-flex;align-items:center;gap:.45em;
 }
 .chip[data-tool]::before,.tool-tag[data-tool]::before{
-  content:"";flex:none;width:15px;height:15px;background:currentColor;
+  content:"";flex:none;width:.92em;height:.92em;background:currentColor;
   -webkit-mask:var(--ti) center/contain no-repeat;mask:var(--ti) center/contain no-repeat;
-  opacity:.85;
+  opacity:.9;position:relative;top:0;
 }
-.tool-tag[data-tool]::before{width:13px;height:13px}
+.tool-tag[data-tool]::before{width:.92em;height:.92em}
 .chip[data-tool="excel"],.tool-tag[data-tool="excel"]{--ti:var(--i-excel)}
 .chip[data-tool="powerquery"],.tool-tag[data-tool="powerquery"]{--ti:var(--i-powerquery)}
 .chip[data-tool="powerpivot"],.tool-tag[data-tool="powerpivot"]{--ti:var(--i-powerpivot)}
@@ -42,45 +42,40 @@
 .chip[data-tool="data"],.tool-tag[data-tool="data"]{--ti:var(--i-data)}
 .chip[data-tool="reports"],.tool-tag[data-tool="reports"]{--ti:var(--i-reports)}
 .chip[data-tool]:hover::before{opacity:1}
-.facts .chip[data-tool]{gap:5px}
-.facts .chip[data-tool]::before{width:13px;height:13px}
+.facts .chip[data-tool]{gap:.45em}
+.facts .chip[data-tool]::before{width:.92em;height:.92em}
 
-/* ---------- 2. flowing lines instead of the squares ---------- */
-:root{
-  --flow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 620' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M-80 300C160 220 360 400 640 310S1040 170 1300 260'/%3E%3Cpath d='M-80 430C180 330 340 500 620 400S1020 250 1300 340'/%3E%3Cpath d='M-80 505C200 405 380 565 680 465S1060 325 1300 412'/%3E%3Cpath d='M-80 575C240 495 420 635 720 535S1080 415 1300 485'/%3E%3C/g%3E%3C/svg%3E");
-}
+/* ---------- 2. soft glows instead of the squares ---------- */
 .hero-grid{display:none!important}
-.hero-bg::after{
-  content:"";position:absolute;inset:-14% -26%;pointer-events:none;
-  background:linear-gradient(102deg,transparent 0%,color-mix(in srgb,var(--brand) 60%,transparent) 26%,color-mix(in srgb,var(--brand-2) 50%,transparent) 58%,transparent 100%);
-  -webkit-mask-image:var(--flow);mask-image:var(--flow);
-  -webkit-mask-size:100% 100%;mask-size:100% 100%;
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-  opacity:.5;
-  animation:flowdrift 38s ease-in-out infinite alternate;
-  will-change:transform;
-}
-html[data-theme="dark"] .hero-bg::after{opacity:.38}
-@keyframes flowdrift{
-  0%{transform:translate3d(-2%,1.6%,0) scale(1.02)}
-  100%{transform:translate3d(2.4%,-1.6%,0) scale(1.07)}
-}
 
+/* The three hero glows are already soft radial gradients. They now drift on a
+   long, slow loop and sit a little fainter in light mode, a little stronger in
+   dark, so the hero has life without any hard shapes. */
+/* fade the glow into the next section so the hero edge is not a straight cut */
+.hero-bg{
+  -webkit-mask-image:linear-gradient(to bottom,#000 68%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 68%,transparent 100%);
+}
+.blob{opacity:.38}
+.blob-1{animation-duration:58s}
+.blob-2{animation-duration:66s}
+.blob-3{animation-duration:74s}
+html[data-theme="dark"] .blob{opacity:.46}
 /* ---------- 3. about cards, same treatment as the home cards ---------- */
 .facts{
   border:0;background:none;box-shadow:none;overflow:visible;gap:12px;padding:0;
 }
 .facts>div{
   position:relative;display:grid;gap:4px;overflow:hidden;
-  padding:18px 20px 16px 54px;
+  padding:18px 20px 16px;
   border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);
   box-shadow:var(--shadow-sm);
   transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
 }
-html[dir="rtl"] .facts>div{padding:18px 54px 16px 20px}
-.facts>div::before{
-  content:"";position:absolute;top:19px;inset-inline-start:20px;width:22px;height:22px;
-  background:var(--brand-ink);
+.facts dt{display:flex;align-items:center;gap:.55em}
+.facts>div::before{content:none}
+.facts dt::before{
+  content:"";flex:none;width:1.15em;height:1.15em;background:var(--brand-ink);
   -webkit-mask:var(--fi) center/contain no-repeat;mask:var(--fi) center/contain no-repeat;
 }
 .facts>div::after{
@@ -116,5 +111,5 @@ html[dir="rtl"] .facts>div{padding:18px 54px 16px 20px}
 .why-card:hover .why-ico{transform:rotate(-6deg) scale(1.08);background:color-mix(in srgb,var(--brand) 20%,transparent)}
 
 @media (prefers-reduced-motion:reduce){
-  .hero-bg::after{animation:none}
+  .blob{animation:none}
 }
