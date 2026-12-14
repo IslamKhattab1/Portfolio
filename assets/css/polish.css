@@ -1,0 +1,120 @@
+/* Islam Khattab — polish layer.
+   Loaded after style.css on every page. Three things only:
+   1) an icon for each tool chip / tool tag,
+   2) flowing lines behind the hero with a slow continuous drift,
+   3) the about page cards given the same treatment as the home cards.
+   No layout, copy or number changes. */
+
+/* ---------- 1. tool icons ---------- */
+:root{
+  --i-globe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M3.5 12h17M12 3.5a14 14 0 0 1 0 17M12 3.5a14 14 0 0 0 0 17'/%3E%3C/svg%3E");
+  --i-pin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.6'/%3E%3C/svg%3E");
+  --i-excel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='2.5'/%3E%3Cpath d='M4 10h16M10 4v16M13.5 13l4 4M17.5 13l-4 4'/%3E%3C/svg%3E");
+  --i-powerquery:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18l-7 8v6l-4 2v-8z'/%3E%3C/svg%3E");
+  --i-powerpivot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.4-5.7'/%3E%3Cpath d='M20 4.5V10h-5.5'/%3E%3C/svg%3E");
+  --i-powerbi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V10M12 20V4M19 20v-7'/%3E%3C/svg%3E");
+  --i-dax:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 5h10l-6 7 6 7H7'/%3E%3C/svg%3E");
+  --i-looker:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 18l5-6 4 3 7-9'/%3E%3Ccircle cx='4' cy='18' r='1.4'/%3E%3C/svg%3E");
+  --i-sheets:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='2.5'/%3E%3Cpath d='M4 10h16M4 15h16M10 4v16'/%3E%3C/svg%3E");
+  --i-sql:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='6' rx='7' ry='3'/%3E%3Cpath d='M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6'/%3E%3Cpath d='M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3'/%3E%3C/svg%3E");
+  --i-analysis:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v16h16'/%3E%3Cpath d='M8 15l4-5 3 3 4-6'/%3E%3C/svg%3E");
+  --i-data:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='6' rx='7' ry='3'/%3E%3Cpath d='M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6'/%3E%3C/svg%3E");
+  --i-reports:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E");
+}
+.chip[data-tool],.tool-tag[data-tool]{
+  display:inline-flex;align-items:center;gap:6px;
+}
+.chip[data-tool]::before,.tool-tag[data-tool]::before{
+  content:"";flex:none;width:15px;height:15px;background:currentColor;
+  -webkit-mask:var(--ti) center/contain no-repeat;mask:var(--ti) center/contain no-repeat;
+  opacity:.85;
+}
+.tool-tag[data-tool]::before{width:13px;height:13px}
+.chip[data-tool="excel"],.tool-tag[data-tool="excel"]{--ti:var(--i-excel)}
+.chip[data-tool="powerquery"],.tool-tag[data-tool="powerquery"]{--ti:var(--i-powerquery)}
+.chip[data-tool="powerpivot"],.tool-tag[data-tool="powerpivot"]{--ti:var(--i-powerpivot)}
+.chip[data-tool="powerbi"],.tool-tag[data-tool="powerbi"]{--ti:var(--i-powerbi)}
+.chip[data-tool="dax"],.tool-tag[data-tool="dax"]{--ti:var(--i-dax)}
+.chip[data-tool="looker"],.tool-tag[data-tool="looker"]{--ti:var(--i-looker)}
+.chip[data-tool="sheets"],.tool-tag[data-tool="sheets"]{--ti:var(--i-sheets)}
+.chip[data-tool="sql"],.tool-tag[data-tool="sql"]{--ti:var(--i-sql)}
+.chip[data-tool="analysis"],.tool-tag[data-tool="analysis"]{--ti:var(--i-analysis)}
+.chip[data-tool="data"],.tool-tag[data-tool="data"]{--ti:var(--i-data)}
+.chip[data-tool="reports"],.tool-tag[data-tool="reports"]{--ti:var(--i-reports)}
+.chip[data-tool]:hover::before{opacity:1}
+.facts .chip[data-tool]{gap:5px}
+.facts .chip[data-tool]::before{width:13px;height:13px}
+
+/* ---------- 2. flowing lines instead of the squares ---------- */
+:root{
+  --flow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 620' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M-80 300C160 220 360 400 640 310S1040 170 1300 260'/%3E%3Cpath d='M-80 430C180 330 340 500 620 400S1020 250 1300 340'/%3E%3Cpath d='M-80 505C200 405 380 565 680 465S1060 325 1300 412'/%3E%3Cpath d='M-80 575C240 495 420 635 720 535S1080 415 1300 485'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-grid{display:none!important}
+.hero-bg::after{
+  content:"";position:absolute;inset:-14% -26%;pointer-events:none;
+  background:linear-gradient(102deg,transparent 0%,color-mix(in srgb,var(--brand) 60%,transparent) 26%,color-mix(in srgb,var(--brand-2) 50%,transparent) 58%,transparent 100%);
+  -webkit-mask-image:var(--flow);mask-image:var(--flow);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  opacity:.5;
+  animation:flowdrift 38s ease-in-out infinite alternate;
+  will-change:transform;
+}
+html[data-theme="dark"] .hero-bg::after{opacity:.38}
+@keyframes flowdrift{
+  0%{transform:translate3d(-2%,1.6%,0) scale(1.02)}
+  100%{transform:translate3d(2.4%,-1.6%,0) scale(1.07)}
+}
+
+/* ---------- 3. about cards, same treatment as the home cards ---------- */
+.facts{
+  border:0;background:none;box-shadow:none;overflow:visible;gap:12px;padding:0;
+}
+.facts>div{
+  position:relative;display:grid;gap:4px;overflow:hidden;
+  padding:18px 20px 16px 54px;
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);
+  box-shadow:var(--shadow-sm);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
+}
+html[dir="rtl"] .facts>div{padding:18px 54px 16px 20px}
+.facts>div::before{
+  content:"";position:absolute;top:19px;inset-inline-start:20px;width:22px;height:22px;
+  background:var(--brand-ink);
+  -webkit-mask:var(--fi) center/contain no-repeat;mask:var(--fi) center/contain no-repeat;
+}
+.facts>div::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .35s var(--ease);pointer-events:none;
+}
+.facts>div:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:transparent}
+.facts>div:hover::after{opacity:1}
+.facts>div:nth-child(1){--fi:var(--i-analysis)}
+.facts>div:nth-child(2){--fi:var(--i-sheets)}
+.facts>div:nth-child(3){--fi:var(--i-globe)}
+.facts>div:nth-child(4){--fi:var(--i-pin)}
+.facts>div:nth-child(5){--fi:var(--i-reports)}
+.facts>div:last-child{border-bottom:1px solid var(--line)}
+.facts dd.dd-chips{margin-top:6px}
+
+.why-card{
+  position:relative;overflow:hidden;border-radius:var(--r-lg);
+  background:var(--surface);box-shadow:var(--shadow-sm);
+  transition:border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.why-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .35s var(--ease);pointer-events:none;
+}
+.why-card:hover{box-shadow:var(--shadow);border-color:transparent}
+.why-card:hover::after{opacity:1}
+.why-ico{width:44px;height:44px;border-radius:13px;transition:transform .45s var(--ease),background .3s var(--ease)}
+.why-card:hover .why-ico{transform:rotate(-6deg) scale(1.08);background:color-mix(in srgb,var(--brand) 20%,transparent)}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-bg::after{animation:none}
+}
