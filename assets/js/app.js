@@ -42,6 +42,9 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
     });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
+    });
     var langBtn = document.querySelector('[data-lang-toggle]');
     if (langBtn) {
       langBtn.textContent = t('ui.lang');

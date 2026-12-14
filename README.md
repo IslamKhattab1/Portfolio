@@ -25,3 +25,10 @@ A static site: four pages, Arabic and English, light and dark, mobile-first. No 
 - All copy: `assets/js/i18n.js` (every string, both languages).
 - Data: `assets/js/data.js` (contact details, countries, reviews, projects).
 - Colours and type: CSS custom properties at the top of `assets/css/style.css`.
+
+## Photos
+- `assets/img/islam-khattab-hero.webp` / `.jpg` (560×560) — the hero portrait on `index.html`.
+- `assets/img/islam-khattab-about.webp` / `.jpg` (400×400) — the smaller portrait on `about.html`.
+- Each one is a `<picture>`: WebP first, JPEG fallback. `width`/`height` match the file so the box is reserved before the image paints.
+- The frame (teal-to-blue ring, radius, shadow) is the `.portrait` class in `style.css`; the image itself is unchanged, so a new headshot can be dropped in at the same sizes.
+- Alt text lives in `i18n.js` as `img.heroAlt` and `img.aboutAlt`, applied through `data-i18n-alt`.

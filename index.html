@@ -44,7 +44,7 @@
   <div class="hero-grid" aria-hidden="true"></div>
   <canvas id="particles" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
-    <div>
+    <div class="hero-copy">
       <span class="eyebrow" data-i18n="hero.eyebrow">محلل بيانات مستقل</span>
       <h1><span data-i18n="hero.h1a">أحوّل بياناتك إلى </span><span class="grad" data-i18n="hero.h1grad">لوحة معلومات</span><span data-i18n="hero.h1b"> تتخذ منها قرارك</span></h1>
       <p class="hero-lead" data-i18n="hero.lead">أبني لوحات معلومات تفاعلية في Excel وPower BI وLooker&nbsp;Studio، وأرتّب بياناتك قبل البناء حتى تصل إلى مؤشرات واضحة يمكن الاعتماد عليها.</p>
@@ -53,26 +53,34 @@
         <a class="btn btn-ghost" href="contact.html"><span data-i18n="hero.cta2">ابدأ مشروعك</span></a>
       </div>
     </div>
-    <aside class="hero-card" aria-label="عينة لوحة معلومات">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="kpis">
-        <div class="kpi"><span data-i18n="hero.kpi1">الإيراد الشهري</span><b>1.24M</b></div>
-        <div class="kpi"><span data-i18n="hero.kpi2">نسبة التحصيل</span><b>92%</b></div>
-        <div class="kpi"><span data-i18n="hero.kpi3">الوحدات المشغولة</span><b>568</b></div>
-        <div class="kpi"><span data-i18n="hero.kpi4">المتأخرات</span><b>6.8%</b></div>
-      </div>
-      <div class="spark">
-        <svg viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
-            <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb" stop-opacity=".28"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient>
-          </defs>
-          <path class="ar" d="M2 60 L40 52 L78 56 L116 40 L154 44 L192 28 L230 32 L268 16 L298 20 L298 74 L2 74 Z"/>
-          <path class="ln" d="M2 60 L40 52 L78 56 L116 40 L154 44 L192 28 L230 32 L268 16 L298 20"/>
-        </svg>
-      </div>
-      <p class="muted" style="font-size:.78rem;margin-top:10px" data-i18n="hero.cardNote">لوحة تحليل المبيعات والتحصيل — عينة</p>
-    </aside>
+    <div class="hero-visual">
+      <figure class="portrait hero-portrait">
+        <picture>
+          <source srcset="assets/img/islam-khattab-hero.webp" type="image/webp">
+          <img src="assets/img/islam-khattab-hero.jpg" width="560" height="560" alt="صورة شخصية لإسلام خطاب، محلل بيانات مستقل" data-i18n-alt="img.heroAlt" loading="eager" fetchpriority="high" decoding="async">
+        </picture>
+      </figure>
+      <aside class="hero-card" aria-label="عينة لوحة معلومات">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="kpis">
+          <div class="kpi"><span data-i18n="hero.kpi1">الإيراد الشهري</span><b>1.24M</b></div>
+          <div class="kpi"><span data-i18n="hero.kpi2">نسبة التحصيل</span><b>92%</b></div>
+          <div class="kpi"><span data-i18n="hero.kpi3">الوحدات المشغولة</span><b>568</b></div>
+          <div class="kpi"><span data-i18n="hero.kpi4">المتأخرات</span><b>6.8%</b></div>
+        </div>
+        <div class="spark">
+          <svg viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+              <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb" stop-opacity=".28"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path class="ar" d="M2 60 L40 52 L78 56 L116 40 L154 44 L192 28 L230 32 L268 16 L298 20 L298 74 L2 74 Z"/>
+            <path class="ln" d="M2 60 L40 52 L78 56 L116 40 L154 44 L192 28 L230 32 L268 16 L298 20"/>
+          </svg>
+        </div>
+        <p class="muted" style="font-size:.78rem;margin-top:10px" data-i18n="hero.cardNote">لوحة تحليل المبيعات والتحصيل — عينة</p>
+      </aside>
+    </div>
   </div>
 </section>
 

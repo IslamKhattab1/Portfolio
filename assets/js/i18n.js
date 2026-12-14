@@ -33,6 +33,7 @@ window.SITE_I18N = {
   'hero.kpi3': { ar: 'الوحدات المشغولة', en: 'Units occupied' },
   'hero.kpi4': { ar: 'المتأخرات', en: 'Overdue' },
   'hero.cardNote': { ar: 'لوحة تحليل المبيعات والتحصيل — عينة', en: 'Sales & collection analysis dashboard — sample' },
+  'img.heroAlt': { ar: 'صورة شخصية لإسلام خطاب، محلل بيانات مستقل', en: 'Headshot of Islam Khattab, freelance data analyst' },
 
   'services.label': { ar: 'الخدمات', en: 'Services' },
   'services.title': { ar: 'ثلاث خدمات، حسب الأداة التي تعمل عليها شركتك', en: 'Three services, depending on the tool your team already uses' },
@@ -100,6 +101,7 @@ window.SITE_I18N = {
   'a.f4v': { ar: 'ملف قابل للتعديل مع شرح قصير', en: 'An editable file with a short walkthrough' },
   'a.f5': { ar: 'الخبرة', en: 'Experience' },
   'a.f5v': { ar: 'أكثر من 415 مشروعًا لعملاء في 13 دولة منذ 2022', en: 'Over 415 projects for clients in 13 countries since 2022' },
+  'img.aboutAlt': { ar: 'صورة شخصية لإسلام خطاب، محلل بيانات مستقل مقيم في القاهرة', en: 'Headshot of Islam Khattab, a freelance data analyst based in Cairo' },
 
   'c.eyebrow': { ar: 'ابدأ هنا', en: 'Start here' },
   'c.title': { ar: 'تواصل', en: 'Contact' },
