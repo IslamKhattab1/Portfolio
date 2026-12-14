@@ -26,7 +26,7 @@ window.SITE_REVIEWS = [
     service: { ar: 'لوحة إكسيل تفاعلية', en: 'Excel dashboard' },
     text: {
       ar: 'الصراحة عمل رائع واحترافي، تم انجاز المطلوب وأكثر من هذا أبدع من عنده، والصراحة انا استغربت من الوقت القياسي والسرعة التي استلمت فيها المشروع وأيضا عملنا Meeting على ZOOM لمناقشة العمل. جزاك الله خيرا على عملك و احترافيتك واتمنى العمل مستقبلا على مشاريع اخرى إنشاء الله.',
-      en: 'Honestly, excellent and professional work. He delivered what was asked and went beyond it, and I was surprised by the standard turnaround and the speed at which I received the project. We also had a Zoom meeting to discuss the work. May God reward you for your work and professionalism, and I hope to work on other projects in the future, God willing.'
+      en: 'Honestly, excellent and professional work. He delivered what was asked and went beyond it, and I was surprised by the record time and the speed at which I received the project. We also had a Zoom meeting to discuss the work. May God reward you for your work and professionalism, and I hope to work on other projects in the future, God willing.'
     }
   },
   {

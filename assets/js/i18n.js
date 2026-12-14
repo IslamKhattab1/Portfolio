@@ -17,17 +17,17 @@ window.SITE_I18N = {
   'hero.h1a': { ar: 'أحوّل بياناتك إلى ', en: 'I turn your data into ' },
   'hero.h1grad': { ar: 'تقارير ولوحات معلومات', en: 'reports and dashboards' },
   'hero.h1b': { ar: ' تساعدك على قرار أفضل', en: ' that help you decide better' },
-  'hero.lead': {
-    ar: 'أساعد الشركات وأصحاب الأعمال على تحويل البيانات المتفرقة إلى تقارير ولوحات معلومات تفاعلية توضّح الأداء وتكشف الفرص. أعمل على بيانات الشركات منذ سبتمبر 2022، وأبدأ من ملفك الحالي، وأرتّب البيانات قبل البناء، وأنتهي بملف تستطيع تحديثه بنفسك.',
-    en: 'I help companies and business owners turn scattered data into interactive reports and dashboards that show how the business is doing and where the opportunities are. I have worked on business data since September 2022: I start from the file you already have, model the data before building anything, and hand back a file you can update yourself.'
-  },
+  'hero.lead': { ar: 'أعمل على بيانات الشركات منذ سبتمبر 2022: أرتّب ملفك الحالي، وأبني لوحة أو تقريرًا يوصل الفكرة بسرعة، وأنتهي بملف تستطيع تحديثه بنفسك.', en: 'Working on business data since September 2022: I tidy the file you already have, build a dashboard or report that gets to the point, and hand it back so you can update it yourself.' },
   'hero.cta1': { ar: 'استكشف أعمالي', en: 'Explore my work' },
   'hero.cta2': { ar: 'ناقش مشروعك', en: 'Discuss your project' },
   'hero.kpi1': { ar: 'الإيراد الشهري', en: 'Monthly revenue' },
   'hero.kpi2': { ar: 'نسبة التحصيل', en: 'Collection rate' },
   'hero.kpi3': { ar: 'الوحدات المشغولة', en: 'Units occupied' },
   'hero.kpi4': { ar: 'المتأخرات', en: 'Overdue' },
-  'hero.cardNote': { ar: 'لوحة تحليل المبيعات والتحصيل — عينة', en: 'Sales & collection analysis dashboard — sample' },
+  'hero.cardNote': { ar: 'مقتطف من لوحة التحصيل والمالية — Excel', en: 'A crop from the collections dashboard — Excel' },
+  'hero.shotAlt': { ar: 'مقتطف من لوحة التحصيل والمالية: منحنى التحصيل الشهري', en: 'A crop of the collections dashboard: monthly collections line chart' },
+  'svc5.title': { ar: 'التقارير والتحليل', en: 'Reporting and analysis' },
+  'svc5.body': { ar: 'تقارير دورية وتحليل أداء المبيعات والتحصيل والموارد البشرية، بلغة تُقرأ قبل الاجتماع.', en: 'Regular reports and performance analysis across sales, collections and HR, written to be read before the meeting.' },
   'img.heroAlt': { ar: 'صورة شخصية لإسلام خطاب، محلل بيانات مستقل', en: 'Headshot of Islam Khattab, freelance data analyst' },
 
   'intro.label': { ar: 'نبذة سريعة', en: 'At a glance' },
@@ -49,7 +49,7 @@ window.SITE_I18N = {
   'stats.src': { ar: 'المصدر: سجل مشاريعي وتقييمات العملاء.', en: 'Source: my own project log and client reviews.' },
 
   'svc.label': { ar: 'الخدمات', en: 'Services' },
-  'svc.title': { ar: 'أربع خدمات أساسية', en: 'Four core services' },
+  'svc.title': { ar: 'خمس خدمات أساسية', en: 'Five core services' },
   'svc.lead': { ar: 'كل خدمة تنتهي بملف قابل للتعديل تستطيع تحديثه بنفسك، لا صورة ثابتة.', en: 'Every service ends with an editable file you can update yourself, not a flat image.' },
   'svc.more': { ar: 'تفاصيل الخدمة', en: 'Service details' },
   'svc1.title': { ar: 'لوحات Excel التفاعلية', en: 'Interactive Excel dashboards' },
@@ -223,7 +223,7 @@ window.SITE_I18N = {
   /* --- v3: services + projects pages --- */
   'k.eyebrow': { ar: 'الأعمال', en: 'Projects' },
   'k.title': { ar: 'الأعمال', en: 'Projects' },
-  'k.lead': { ar: 'خمس لوحات معلومات، كل واحدة كدراسة حالة: ما تتابعه، والبيانات التي تبدأ منها، والأدوات المستخدمة، والقرارات التي تدعمها. أسماء العملاء غير مذكورة.', en: 'Five dashboards, each as a case study: what it tracks, the data it starts from, the tools used and the decisions it supports. Client names are not disclosed.' },
+  'k.lead': { ar: 'خمس لوحات معلومات، كل واحدة كدراسة حالة: ما تتابعه، والبيانات التي تبدأ منها، والأدوات المستخدمة، والقرارات التي تدعمها.', en: 'Five dashboards, each as a case study: what it tracks, the data it starts from, the tools used and the decisions it supports.' },
   'k.fin': { ar: 'المالية', en: 'Finance' },
   'k.sales': { ar: 'المبيعات', en: 'Sales' },
   'k.pm': { ar: 'إدارة المشاريع', en: 'Project management' },
@@ -275,6 +275,10 @@ window.SITE_I18N = {
   'feat2.d': { ar: 'الإيراد وترتيب المستشارين وحالة السداد وقنوات الإعلان في شاشة واحدة.', en: 'Revenue, consultant rankings, payment status and ad channels in one view.' },
   'feat3.t': { ar: 'لوحة الإشغال وإدارة العقارات', en: 'Occupancy and property management dashboard' },
   'feat3.d': { ar: 'نسب الإشغال وإيرادات الإيجار وأداء العقود لمجمع سكني يضم 640 وحدة.', en: 'Occupancy rates, rental revenue and contract performance for a 640-unit compound.' },
+  'testi.more': { ar: 'عرض كل التقييمات', en: 'Show all reviews' },
+  'testi.less': { ar: 'عرض أقل', en: 'Show fewer' },
+  'lb.label': { ar: 'عرض الصورة بالحجم الكامل', en: 'View the full-size image' },
+  'lb.close': { ar: 'إغلاق', en: 'Close' },
   'f.note': { ar: 'تقارير ولوحات معلومات — إسلام خطاب', en: 'Reports and dashboards — Islam Khattab' },
   'f.rights': { ar: 'جميع الحقوق محفوظة', en: 'All rights reserved' }
 };

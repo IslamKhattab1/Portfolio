@@ -13,9 +13,12 @@
     contact: { ar: 'تواصل — إسلام خطاب', en: 'Contact — Islam Khattab' }
   };
 
-  var lang = params.get('lang') || localStorage.getItem('pf-lang') || 'ar';
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } }
+
+  var lang = params.get('lang') || lsGet('pf-lang') || 'ar';
   if (lang !== 'ar' && lang !== 'en') lang = 'ar';
-  var theme = params.get('theme') || localStorage.getItem('pf-theme') ||
+  var theme = params.get('theme') || lsGet('pf-theme') ||
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
   function t(key) {
@@ -35,7 +38,7 @@
     lang = next;
     root.setAttribute('lang', lang === 'ar' ? 'ar' : 'en');
     root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    localStorage.setItem('pf-lang', lang);
+    lsSet('pf-lang', lang);
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = t(el.getAttribute('data-i18n'));
       if (v) el.textContent = v;
@@ -62,7 +65,7 @@
   }
 
   applyTheme(theme);
-  if (theme === 'dark') localStorage.setItem('pf-theme', 'dark');
+  if (theme === 'dark') lsSet('pf-theme', 'dark');
 
   /* ---------- stars ---------- */
   function starRow(rating) {
@@ -403,7 +406,7 @@
     var themeBtn = document.querySelector('[data-theme-toggle]');
     if (themeBtn) themeBtn.addEventListener('click', function () {
       applyTheme(theme === 'dark' ? 'light' : 'dark');
-      localStorage.setItem('pf-theme', theme);
+      lsSet('pf-theme', theme);
     });
     var langBtn = document.querySelector('[data-lang-toggle]');
     if (langBtn) langBtn.addEventListener('click', function () { applyLang(lang === 'ar' ? 'en' : 'ar'); });
@@ -431,4 +434,76 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+/* Lightbox for dashboard screenshots, the reviews toggle, and a reveal safety net. */
+(function () {
+  'use strict';
+
+  /* ---- lightbox ---- */
+  var lb = document.getElementById('lightbox');
+  if (lb) {
+    var lbImg = lb.querySelector('img');
+    var lbClose = lb.querySelector('.lb-close');
+    var lastFocus = null;
+
+    function open(src, alt) {
+      lbImg.src = src;
+      lbImg.alt = alt || '';
+      lb.hidden = false;
+      document.body.classList.add('lb-open');
+      lastFocus = document.activeElement;
+      if (lbClose) lbClose.focus();
+    }
+    function close() {
+      if (lb.hidden) return;
+      lb.hidden = true;
+      lbImg.removeAttribute('src');
+      document.body.classList.remove('lb-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.addEventListener('click', function (e) {
+      var img = e.target.closest ? e.target.closest('.case-shot img, .fshot img') : null;
+      if (img && !e.target.closest('.lightbox')) {
+        e.preventDefault();
+        var full = img.currentSrc || img.src;
+        var webp = full.replace('/projects/', '/projects/webp/').replace(/\.(jpg|jpeg)$/i, '-1200.webp');
+        open(webp, img.alt);
+        return;
+      }
+      if (e.target === lb || (e.target.closest && e.target.closest('.lb-close'))) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+    lbImg.addEventListener('error', function () {
+      if (lbImg.dataset.fallback) return;
+      lbImg.dataset.fallback = '1';
+      lbImg.src = lbImg.src.replace('/projects/webp/', '/projects/').replace(/-1200\.webp$/, '.jpg');
+    });
+  }
+
+  /* ---- reviews: three on phones, then "show all" ---- */
+  var grid = document.getElementById('review-host');
+  var toggle = document.getElementById('reviews-toggle');
+  if (grid && toggle) {
+    toggle.addEventListener('click', function () {
+      var open = grid.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var key = open ? 'testi.less' : 'testi.more';
+      var entry = window.SITE_I18N && window.SITE_I18N[key];
+      var label = toggle.querySelector('[data-i18n]');
+      if (entry && label) {
+        var lang = document.documentElement.getAttribute('lang') || 'ar';
+        label.textContent = entry[lang] || entry.ar;
+      }
+      if (!open) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  /* ---- if the observer never fires, show everything ---- */
+  setTimeout(function () {
+    var hidden = document.querySelectorAll('.reveal:not(.in)');
+    for (var i = 0; i < hidden.length; i++) hidden[i].classList.add('in');
+  }, 2600);
 })();
