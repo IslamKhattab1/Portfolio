@@ -386,11 +386,20 @@ html[dir="rtl"] .card:hover .card-more svg{transform:scaleX(-1) translateX(3px)}
 
 /* ---------- v3: FAQ ---------- */
 .sep{unicode-bidi:isolate;margin-inline-end:.25em}
-.faq{max-width:820px;margin-inline:auto}
-.faq-list{display:grid;gap:14px;margin:0}
-.faq-item{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow-sm);padding:18px clamp(16px,2.4vw,22px)}
-.faq-item dt{font-weight:700;font-size:1.02rem;line-height:1.5}
-.faq-item dd{margin:8px 0 0;color:var(--muted);font-size:.96rem;line-height:1.75}
+.faq{display:grid;gap:12px;max-width:820px;margin-inline:auto}
+.faq details{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow-sm);overflow:hidden;transition:border-color .3s var(--ease)}
+.faq details[open]{border-color:color-mix(in srgb,var(--brand) 34%,var(--line))}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px clamp(16px,2.4vw,22px);font-weight:700;font-size:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";margin-inline-start:auto;flex:none;width:9px;height:9px;border-inline-end:2px solid var(--muted);border-block-end:2px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease),border-color .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(-135deg);border-color:var(--brand)}
+.faq summary:hover{color:var(--brand-ink)}
+.faq summary:focus-visible{outline:2px solid var(--brand);outline-offset:-3px;border-radius:var(--r)}
+.faq .faq-a{padding:0 clamp(16px,2.4vw,22px) 18px;color:var(--muted);font-size:.96rem}
+.faq .faq-a p{margin:0}
+.faq .faq-a ul{margin:0;padding-inline-start:1.15em;display:grid;gap:7px;list-style:disc}
+.faq .faq-a li{padding-inline-start:.1em}
+.faq .faq-a li::marker{color:var(--brand)}
 
 /* ---------- v3: services page blocks ---------- */
 .svc-list{display:grid;gap:clamp(18px,2.6vw,26px)}

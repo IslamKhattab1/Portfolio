@@ -29,7 +29,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d9488'/%3E%3Cpath d='M8 21l5-6 4 3 7-9' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=10">
+<link rel="stylesheet" href="assets/css/style.css?v=11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -351,24 +351,28 @@
       <h2 data-i18n="faq.title">أسئلة تُسأل قبل البدء</h2>
     </div>
     <div class="faq reveal">
-      <dl class="faq-list">
-      <div class="faq-item">
-        <dt data-i18n="faq1.q">كم يستغرق المشروع؟</dt>
-        <dd data-i18n="faq1.a">المدة تعتمد على حجم البيانات وعدد المؤشرات المطلوبة. أحدّد لك تقديرًا واضحًا بعد مراجعة ملفك، ولا أبدأ التنفيذ قبل الاتفاق على النطاق.</dd>
-      </div>
-      <div class="faq-item">
-        <dt data-i18n="faq2.q">ما الذي أحتاجه منك للبدء؟</dt>
-        <dd data-i18n="faq2.a">ملف البيانات كما هو، والقرار الذي تريد أن تخدمه اللوحة، والمؤشرات المهمة لك، والموعد الذي تحتاج التسليم قبله.</dd>
-      </div>
-      <div class="faq-item">
-        <dt data-i18n="faq3.q">هل أستطيع تحديث اللوحة بنفسي؟</dt>
-        <dd data-i18n="faq3.a">نعم. التسليم ملف قابل للتعديل مع شرح قصير لطريقة التحديث، وتستطيع إضافة بيانات جديدة دون إعادة بناء اللوحة.</dd>
-      </div>
-      <div class="faq-item">
-        <dt data-i18n="faq4.q">ما الأدوات التي تعمل بها؟</dt>
-        <dd data-i18n="faq4.a"><bdi>Excel</bdi> مع <bdi>Power Query</bdi><span class="sep">،</span> <bdi>Power Pivot</bdi><span class="sep">،</span> <bdi>Power BI</bdi> مع <bdi>DAX</bdi><span class="sep">،</span> <bdi>Looker Studio</bdi><span class="sep">،</span> <bdi>Google Sheets</bdi><span class="sep">،</span> <bdi>SQL</bdi> بمستوى أساسي.</dd>
-      </div>
-      </dl>
+      <details>
+        <summary data-i18n="faq1.q">كم يستغرق المشروع؟</summary>
+        <div class="faq-a"><p data-i18n="faq1.a">المدة تعتمد على حجم البيانات وعدد المؤشرات المطلوبة. أحدّد لك تقديرًا واضحًا بعد مراجعة ملفك، ولا أبدأ التنفيذ قبل الاتفاق على النطاق.</p></div>
+      </details>
+      <details>
+        <summary data-i18n="faq2.q">ما الذي أحتاجه منك للبدء؟</summary>
+        <div class="faq-a">
+          <ul>
+            <li data-i18n="faq2.a1">ملف البيانات كما هو، دون ترتيب مسبق.</li>
+            <li data-i18n="faq2.a2">القرار الذي تريد أن تخدمه اللوحة، والمؤشرات المهمة لك.</li>
+            <li data-i18n="faq2.a3">الموعد الذي تحتاج التسليم قبله.</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary data-i18n="faq3.q">هل أستطيع تحديث اللوحة بنفسي؟</summary>
+        <div class="faq-a"><p data-i18n="faq3.a">نعم. التسليم ملف قابل للتعديل مع شرح قصير لطريقة التحديث، وتستطيع إضافة بيانات جديدة دون إعادة بناء اللوحة.</p></div>
+      </details>
+      <details>
+        <summary data-i18n="faq4.q">ما الأدوات التي تعمل بها؟</summary>
+        <div class="faq-a"><p data-i18n="faq4.a"><bdi>Excel</bdi> مع <bdi>Power Query</bdi><span class="sep">،</span> <bdi>Power Pivot</bdi><span class="sep">،</span> <bdi>Power BI</bdi> مع <bdi>DAX</bdi><span class="sep">،</span> <bdi>Looker Studio</bdi><span class="sep">،</span> <bdi>Google Sheets</bdi><span class="sep">،</span> <bdi>SQL</bdi> بمستوى أساسي.</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -405,9 +409,9 @@
     <p class="foot-note"><span data-i18n="f.rights">جميع الحقوق محفوظة</span> © <span id="year">2026</span></p>
   </div>
 </footer>
-<script src="assets/js/i18n.js?v=10"></script>
-<script src="assets/js/data.js?v=10"></script>
-<script src="assets/js/app.js?v=10"></script>
+<script src="assets/js/i18n.js?v=11"></script>
+<script src="assets/js/data.js?v=11"></script>
+<script src="assets/js/app.js?v=11"></script>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة بالحجم الكامل" data-i18n-aria="lb.label">
   <button class="lb-close" type="button" aria-label="إغلاق" data-i18n-aria="lb.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <img alt="">
