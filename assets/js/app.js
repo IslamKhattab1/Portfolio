@@ -20,9 +20,8 @@
      query string is allowed to flip a page into the other language. */
   var lang = root.getAttribute('data-lang');
   if (lang !== 'ar' && lang !== 'en') lang = 'ar';
-  /* The glass theme is dark-first: the deep backdrop is what makes the neon read.
-     A stored choice or ?theme=light still wins, so the toggle keeps working. */
-  var theme = params.get('theme') || lsGet('pf-theme') || 'dark';
+  var theme = params.get('theme') || lsGet('pf-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
   function t(key) {
     var e = window.SITE_I18N[key];
@@ -35,7 +34,7 @@
     if (next === 'dark') root.setAttribute('data-theme', 'dark');
     else root.removeAttribute('data-theme');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#05060f' : '#eaf0fb');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#070c16' : '#f5f7fb');
   }
   /* A string may mark a Latin run with U+2068/U+2069 so it never mixes with the
      surrounding Arabic. Each marked run becomes a real <bdi> element. */
@@ -360,7 +359,7 @@
     }
     function color() {
       var dark = root.getAttribute('data-theme') === 'dark';
-      return dark ? '34,211,238' : '8,145,178';
+      return dark ? '96,165,250' : '13,148,136';
     }
     function frame() {
       ctx.clearRect(0, 0, w, h);
