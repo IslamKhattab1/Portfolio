@@ -16,7 +16,9 @@
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } }
 
-  var lang = params.get('lang') || root.getAttribute('data-lang') || lsGet('pf-lang') || 'ar';
+  /* The page's own URL decides the language. Nothing stored or passed in the
+     query string is allowed to flip a page into the other language. */
+  var lang = root.getAttribute('data-lang');
   if (lang !== 'ar' && lang !== 'en') lang = 'ar';
   var theme = params.get('theme') || lsGet('pf-theme') ||
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -38,7 +40,6 @@
     lang = next;
     root.setAttribute('lang', lang === 'ar' ? 'ar' : 'en');
     root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    lsSet('pf-lang', lang);
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
       var entry = window.SITE_I18N[key];
@@ -52,12 +53,6 @@
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
       el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
     });
-    var langBtn = document.querySelector('[data-lang-toggle]');
-    if (langBtn) {
-      langBtn.textContent = t('ui.lang');
-      langBtn.setAttribute('aria-label', t('ui.langAria'));
-      langBtn.setAttribute('lang', lang === 'ar' ? 'en' : 'ar');
-    }
     var page = document.body.getAttribute('data-page') || 'home';
     if (TITLES[page]) document.title = TITLES[page][lang];
     renderCountries();
@@ -411,8 +406,6 @@
       applyTheme(theme === 'dark' ? 'light' : 'dark');
       lsSet('pf-theme', theme);
     });
-    var langBtn = document.querySelector('[data-lang-toggle]');
-    if (langBtn) langBtn.addEventListener('click', function () { applyLang(lang === 'ar' ? 'en' : 'ar'); });
     // mark current page
     var here = (location.pathname.split('/').pop() || 'index.html');
     document.querySelectorAll('.nav a').forEach(function (a) {
