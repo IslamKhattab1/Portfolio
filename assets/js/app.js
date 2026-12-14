@@ -359,7 +359,7 @@
     }
     function color() {
       var dark = root.getAttribute('data-theme') === 'dark';
-      return dark ? '96,165,250' : '13,148,136';
+      return dark ? '200,247,81' : '61,107,18';
     }
     function frame() {
       ctx.clearRect(0, 0, w, h);

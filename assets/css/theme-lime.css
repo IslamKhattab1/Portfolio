@@ -1,0 +1,232 @@
+/* Islam Khattab — technical lime theme layer.
+   Loads after style.css and only re-dresses it: tokens, flat surfaces, hairline rules.
+   Nothing here changes layout, copy, numbers or images.
+
+   Direction: near-black base, lime as the single strongest accent, cyan-teal as the
+   secondary, 1px hairline borders, flat panels with no glow, one lime word per headline. */
+
+/* ---------- palette ---------- */
+:root{
+  --lime:#c8f751;
+  --bg:#f7f8f6; --bg-soft:#f1f3ef; --surface:#ffffff; --surface-2:#fafbf9;
+  --text:#12161a; --muted:#5b635f; --line:#e2e5df; --line-soft:#eceee9;
+  --brand:#6f9c00; --brand-2:#0e7490; --brand-ink:#4e7500; --accent:#6f9c00;
+  --grad:#6f9c00;
+  --ring:0 0 0 3px rgba(111,156,0,.28);
+  --shadow-sm:none; --shadow:none;
+  --shadow-lg:0 18px 40px -22px rgba(18,22,26,.45);
+  --r-sm:8px; --r:12px; --r-lg:14px; --r-xl:18px;
+}
+html[data-theme="dark"]{
+  --bg:#08090a; --bg-soft:#0b0d0f; --surface:#101315; --surface-2:#0d1012;
+  --text:#f2f5ef; --muted:#9aa29c; --line:#21262a; --line-soft:#171b1e;
+  --brand:#c8f751; --brand-2:#35c8e0; --brand-ink:#c8f751; --accent:#c8f751;
+  --grad:#c8f751;
+  --ring:0 0 0 3px rgba(200,247,81,.3);
+  --shadow-sm:none; --shadow:none;
+  --shadow-lg:0 22px 50px -26px rgba(0,0,0,.9);
+}
+
+/* ---------- backdrop: no orbs, just a hairline grid and a faint light behind the portrait ---------- */
+.hero-bg .blob{opacity:.1;filter:blur(96px)}
+html[data-theme="dark"] .hero-bg .blob{opacity:.14}
+.hero-grid{
+  opacity:.5;
+  background-image:
+    linear-gradient(color-mix(in srgb,var(--brand) 9%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--brand) 9%,transparent) 1px,transparent 1px);
+  background-size:64px 64px;
+}
+#particles{opacity:.32}
+html[data-theme="dark"] #particles{opacity:.4}
+
+/* ---------- flat panels, hairline edges, no glow ---------- */
+.card,.step,.stat-card,.tcard,.fcard,.pcard,.contact-card,.contact-action,.svc-block,
+.faq details,.facts,.why-card,.case-item,.hero-card,.kpi,.spark,.pending,.portrait,
+.chip,.chip-country,.icon-btn,.btn-ghost,.case-shot,.pshot,.fshot,.hero-shot-link,
+.svc-num,.card .tool-tag,.ptags span,.fmeta span,.case-tags span,.stat-badge{
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.card,.step,.stat-card,.tcard,.fcard,.pcard,.contact-card,.contact-action,.svc-block,
+.faq details,.facts,.why-card,.hero-card,.kpi,.spark,.pending,.portrait{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  box-shadow:none;
+}
+.stat-card{background:var(--surface)}
+.stat-card::before{display:none}
+.card::before,.card:hover::before,.card:has(.card-link):focus-within::before{opacity:0;background:none}
+.card:hover,.stat-card:hover,.stat-card:focus-within,.tcard:hover,.fcard:hover,
+.fcard:focus-within,.contact-action:hover,.contact-action:focus-visible,.why-card:hover,
+.card:has(.card-link):focus-within{
+  border-color:color-mix(in srgb,var(--brand) 55%,var(--line));
+  box-shadow:none;
+}
+.chip,.chip-country,.icon-btn,.btn-ghost,.case-shot,.pshot,.fshot,.hero-shot-link{
+  background:var(--surface);border-color:var(--line);box-shadow:none;
+}
+.chip:hover,.chip-country:hover,.icon-btn:hover,.btn-ghost:hover{
+  border-color:color-mix(in srgb,var(--brand) 55%,var(--line));box-shadow:none;
+}
+.case-item{background:var(--surface-2);border-color:var(--line-soft);border-radius:10px}
+.faq details[open]{border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+.faq summary:hover{color:var(--brand-ink)}
+
+/* ---------- header and footer: solid, one hairline ---------- */
+.site-head{
+  background:var(--bg);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  border-bottom:1px solid var(--line);
+}
+.site-head.is-stuck{box-shadow:none;border-bottom-color:var(--line)}
+html[data-theme="dark"] .site-head{background:var(--bg)}
+@media (max-width:860px){
+  .nav{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg)}
+  html[data-theme="dark"] .nav{background:var(--surface)}
+  .site-head{background:var(--bg)}
+  html[data-theme="dark"] .site-head{background:var(--bg)}
+}
+.site-foot{background:var(--bg);border-top:1px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme="dark"] .site-foot{background:var(--bg)}
+
+/* ---------- brand mark: outline glyph, no fill ---------- */
+.brand-mark{
+  background:transparent;border:1px solid var(--brand);color:var(--brand);
+  box-shadow:none;border-radius:9px;
+}
+.brand:hover .brand-mark{transform:none;background:color-mix(in srgb,var(--brand) 12%,transparent)}
+.nav a::after{background:var(--brand);box-shadow:none;height:1px}
+.nav a[aria-current="page"]{color:var(--text)}
+
+/* ---------- buttons ---------- */
+.btn-primary{
+  background:var(--brand);color:var(--bg);border:1px solid transparent;box-shadow:none;
+}
+.btn-primary::before{background:color-mix(in srgb,var(--brand) 82%,#000)}
+.btn-primary:hover{box-shadow:none;transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+html[data-theme="dark"] .btn-primary{background:var(--lime);color:#0a0f06}
+html[data-theme="dark"] .btn-primary::before{background:#b8e83f}
+html:not([data-theme="dark"]) .btn-primary{background:#12161a;color:#fff}
+html:not([data-theme="dark"]) .btn-primary::before{background:#242b2f}
+.btn .shine{display:none}
+
+/* ---------- type: one lime word per headline, everything else plain ---------- */
+.hero h1{color:var(--text)}
+.hero h1 .grad,.stat-card b .grad{
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:currentColor;color:var(--brand);filter:none;
+}
+html[data-theme="dark"] .hero h1{color:#f6f8f2}
+.eyebrow{color:var(--brand-ink);font-size:.74rem;font-weight:700;letter-spacing:0;text-transform:none}
+.eyebrow::before{width:18px;height:1px;border-radius:0;background:var(--brand);box-shadow:none}
+::selection{background:color-mix(in srgb,var(--brand) 34%,transparent)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;box-shadow:none;border-radius:4px}
+
+/* ---------- line icons in hairline chips ---------- */
+.card-ico,.stat-ico,.ca-ico,.why-ico{
+  background:transparent;border:1px solid var(--line);color:var(--brand);
+  box-shadow:none;border-radius:9px;
+}
+.card:hover .card-ico,.stat-card:hover .stat-ico,.contact-action:hover .ca-ico,
+.stat-card:focus-within .stat-ico,.contact-action:focus-visible .ca-ico{
+  background:var(--brand);color:var(--bg);border-color:var(--brand);box-shadow:none;
+}
+.svc-num,.steps-list li::before,.step::before{
+  background:transparent;border:1px solid var(--line);color:var(--brand);box-shadow:none;
+}
+.card li::before,.svc-ul li::before{background:var(--brand);box-shadow:none}
+.chip-country .cc-dot{background:var(--brand-2);box-shadow:none}
+.avatar{background:var(--brand);color:var(--bg);box-shadow:none}
+.stars{color:var(--brand)}
+html[data-theme="dark"] .stars{color:var(--lime)}
+
+/* ---------- small labels ---------- */
+.card .tool-tag,.ptags span,.fmeta span,.case-tags span,.stat-badge{
+  background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;
+}
+.card .tool-tag{
+  font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+}
+.svc-head .chip{background:transparent;border-color:var(--line);color:var(--muted)}
+.hero-facts b{color:var(--text)}
+
+/* ---------- the band ---------- */
+.cta-band{
+  background:#0b0d0f;
+  border:1px solid #262b24;
+  border-radius:16px;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.cta-band h2{color:#f6f8f2}
+.cta-band p{color:#a6ada4}
+.cta-band .btn-primary{background:var(--lime);color:#0a0f06;box-shadow:none}
+.cta-band .btn-primary::before{background:#b8e83f}
+.cta-band .btn-ghost{background:transparent;border-color:#2c322b;color:#e9ede3}
+
+/* ---------- images ---------- */
+.hero-shot-link{background:var(--surface);border:1px solid var(--line)}
+.pshot,.fshot,.case-shot{background:var(--surface);border:1px solid var(--line)}
+.portrait{border:1px solid var(--line);box-shadow:none}
+html[data-theme="dark"] .portrait{box-shadow:none}
+.lightbox img{background:#fff}
+
+@media (max-width:719px){
+  .pcard,.contact-card{border-radius:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.stat-card,.tcard,.fcard,.contact-action,.why-card,.chip,.chip-country,.icon-btn,.btn{transition:none}
+}
+
+
+/* ---------- light mode: lime, not green ----------
+   A bright lime cannot be read as text on an off-white page, so the accent is
+   carried two ways: chip-shaped elements become a bright lime fill with dark
+   text, and the few accents that must stay text use the brightest lime hue
+   that still passes contrast on #f7f8f6. */
+html:not([data-theme="dark"]) .eyebrow{
+  background:var(--lime);border:1px solid #b6e63f;color:#0d1400;
+  padding:4px 10px;border-radius:6px;font-size:.72rem;
+}
+html:not([data-theme="dark"]) .eyebrow::before{display:none}
+html:not([data-theme="dark"]) .card .tool-tag,
+html:not([data-theme="dark"]) .ptags span,
+html:not([data-theme="dark"]) .fmeta span,
+html:not([data-theme="dark"]) .case-tags span,
+html:not([data-theme="dark"]) .stat-badge,
+html:not([data-theme="dark"]) .svc-num,
+html:not([data-theme="dark"]) .svc-head .chip{
+  background:var(--lime);border:1px solid #b6e63f;color:#0d1400;
+}
+html:not([data-theme="dark"]) .card-more,
+html:not([data-theme="dark"]) .card .card-link{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:6px;
+  background:var(--lime);border:1px solid #b6e63f;color:#0d1400;font-weight:700;
+}
+html:not([data-theme="dark"]) .card-more:hover,
+html:not([data-theme="dark"]) .card .card-link:hover{background:#b6e63f;color:#0d1400}
+html:not([data-theme="dark"]) .card-ico,
+html:not([data-theme="dark"]) .stat-ico,
+html:not([data-theme="dark"]) .ca-ico,
+html:not([data-theme="dark"]) .why-ico,
+html:not([data-theme="dark"]) .step::before,
+html:not([data-theme="dark"]) .steps-list li::before{
+  background:var(--lime);border-color:#b6e63f;color:#0d1400;
+}
+html:not([data-theme="dark"]) .brand-mark{
+  background:var(--lime);border-color:#b6e63f;color:#0d1400;
+}
+html:not([data-theme="dark"]) .brand:hover .brand-mark{background:#b6e63f}
+html:not([data-theme="dark"]) .btn-primary{background:var(--lime);color:#0d1400;border-color:#b6e63f}
+html:not([data-theme="dark"]) .btn-primary::before{background:#b6e63f}
+html:not([data-theme="dark"]) .avatar{background:var(--lime);color:#0d1400}
+html:not([data-theme="dark"]) .stars{color:var(--brand)}
+/* accents that stay text: brightest lime hue that holds 4.5:1 on the off-white base */
+html:not([data-theme="dark"]) .case-item h3,
+html:not([data-theme="dark"]) .ca-val,
+html:not([data-theme="dark"]) .ca-copy,
+html:not([data-theme="dark"]) .faq summary:hover{color:#4e7500}
+html:not([data-theme="dark"]) .cta-band .btn-primary{background:var(--lime);color:#0d1400}
