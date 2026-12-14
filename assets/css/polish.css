@@ -236,8 +236,8 @@ html[dir="rtl"] .read-bar{transform-origin:right center}
 
 /* ---------- 6. the logo tile as a mark ----------
    The arrow glyph is gone. The tile carries his initials in white on the theme
-   gradient, and the header wordmark next to it is gone too, so the tile is the
-   brand and the professional title sits underneath it. */
+   gradient, with his name beside it and the professional title under the name
+   (see block 7). */
 .brand-mark{
   background:var(--grad);border-color:transparent;
   box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 40%,transparent);
@@ -245,4 +245,32 @@ html[dir="rtl"] .read-bar{transform-origin:right center}
 .brand-mark .ik{
   font-weight:800;font-size:.95rem;line-height:1;letter-spacing:-.02em;
   color:#fff;-webkit-text-fill-color:#fff;
+}
+
+/* ---------- 7. the wordmark is back beside the tile ----------
+   His name on top, the professional title under it. On a 360px phone the header
+   row has no room for both, so the name stays and the title steps aside. */
+.brand-txt{display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
+.brand-txt .brand-name{
+  font-size:1.02rem;font-weight:800;letter-spacing:-.01em;color:var(--text);
+  line-height:1.15;white-space:nowrap;
+}
+.brand-txt small{margin:0}
+@media (max-width:379px){
+  .brand-txt small{display:none}
+}
+
+/* ---------- 8. the turning halo must not widen the page ----------
+   .halo is a square turning inside the portrait, so its corners reach past the
+   section while it spins and the document grew a horizontal scrollbar with it.
+   clip trims that without making a scroll container, so the sticky header and
+   the anchor jumps behave exactly as before. */
+.about-hero{overflow-x:clip}
+
+/* ---------- 9. the two hero buttons share one width on phones ----------
+   They were sized by their own labels, so one came out 198px and the other
+   164px on the same row. One column makes them identical. */
+@media (max-width:560px){
+  .hero-cta{display:grid;grid-template-columns:1fr;gap:12px}
+  .hero-cta .btn{width:100%}
 }
