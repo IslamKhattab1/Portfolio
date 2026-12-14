@@ -7,6 +7,7 @@
 
   var TITLES = {
     home: { ar: 'إسلام خطاب — لوحات معلومات وتحليل بيانات', en: 'Islam Khattab — Dashboards and data analysis' },
+    services: { ar: 'الخدمات — إسلام خطاب', en: 'Services — Islam Khattab' },
     projects: { ar: 'الأعمال — إسلام خطاب', en: 'Projects — Islam Khattab' },
     about: { ar: 'نبذة — إسلام خطاب', en: 'About — Islam Khattab' },
     contact: { ar: 'تواصل — إسلام خطاب', en: 'Contact — Islam Khattab' }
