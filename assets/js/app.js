@@ -40,9 +40,12 @@
     root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     lsSet('pf-lang', lang);
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var v = t(el.getAttribute('data-i18n'));
-      if (v) el.textContent = v;
+      var key = el.getAttribute('data-i18n');
+      var entry = window.SITE_I18N[key];
+      if (entry) el.textContent = entry[lang] || '';
+      else { var v = t(key); if (v) el.textContent = v; }
     });
+    if (window.pfSyncCaseFields) window.pfSyncCaseFields();
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
     });
@@ -506,4 +509,18 @@
     var hidden = document.querySelectorAll('.reveal:not(.in)');
     for (var i = 0; i < hidden.length; i++) hidden[i].classList.add('in');
   }, 2600);
+})();
+
+/* Case-study slots: an empty translation hides the whole field, heading included. */
+(function () {
+  'use strict';
+  window.pfSyncCaseFields = function () {
+    var fields = document.querySelectorAll('[data-case-field]');
+    for (var i = 0; i < fields.length; i++) {
+      var text = fields[i].querySelector('p[data-i18n], li[data-i18n], span[data-i18n]');
+      var value = text ? (text.textContent || '').trim() : '';
+      fields[i].hidden = value === '';
+    }
+  };
+  window.pfSyncCaseFields();
 })();

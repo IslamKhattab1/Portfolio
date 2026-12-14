@@ -507,3 +507,12 @@ html.js .reveal{transition:opacity .7s var(--ease),transform .7s var(--ease)}
 
 /* v4: featured "all projects" button sits under the grid */
 .feat-more{grid-column:1/-1;display:flex;justify-content:center;margin-top:26px;width:100%}
+
+/* ---------- v4: whatsapp ---------- */
+.wa-btn{color:#128c7e}
+html[data-theme="dark"] .wa-btn{color:#25d366}
+.wa-btn:hover{border-color:color-mix(in srgb,#25d366 55%,var(--line));background:color-mix(in srgb,#25d366 10%,var(--surface))}
+.case-wa{margin-top:18px;display:flex}
+.case-wa .btn{display:inline-flex;align-items:center;gap:9px;font-size:.92rem}
+.wa-ico{display:inline-flex;width:18px;height:18px}
+.wa-ico svg{width:18px;height:18px}
