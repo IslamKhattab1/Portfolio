@@ -113,3 +113,39 @@ html[data-theme="dark"] .blob{opacity:.46}
 @media (prefers-reduced-motion:reduce){
   .blob{animation:none}
 }
+
+/* ---------- 4. motion samples (branch "motion") ----------
+   Each sample is one block, so any of them can be dropped on its own.
+   4a reading progress, 4b hero eyebrow roller, 4c icons that move. */
+
+/* 4a. a 2px gradient line at the very top of the viewport that fills as the
+   page is read. Fixed, pointer-events none, and it grows from the reading
+   side in each direction (right in Arabic, left in English). */
+.read-bar{
+  position:fixed;top:0;inset-inline:0;height:2px;z-index:60;
+  background:var(--grad);transform:scaleX(0);transform-origin:left center;
+  pointer-events:none;will-change:transform;
+}
+html[dir="rtl"] .read-bar{transform-origin:right center}
+
+/* 4b. the hero eyebrow cycles through the three roles he actually holds,
+   one line at a time, sliding up every 3.2s. */
+.hero-roll .roll-view{display:block;overflow:hidden;height:1.55em}
+.hero-roll .roll-list{display:block;transition:transform .6s var(--ease)}
+.hero-roll .roll-list>span{display:block;height:1.55em;line-height:1.55em;white-space:nowrap}
+
+/* 4c. icons that move: tool-chip icons lift a little under the pointer, card
+   and stat icons tilt, and a card's icon pops in as the card reveals. */
+.chip[data-tool]::before,.tool-tag[data-tool]::before{transition:transform .3s var(--ease),opacity .3s var(--ease)}
+.chip[data-tool]:hover::before,.tool-tag[data-tool]:hover::before{transform:translateY(-1px) scale(1.14)}
+.card-ico svg,.stat-ico svg{transition:transform .45s var(--ease)}
+.card:hover .card-ico svg,.stat-card:hover .stat-ico svg{transform:translateY(-1px) rotate(-6deg) scale(1.06)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes icoPop{
+    0%{opacity:0;transform:scale(.74) rotate(-8deg)}
+    62%{opacity:1;transform:scale(1.05) rotate(2deg)}
+    100%{opacity:1;transform:none}
+  }
+  .reveal .card-ico{opacity:0;transform:scale(.74) rotate(-8deg)}
+  .reveal.in .card-ico{animation:icoPop .62s var(--ease) .1s both}
+}

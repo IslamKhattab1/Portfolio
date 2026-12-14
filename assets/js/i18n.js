@@ -15,6 +15,9 @@ window.SITE_I18N = {
   'ui.menuAria': { ar: 'القائمة', en: 'Menu' },
 
   'hero.eyebrow': { ar: 'محلل بيانات ومستشار ذكاء أعمال', en: 'Data Analyst & Business Intelligence Consultant' },
+  'hero.roll1': { ar: 'محلل بيانات', en: 'Data analyst' },
+  'hero.roll2': { ar: 'مستشار ذكاء أعمال', en: 'BI consultant' },
+  'hero.roll3': { ar: 'مطوّر لوحات وتقارير', en: 'Dashboard & report builder' },
   'hero.h1a': { ar: 'أحوّل بياناتك إلى ', en: 'I turn your data into ' },
   'hero.h1grad': { ar: 'تقارير ولوحات معلومات', en: 'reports and dashboards' },
   'hero.h1b': { ar: ' تساعدك على قرار أفضل', en: ' that help you decide better' },

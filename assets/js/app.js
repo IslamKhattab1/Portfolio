@@ -443,6 +443,60 @@
     });
   }
 
+  /* ---------- reading progress bar ---------- */
+  function readBar() {
+    var bar = document.createElement('div');
+    bar.className = 'read-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var tick = function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var p = h > 8 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    tick();
+    window.addEventListener('scroll', tick, { passive: true });
+    window.addEventListener('resize', tick);
+  }
+
+  /* ---------- hero eyebrow roller ---------- */
+  function heroRoll() {
+    var view = document.querySelector('.hero-roll .roll-view');
+    var list = view && view.querySelector('.roll-list');
+    if (!list || !list.children.length) return;
+    var items = Array.prototype.slice.call(list.children);
+    if (items.length < 2) return;
+    if (reduce) { items.slice(1).forEach(function (n) { n.style.display = 'none'; }); return; }
+
+    // a copy of the first line goes at the end so the loop reads as a
+    // continuous upward slide instead of a jump back to the top
+    var clone = items[0].cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    list.appendChild(clone);
+
+    var idx = 0, timer = null, rowH = 0;
+    function measure() { rowH = items[0].getBoundingClientRect().height; }
+    function go(n, animate) {
+      measure();
+      list.style.transition = animate === false ? 'none' : '';
+      list.style.transform = 'translateY(' + (-n * rowH).toFixed(1) + 'px)';
+    }
+    function next() {
+      idx++;
+      go(idx);
+      if (idx === items.length) {
+        setTimeout(function () { go(0, false); void list.offsetHeight; idx = 0; }, 640);
+      }
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function start() { stop(); timer = setInterval(next, 3200); }
+    measure(); go(0, false); start();
+    window.addEventListener('resize', function () { go(idx, false); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    view.addEventListener('pointerenter', stop);
+    view.addEventListener('pointerleave', start);
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     applyLang(lang);
@@ -451,6 +505,8 @@
     chrome();
     contactTools();
     tilt();
+    readBar();
+    heroRoll();
     particles();
     cardPointer();
     chipPointer();
