@@ -36,6 +36,35 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', next === 'dark' ? '#070c16' : '#f5f7fb');
   }
+  /* A string may mark a Latin run with U+2068/U+2069 so it never mixes with the
+     surrounding Arabic. Each marked run becomes a real <bdi> element. */
+  function setText(el, value) {
+    value = value || '';
+    if (value.indexOf('\u2068') === -1) { el.textContent = value; return; }
+    el.textContent = '';
+    function text(txt) {
+      var bits = txt.split('\u060C');
+      for (var j = 0; j < bits.length; j++) {
+        if (j) {
+          var sep = document.createElement('span');
+          sep.className = 'sep';
+          sep.textContent = '\u060C';
+          el.appendChild(sep);
+        }
+        if (bits[j]) el.appendChild(document.createTextNode(bits[j]));
+      }
+    }
+    var parts = value.split('\u2068');
+    text(parts[0]);
+    for (var i = 1; i < parts.length; i++) {
+      var seg = parts[i].split('\u2069');
+      var bdi = document.createElement('bdi');
+      bdi.textContent = seg[0];
+      el.appendChild(bdi);
+      if (seg[1]) text(seg[1]);
+    }
+  }
+
   function applyLang(next) {
     lang = next;
     root.setAttribute('lang', lang === 'ar' ? 'ar' : 'en');
@@ -43,8 +72,8 @@
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
       var entry = window.SITE_I18N[key];
-      if (entry) el.textContent = entry[lang] || '';
-      else { var v = t(key); if (v) el.textContent = v; }
+      if (entry) setText(el, entry[lang]);
+      else { var v = t(key); if (v) setText(el, v); }
     });
     if (window.pfSyncCaseFields) window.pfSyncCaseFields();
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
