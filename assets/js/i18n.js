@@ -1,7 +1,7 @@
 /* Every interface string, both languages. Arabic is the default. */
 window.SITE_I18N = {
   'brand.name': { ar: 'إسلام خطاب', en: 'Islam Khattab' },
-  'brand.tag': { ar: 'تحليل بيانات ولوحات معلومات', en: 'Data analysis & dashboards' },
+  'brand.tag': { ar: 'لوحات معلومات وتحليل بيانات', en: 'Dashboards and data analysis' },
   'nav.home': { ar: 'الرئيسية', en: 'Home' },
   'nav.projects': { ar: 'الأعمال', en: 'Projects' },
   'nav.about': { ar: 'نبذة', en: 'About' },
@@ -110,11 +110,23 @@ window.SITE_I18N = {
   'c.s3': { ar: 'الموعد الذي تحتاج التسليم قبله.', en: 'The date you need it delivered by.' },
   'c.ctaTitle': { ar: 'راسلني', en: 'Get in touch' },
   'c.waTitle': { ar: 'واتساب', en: 'WhatsApp' },
-  'c.waNote': { ar: 'أسرع طريقة للرد: ابعت الملف أو وصف المشروع على طول.', en: 'The fastest way to reach me: send the file or a short brief right away.' },
+  'c.waNote': { ar: 'أسرع وسيلة للتواصل: أرسل الملف أو وصف المشروع مباشرة.', en: 'The fastest way to reach me: send the file or a short brief directly.' },
+  'c.waMsg': {
+    ar: 'مرحبًا إسلام، أرغب في لوحة معلومات.\nنوع البيانات: [ ]\nالمؤشرات التي أريد متابعتها: [ ]\nالموعد المطلوب للتسليم: [ ]',
+    en: 'Hello Islam, I would like a dashboard.\nData type: [ ]\nKPIs I want to track: [ ]\nTarget delivery date: [ ]'
+  },
   'c.mailTitle': { ar: 'البريد الإلكتروني', en: 'Email' },
   'c.mailNote': { ar: 'للعروض والتفاصيل الطويلة والملفات الرسمية.', en: 'For proposals, longer details and formal files.' },
   'c.liTitle': { ar: 'لينكد إن', en: 'LinkedIn' },
   'c.liNote': { ar: 'خبرتي وأعمالي والسيرة المهنية.', en: 'My experience, work history and professional profile.' },
+  'c.process': { ar: 'يبدأ العمل بمراجعة سريعة للبيانات، ثم نتفق على نطاق العمل والجدول الزمني.', en: 'Work starts with a quick review of the data, then we agree the scope and the timeline.' },
+  'c.copy': { ar: 'نسخ', en: 'Copy' },
+  'c.copied': { ar: 'تم النسخ', en: 'Copied' },
+  'c.copyEmailAria': { ar: 'نسخ البريد الإلكتروني', en: 'Copy email address' },
+  'c.copyPhoneAria': { ar: 'نسخ رقم واتساب', en: 'Copy WhatsApp number' },
+  'c.waLinkAria': { ar: 'واتساب — +20 114 634 9905', en: 'WhatsApp — +20 114 634 9905' },
+  'c.mailLinkAria': { ar: 'البريد الإلكتروني — islaamkhattab@gmail.com', en: 'Email — islaamkhattab@gmail.com' },
+  'c.liLinkAria': { ar: 'لينكد إن — in/islaamkhattab', en: 'LinkedIn — in/islaamkhattab' },
   'c.emailBtn': { ar: 'راسلني على البريد', en: 'Email me' },
   'c.waBtn': { ar: 'راسلني على واتساب', en: 'Message me on WhatsApp' },
 

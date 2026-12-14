@@ -315,3 +315,14 @@ html[dir="rtl"] .ca-arrow{transform:scaleX(-1)}
 .contact-action:hover .ca-arrow{color:var(--brand);transform:translateX(-4px)}
 html[dir="ltr"] .contact-action:hover .ca-arrow{transform:translateX(4px)}
 @media (prefers-reduced-motion:reduce){.contact-action,.ca-ico,.ca-arrow{transition:none}.contact-action:hover,.contact-action:focus-visible{transform:none}}
+/* contact cards: full-card link overlay + copy-to-clipboard */
+.contact-action{cursor:pointer}
+.ca-hit{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.ca-hit:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.contact-action:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--brand) 34%,var(--line))}
+.ca-copy{position:relative;z-index:2;align-self:flex-start;margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--brand) 6%,var(--surface));color:var(--brand-ink);font:inherit;font-size:.78rem;font-weight:700;line-height:1;cursor:pointer;transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease)}
+.ca-copy svg{width:13px;height:13px;flex:none}
+.ca-copy:hover,.ca-copy:focus-visible{border-color:color-mix(in srgb,var(--brand) 40%,var(--line));background:color-mix(in srgb,var(--brand) 15%,var(--surface))}
+.ca-copy:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.ca-copy.is-done{background:var(--grad);border-color:transparent;color:#fff}
+@media (prefers-reduced-motion:reduce){.ca-copy{transition:none}.contact-action:focus-within{transform:none}}

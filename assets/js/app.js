@@ -54,6 +54,7 @@
     renderReviews();
     renderProjects();
     renderContact();
+    applyWaLink();
   }
 
   applyTheme(theme);
@@ -140,6 +141,67 @@
       '<span class="shine" aria-hidden="true"></span><span>' + escapeHtml(label) + '</span>' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>' +
       '<span class="muted" style="font-size:.86rem">' + escapeHtml(email) + '</span>';
+  }
+
+  /* ---------- contact: whatsapp prefilled message ---------- */
+  function applyWaLink() {
+    var a = document.querySelector('[data-wa]');
+    if (!a) return;
+    var num = a.getAttribute('data-wa');
+    var msg = t('c.waMsg');
+    a.setAttribute('href', 'https://wa.me/' + num + (msg ? '?text=' + encodeURIComponent(msg) : ''));
+  }
+
+  /* ---------- contact: copy to clipboard ---------- */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var sel = document.getSelection ? document.getSelection() : null;
+    var saved = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (saved && sel) { sel.removeAllRanges(); sel.addRange(saved); }
+    return ok;
+  }
+
+  function flashCopied(btn) {
+    var label = btn.querySelector('[data-copy-label]');
+    btn.classList.add('is-done');
+    if (label) label.textContent = t('c.copied');
+    clearTimeout(btn.copyTimer);
+    btn.copyTimer = setTimeout(function () {
+      btn.classList.remove('is-done');
+      if (label) label.textContent = t('c.copy');
+    }, 1800);
+  }
+
+  function copyText(text, btn) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { flashCopied(btn); }, function () {
+        if (legacyCopy(text)) flashCopied(btn);
+      });
+    } else if (legacyCopy(text)) {
+      flashCopied(btn);
+    }
+  }
+
+  function contactTools() {
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        copyText(btn.getAttribute('data-copy') || '', btn);
+      });
+    });
   }
 
   function escapeHtml(s) {
@@ -355,6 +417,7 @@
     observeReveals(document);
     startCounters(document);
     chrome();
+    contactTools();
     tilt();
     particles();
     cardPointer();
