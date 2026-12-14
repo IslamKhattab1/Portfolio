@@ -360,7 +360,7 @@
     }
     function color() {
       var dark = root.getAttribute('data-theme') === 'dark';
-      return dark ? '34,211,238' : '37,99,235';
+      return dark ? '34,211,238' : '8,145,178';
     }
     function frame() {
       ctx.clearRect(0, 0, w, h);
