@@ -57,3 +57,9 @@ I did not touch the images. Fix these in Excel, then re-export the screenshots a
 
 - A client quote you would want on the home page above the rest (the ten existing ones are used as-is, Arabic untouched).
 - Whether the WhatsApp number for the header button is the same one on the contact page (+20 114 634 9905). It is the number already published there, so I used it.
+
+## 7. Decisions he made (14 December)
+
+- Published: the review branch is live on main.
+- Analytics: GoatCounter enabled, cookieless, no cookie banner. Counts visits per page plus clicks on WhatsApp, email and LinkedIn.
+- Excel training service: declined. It stays out of the site.

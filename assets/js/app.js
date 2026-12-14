@@ -524,3 +524,23 @@
   };
   window.pfSyncCaseFields();
 })();
+
+/* Analytics: which contact route people actually use (cookieless, GoatCounter events). */
+(function () {
+  'use strict';
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var name = '';
+    if (href.indexOf('wa.me') > -1) name = 'whatsapp-click';
+    else if (href.indexOf('mailto:') === 0) name = 'email-click';
+    else if (href.indexOf('linkedin.com') > -1) name = 'linkedin-click';
+    if (!name) return;
+    try {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: name, title: name, event: true });
+      }
+    } catch (err) { /* analytics must never break a click */ }
+  }, true);
+})();
