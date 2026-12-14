@@ -443,9 +443,13 @@
 (function () {
   'use strict';
 
-  /* ---- lightbox ---- */
-  var lb = document.getElementById('lightbox');
-  if (lb) {
+  /* ---- lightbox ----
+     This script can load before the lightbox element is parsed, so the wiring
+     waits for the DOM instead of giving up when the element is not there yet. */
+  function initLightbox() {
+    var lb = document.getElementById('lightbox');
+    if (!lb || lb.dataset.wired) return;
+    lb.dataset.wired = '1';
     var lbImg = lb.querySelector('img');
     var lbClose = lb.querySelector('.lb-close');
     var lastFocus = null;
@@ -470,8 +474,11 @@
       if (img && !e.target.closest('.lightbox')) {
         e.preventDefault();
         var full = img.currentSrc || img.src;
-        var webp = full.replace('/projects/', '/projects/webp/').replace(/\.(jpg|jpeg)$/i, '-1200.webp');
-        open(webp, img.alt);
+        var file = full.split('/').pop().split('?')[0];
+        var base = file.replace(/-(600|1200)\.webp$/i, '').replace(/\.(webp|jpe?g)$/i, '');
+        var dir = full.replace(/[^/]*$/, '');
+        if (dir.indexOf('/projects/webp/') === -1) dir += 'webp/';
+        open(dir + base + '-1200.webp', img.alt);
         return;
       }
       if (e.target === lb || (e.target.closest && e.target.closest('.lb-close'))) close();
@@ -485,6 +492,8 @@
       lbImg.src = lbImg.src.replace('/projects/webp/', '/projects/').replace(/-1200\.webp$/, '.jpg');
     });
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLightbox);
+  else initLightbox();
 
   /* ---- reviews: three on phones, then "show all" ---- */
   var grid = document.getElementById('review-host');
