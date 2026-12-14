@@ -9,9 +9,9 @@ A static site: four pages, Arabic and English, light and dark, mobile-first. No 
 - `contact.html` — WhatsApp, email and LinkedIn action cards, plus what to send in a first message.
 
 ## v4 changes
-- The single stats strip is replaced by four animated stat cards: 290 clients, 415 projects, 13 countries, 5.0 out of 5 (65 reviews). Each card counts up when it scrolls into view and has an icon that reacts on hover.
+- The single stats strip is replaced by four animated stat cards: 290 clients, 415 projects, 13 countries, 5.0 out of 5 (57 reviews). Each card counts up when it scrolls into view and has an icon that reacts on hover.
 - Country counts are gone. Only the top five countries appear, as pointer-reactive chips, with one line saying clients are in 13 countries.
-- Numbers come from the "Freelancing Profit Report" sheet (My_Services): 290 distinct client names, 415 rows that carry a country, 13 distinct countries. The rating and the 65 reviews come from the Khamsat profile page.
+- Numbers come from the "Freelancing Profit Report" sheet (My_Services): 290 distinct client names, 415 rows that carry a country, 13 distinct countries. The rating and the 57 reviews come from the Khamsat profile page.
 - Contact page now publishes WhatsApp (+20 114 634 9905), islaamkhattab@gmail.com and LinkedIn.
 - Visual language aligned to the reference the owner sent: numbers right under the hero, larger display type with tighter leading, centered section headings, more section spacing, calmer motion (fewer particles, slower reveal, no hero fact row duplicating the cards).
 - No marketplace links anywhere: `grep -ri "upwork\|khamsat\|mostaql" .` returns nothing.

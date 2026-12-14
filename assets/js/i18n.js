@@ -18,8 +18,8 @@ window.SITE_I18N = {
   'hero.h1grad': { ar: 'تقارير ولوحات معلومات', en: 'reports and dashboards' },
   'hero.h1b': { ar: ' تساعدك على قرار أفضل', en: ' that help you decide better' },
   'hero.lead': {
-    ar: 'أساعد الشركات وأصحاب الأعمال على تحويل البيانات المتفرقة إلى تقارير ولوحات معلومات تفاعلية توضّح الأداء وتكشف الفرص. لديّ أكثر من ست سنوات من العمل المدفوع على بيانات الشركات، وأبدأ من ملفك الحالي، وأرتّب البيانات قبل البناء، وأنتهي بملف تستطيع تحديثه بنفسك.',
-    en: 'I help companies and business owners turn scattered data into interactive reports and dashboards that show how the business is doing and where the opportunities are. I have more than six years of paid work on business data: I start from the file you already have, model the data before building anything, and hand back a file you can update yourself.'
+    ar: 'أساعد الشركات وأصحاب الأعمال على تحويل البيانات المتفرقة إلى تقارير ولوحات معلومات تفاعلية توضّح الأداء وتكشف الفرص. أعمل على بيانات الشركات منذ سبتمبر 2022، وأبدأ من ملفك الحالي، وأرتّب البيانات قبل البناء، وأنتهي بملف تستطيع تحديثه بنفسك.',
+    en: 'I help companies and business owners turn scattered data into interactive reports and dashboards that show how the business is doing and where the opportunities are. I have worked on business data since September 2022: I start from the file you already have, model the data before building anything, and hand back a file you can update yourself.'
   },
   'hero.cta1': { ar: 'استكشف أعمالي', en: 'Explore my work' },
   'hero.cta2': { ar: 'ناقش مشروعك', en: 'Discuss your project' },
@@ -33,8 +33,8 @@ window.SITE_I18N = {
   'intro.label': { ar: 'نبذة سريعة', en: 'At a glance' },
   'intro.title': { ar: 'أعمل بشكل مستقل على بيانات الشركات منذ سبتمبر 2022', en: 'Working independently on business data since September 2022' },
   'intro.lead': {
-    ar: 'بدأت العمل الحر على خمسات في سبتمبر 2022، ومنذ ذلك الحين أنجزت 415 مشروعًا لعملاء في 13 دولة. أغلب العمل في لوحات المعلومات وتقارير الأداء لفرق المبيعات والتحصيل والموارد البشرية والعقارات، مع تقييم 5.0 من 5 بناءً على 65 تقييمًا.',
-    en: 'I started freelancing on Khamsat in September 2022, and since then I have delivered 415 projects for clients in 13 countries. Most of the work is dashboards and performance reporting for sales, collections, HR and real estate teams, with a 5.0 out of 5 rating from 65 reviews.'
+    ar: 'بدأت العمل الحر على خمسات في سبتمبر 2022، ومنذ ذلك الحين أنجزت 415 مشروعًا لعملاء في 13 دولة. أغلب العمل في لوحات المعلومات وتقارير الأداء لفرق المبيعات والتحصيل والموارد البشرية والعقارات، مع تقييم 5.0 من 5 بناءً على 57 تقييمًا.',
+    en: 'I started freelancing on Khamsat in September 2022, and since then I have delivered 415 projects for clients in 13 countries. Most of the work is dashboards and performance reporting for sales, collections, HR and real estate teams, with a 5.0 out of 5 rating from 57 reviews.'
   },
   'stats.label': { ar: 'الأرقام', en: 'The numbers' },
   'stats.title': { ar: 'شغلي بالأرقام', en: 'My work in numbers' },
@@ -43,7 +43,7 @@ window.SITE_I18N = {
   'stats.c2l': { ar: 'مشروع', en: 'projects' },
   'stats.c3l': { ar: 'دولة', en: 'countries' },
   'stats.c4l': { ar: 'تقييم من ٥', en: 'rating out of 5' },
-  'stats.c4s': { ar: 'من 65 تقييمًا', en: 'from 65 reviews' },
+  'stats.c4s': { ar: 'من 57 تقييمًا', en: 'from 57 reviews' },
   'stats.top': { ar: 'أكثر الدول', en: 'Top countries' },
   'stats.note': { ar: 'عملت مع عملاء في 13 دولة.', en: 'I have worked with clients in 13 countries.' },
   'stats.src': { ar: 'المصدر: سجل مشاريعي وتقييمات العملاء.', en: 'Source: my own project log and client reviews.' },
@@ -122,7 +122,7 @@ window.SITE_I18N = {
   'a.eyebrow': { ar: 'من أنا', en: 'Who I am' },
   'a.title': { ar: 'نبذة', en: 'About' },
   'a.lead': { ar: 'محلل بيانات مستقل في القاهرة، أبني تقارير ولوحات معلومات لفرق المبيعات والتحصيل والموارد البشرية والعقارات.', en: 'A freelance data analyst in Cairo, building reports and dashboards for sales, collections, HR and real estate teams.' },
-  'a.p1': { ar: 'أنا إسلام خطاب، محلل بيانات مستقل مقيم في القاهرة، ولديّ أكثر من ست سنوات من العمل المدفوع على بيانات الشركات. أعمل مع الشركات وأصحاب الأعمال على تحويل البيانات المتفرقة إلى تقارير ولوحات معلومات تجيب عن سؤال واحد: كيف يسير العمل الآن، وأين يحتاج تدخّلًا.', en: 'I am Islam Khattab, a freelance data analyst based in Cairo with more than six years of paid work on business data. I work with companies and business owners to turn scattered data into reports and dashboards that answer one question: how is the business doing right now, and where does it need attention.' },
+  'a.p1': { ar: 'أنا إسلام خطاب، محلل بيانات مستقل مقيم في القاهرة، وأعمل على بيانات الشركات منذ سبتمبر 2022. أعمل مع الشركات وأصحاب الأعمال على تحويل البيانات المتفرقة إلى تقارير ولوحات معلومات تجيب عن سؤال واحد: كيف يسير العمل الآن، وأين يحتاج تدخّلًا.', en: 'I am Islam Khattab, a freelance data analyst based in Cairo, working on business data since September 2022. I work with companies and business owners to turn scattered data into reports and dashboards that answer one question: how is the business doing right now, and where does it need attention.' },
   'a.p2': { ar: 'غالبًا ما أبدأ من ملف Excel أو تصدير من نظام، وفيه أعمدة مكرّرة وتنسيقات مختلفة وأرقام لا تتطابق. أراجع البيانات وأرتّبها وأتوثّق من تعريف كل مؤشر معك قبل التصميم، ثم أبني اللوحة على نموذج بيانات واضح.', en: 'I usually start from an Excel file or a system export with duplicated columns, mixed formats and figures that do not reconcile. I review and tidy the data, agree the definition of every KPI with you before designing, then build the dashboard on a clear data model.' },
   'a.p3': { ar: 'أنتهي دائمًا بملف قابل للتعديل مع شرح قصير لطريقة التحديث، لأن اللوحة التي لا تستطيع تحديثها بنفسك تفقد قيمتها بعد الشهر الأول.', en: 'I always finish with an editable file and a short walkthrough of how to refresh it, because a dashboard you cannot update yourself loses its value after the first month.' },
   'a.p4': { ar: 'أتعامل بالعربية والإنجليزية، وأعمل عن بُعد مع عملاء في السعودية والخليج ومصر والشام وشمال أفريقيا وأوروبا.', en: 'I work in Arabic and English, remotely, with clients in Saudi Arabia, the Gulf, Egypt, the Levant, North Africa and Europe.' },
@@ -130,9 +130,9 @@ window.SITE_I18N = {
   'a.recordTitle': { ar: 'ما تراكم من العمل', en: 'What the work adds up to' },
   'a.r1': { ar: 'بدأت العمل الحر على خمسات في سبتمبر 2022 وما زلت أعمل عليه.', en: 'I started freelancing on Khamsat in September 2022 and still work there.' },
   'a.r2': { ar: '415 مشروعًا منفذًا لعملاء في 13 دولة.', en: '415 projects delivered for clients in 13 countries.' },
-  'a.r3': { ar: 'تقييم 5.0 من 5 بناءً على 65 تقييمًا من عملاء.', en: 'A 5.0 out of 5 rating from 65 client reviews.' },
+  'a.r3': { ar: 'تقييم 5.0 من 5 بناءً على 57 تقييمًا من عملاء.', en: 'A 5.0 out of 5 rating from 57 client reviews.' },
   'a.r4': { ar: 'أغلب المشاريع لوحات معلومات وتقارير أداء في Excel وPower BI وLooker Studio.', en: 'Most projects are dashboards and performance reports in Excel, Power BI and Looker Studio.' },
-  'a.r5': { ar: 'أكثر من ست سنوات من العمل المدفوع على بيانات الشركات.', en: 'More than six years of paid work on business data.' },
+  'a.r5': { ar: 'عمل مدفوع على بيانات الشركات منذ سبتمبر 2022.', en: 'Paid work on business data since September 2022.' },
   'a.f1': { ar: 'الأدوات', en: 'Tools' },
   'a.f2': { ar: 'اللغات', en: 'Languages' },
   'a.f2v': { ar: 'العربية والإنجليزية', en: 'Arabic and English' },
