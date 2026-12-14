@@ -528,8 +528,7 @@
       if (!panning) return;
       var dx = e.clientX - lastX, dy = e.clientY - lastY;
       lastX = e.clientX; lastY = e.clientY;
-      var rtl = getComputedStyle(document.documentElement).direction === 'rtl';
-      lb.scrollLeft += rtl ? dx : -dx;
+      lb.scrollLeft -= dx;
       lb.scrollTop -= dy;
       e.preventDefault();
     });

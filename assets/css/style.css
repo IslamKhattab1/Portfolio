@@ -491,9 +491,9 @@ html[dir="rtl"] .card:hover .card-link svg{transform:scaleX(-1) translateX(3px)}
   .lightbox img{width:1200px;max-width:none;max-height:none;height:auto;cursor:grab;user-select:none;-webkit-user-drag:none}
   .lightbox .lb-close{position:fixed;top:10px;inset-inline-end:10px}
 }
-.lb-close{position:absolute;top:clamp(10px,2vw,22px);inset-inline-end:clamp(10px,2vw,22px);width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.lb-close{position:absolute;top:clamp(10px,2vw,22px);inset-inline-end:clamp(10px,2vw,22px);width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(6,10,20,.82);color:#fff;display:grid;place-items:center;cursor:pointer}
 .lb-close svg{width:20px;height:20px}
-.lb-close:hover{background:rgba(255,255,255,.24)}
+.lb-close:hover{background:rgba(6,10,20,.95)}
 body.lb-open{overflow:hidden}
 
 /* ---------- v4: reveal only when JS is present ---------- */
