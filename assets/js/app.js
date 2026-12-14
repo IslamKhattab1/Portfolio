@@ -491,6 +491,15 @@
       document.body.classList.remove('lb-open');
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
+    /* On phones the image is wider than the screen and is panned by dragging,
+       so a drag that ends over the backdrop must not count as a close tap. */
+    var downX = 0, downY = 0, dragged = false;
+    document.addEventListener('pointerdown', function (e) {
+      downX = e.clientX; downY = e.clientY; dragged = false;
+    }, true);
+    document.addEventListener('pointermove', function (e) {
+      if (Math.abs(e.clientX - downX) > 8 || Math.abs(e.clientY - downY) > 8) dragged = true;
+    }, true);
     document.addEventListener('click', function (e) {
       var img = e.target.closest ? e.target.closest('.case-shot img, .fshot img') : null;
       if (img && !e.target.closest('.lightbox')) {
@@ -503,11 +512,30 @@
         open(dir + base + '-1200.webp', img.alt);
         return;
       }
-      if (e.target === lb || (e.target.closest && e.target.closest('.lb-close'))) close();
+      if (e.target.closest && e.target.closest('.lb-close')) { close(); return; }
+      if (e.target === lb && !dragged) close();
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') close();
     });
+    /* Mouse drag pans the enlarged phone view (touch pans natively). */
+    var panning = false, lastX = 0, lastY = 0;
+    lb.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || !e.target.closest || !e.target.closest('img')) return;
+      panning = true; lastX = e.clientX; lastY = e.clientY; e.preventDefault();
+    });
+    lb.addEventListener('pointermove', function (e) {
+      if (!panning) return;
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      var rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+      lb.scrollLeft += rtl ? dx : -dx;
+      lb.scrollTop -= dy;
+      e.preventDefault();
+    });
+    lb.addEventListener('pointerup', function () { panning = false; });
+    lb.addEventListener('pointercancel', function () { panning = false; });
+
     lbImg.addEventListener('error', function () {
       if (lbImg.dataset.fallback) return;
       lbImg.dataset.fallback = '1';
