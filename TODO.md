@@ -40,9 +40,18 @@ I did not touch the images. Fix these in Excel, then re-export the screenshots a
 - Excel training service: not added. Say the word and it becomes a sixth service.
 - Analytics (GoatCounter or similar, cookieless) with WhatsApp and email click tracking: not installed. Needs your go-ahead, and an account name if GoatCounter.
 
-## 4. English version and share image (phase 5)
+## 4. What shipped in this branch (for reference, nothing needed from you)
 
-- Static `/en/` pages with `hreflang`, a 1200x630 share image, a 404 page and a refreshed sitemap are phase 5 of this branch. This file will be updated with what actually shipped.
+- `/en/index.html`, `/en/services.html`, `/en/projects.html`, `/en/about.html`, `/en/contact.html`: real HTML in English, LTR, their own titles and descriptions. The EN button on the Arabic pages is now a link to these pages, not a JavaScript switch.
+- `hreflang` ar / en / x-default on every page, both directions, and in `sitemap.xml`.
+- Share image 1200x630 at `assets/img/og-share.jpg`, used for Open Graph and Twitter on all ten pages, with Open Graph added to the contact page.
+- `404.html`, and the sitemap now lists both languages.
+- One `<title>` per page, shared by the HTML and by `TITLES` in `app.js`.
+- Asset URLs moved to `?v=5`.
+
+## 6. Waiting on you for a decision
+
+- Publish or keep the branch: nothing is on `main` except the two factual corrections (years and review count). Everything else sits on `site-review-pass`.
 
 ## 5. Facts I still do not have
 
