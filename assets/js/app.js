@@ -6,17 +6,17 @@
   var params = new URLSearchParams(location.search);
 
   var TITLES = {
-    home: { ar: 'إسلام خطاب — لوحات معلومات وتحليل بيانات', en: 'Islam Khattab — Dashboards and data analysis' },
-    services: { ar: 'الخدمات — إسلام خطاب', en: 'Services — Islam Khattab' },
-    projects: { ar: 'الأعمال — إسلام خطاب', en: 'Projects — Islam Khattab' },
-    about: { ar: 'نبذة — إسلام خطاب', en: 'About — Islam Khattab' },
+    home: { ar: 'إسلام خطاب — تقارير ولوحات معلومات لبيانات شركتك', en: 'Islam Khattab — dashboards and reports for your business data' },
+    services: { ar: 'الخدمات — لوحات وتقارير بيانات | إسلام خطاب', en: 'Services — dashboards and reports | Islam Khattab' },
+    projects: { ar: 'الأعمال — دراسات حالة لوحات بيانات | إسلام خطاب', en: 'Projects — dashboard case studies | Islam Khattab' },
+    about: { ar: 'نبذة — إسلام خطاب، محلل بيانات مستقل في القاهرة', en: 'About — Islam Khattab, freelance data analyst in Cairo' },
     contact: { ar: 'تواصل — إسلام خطاب', en: 'Contact — Islam Khattab' }
   };
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } }
 
-  var lang = params.get('lang') || lsGet('pf-lang') || 'ar';
+  var lang = params.get('lang') || root.getAttribute('data-lang') || lsGet('pf-lang') || 'ar';
   if (lang !== 'ar' && lang !== 'en') lang = 'ar';
   var theme = params.get('theme') || lsGet('pf-theme') ||
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
