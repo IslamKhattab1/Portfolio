@@ -1,6 +1,7 @@
 /* Every interface string, both languages. Arabic is the default. */
 window.SITE_I18N = {
   'brand.name': { ar: 'إسلام خطاب', en: 'Islam Khattab' },
+  'brand.short': { ar: 'IK', en: 'IK' },
   'brand.tag': { ar: 'محلل بيانات ومستشار ذكاء أعمال', en: 'Data Analyst & Business Intelligence Consultant' },
   'nav.home': { ar: 'الرئيسية', en: 'Home' },
   'nav.services': { ar: 'الخدمات', en: 'Services' },
