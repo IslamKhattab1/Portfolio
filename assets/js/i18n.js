@@ -1,7 +1,7 @@
 /* Every interface string, both languages. Arabic is the default. */
 window.SITE_I18N = {
   'brand.name': { ar: 'إسلام خطاب', en: 'Islam Khattab' },
-  'brand.tag': { ar: 'تقارير ولوحات معلومات', en: 'Reports and dashboards' },
+  'brand.tag': { ar: 'محلل بيانات ومستشار ذكاء أعمال', en: 'Data Analyst & Business Intelligence Consultant' },
   'nav.home': { ar: 'الرئيسية', en: 'Home' },
   'nav.services': { ar: 'الخدمات', en: 'Services' },
   'nav.projects': { ar: 'الأعمال', en: 'Projects' },
@@ -13,7 +13,7 @@ window.SITE_I18N = {
   'ui.themeAria': { ar: 'تبديل الوضع الليلي', en: 'Toggle dark mode' },
   'ui.menuAria': { ar: 'القائمة', en: 'Menu' },
 
-  'hero.eyebrow': { ar: 'محلل بيانات مستقل', en: 'Freelance data analyst' },
+  'hero.eyebrow': { ar: 'محلل بيانات ومستشار ذكاء أعمال', en: 'Data Analyst & Business Intelligence Consultant' },
   'hero.h1a': { ar: 'أحوّل بياناتك إلى ', en: 'I turn your data into ' },
   'hero.h1grad': { ar: 'تقارير ولوحات معلومات', en: 'reports and dashboards' },
   'hero.h1b': { ar: ' تساعدك على قرار أفضل', en: ' that help you decide better' },
@@ -28,7 +28,7 @@ window.SITE_I18N = {
   'hero.shotAlt': { ar: 'مقتطف من لوحة التحصيل والمالية: منحنى التحصيل الشهري', en: 'A crop of the collections dashboard: monthly collections line chart' },
   'svc5.title': { ar: 'التقارير والتحليل', en: 'Reporting and analysis' },
   'svc5.body': { ar: 'تقارير دورية وتحليل أداء المبيعات والتحصيل والموارد البشرية، بلغة تُقرأ قبل الاجتماع.', en: 'Regular reports and performance analysis across sales, collections and HR, written to be read before the meeting.' },
-  'img.heroAlt': { ar: 'صورة شخصية لإسلام خطاب، محلل بيانات مستقل', en: 'Headshot of Islam Khattab, freelance data analyst' },
+  'img.heroAlt': { ar: 'صورة شخصية لإسلام خطاب، محلل بيانات ومستشار ذكاء أعمال', en: 'Headshot of Islam Khattab, Data Analyst & Business Intelligence Consultant' },
 
   'intro.label': { ar: 'نبذة سريعة', en: 'At a glance' },
   'intro.title': { ar: 'أعمل بشكل مستقل على بيانات الشركات منذ سبتمبر 2022', en: 'Working independently on business data since September 2022' },
@@ -123,8 +123,8 @@ window.SITE_I18N = {
 
   'a.eyebrow': { ar: 'من أنا', en: 'Who I am' },
   'a.title': { ar: 'نبذة', en: 'About' },
-  'a.lead': { ar: 'محلل بيانات مستقل في القاهرة، أبني تقارير ولوحات معلومات لفرق المبيعات والتحصيل والموارد البشرية والعقارات.', en: 'A freelance data analyst in Cairo, building reports and dashboards for sales, collections, HR and real estate teams.' },
-  'a.p1': { ar: 'أنا إسلام خطاب، محلل بيانات مستقل مقيم في القاهرة، وأعمل على بيانات الشركات منذ سبتمبر 2022. أعمل مع الشركات وأصحاب الأعمال على تحويل البيانات المتفرقة إلى تقارير ولوحات معلومات تجيب عن سؤال واحد: كيف يسير العمل الآن، وأين يحتاج تدخّلًا.', en: 'I am Islam Khattab, a freelance data analyst based in Cairo, working on business data since September 2022. I work with companies and business owners to turn scattered data into reports and dashboards that answer one question: how is the business doing right now, and where does it need attention.' },
+  'a.lead': { ar: 'محلل بيانات ومستشار ذكاء أعمال في القاهرة، أبني تقارير ولوحات معلومات لفرق المبيعات والتحصيل والموارد البشرية والعقارات.', en: 'A Data Analyst & Business Intelligence Consultant in Cairo, building reports and dashboards for sales, collections, HR and real estate teams.' },
+  'a.p1': { ar: 'أنا إسلام خطاب، محلل بيانات ومستشار ذكاء أعمال مقيم في القاهرة، وأعمل على بيانات الشركات منذ سبتمبر 2022. أعمل مع الشركات وأصحاب الأعمال على تحويل البيانات المتفرقة إلى تقارير ولوحات معلومات تجيب عن سؤال واحد: كيف يسير العمل الآن، وأين يحتاج تدخّلًا.', en: 'I am Islam Khattab, a Data Analyst & Business Intelligence Consultant based in Cairo, working on business data since September 2022. I work with companies and business owners to turn scattered data into reports and dashboards that answer one question: how is the business doing right now, and where does it need attention.' },
   'a.p2': { ar: 'غالبًا ما أبدأ من ملف ⁨Excel⁩ أو تصدير من نظام، وفيه أعمدة مكرّرة وتنسيقات مختلفة وأرقام لا تتطابق. أراجع البيانات وأرتّبها وأتوثّق من تعريف كل مؤشر معك قبل التصميم، ثم أبني اللوحة على نموذج بيانات واضح.', en: 'I usually start from an Excel file or a system export with duplicated columns, mixed formats and figures that do not reconcile. I review and tidy the data, agree the definition of every KPI with you before designing, then build the dashboard on a clear data model.' },
   'a.p3': { ar: 'أنتهي دائمًا بملف قابل للتعديل مع شرح قصير لطريقة التحديث، لأن اللوحة التي لا تستطيع تحديثها بنفسك تفقد قيمتها بعد الشهر الأول.', en: 'I always finish with an editable file and a short walkthrough of how to refresh it, because a dashboard you cannot update yourself loses its value after the first month.' },
   'a.p4': { ar: 'أتعامل بالعربية والإنجليزية، وأعمل عن بُعد مع عملاء في السعودية والخليج ومصر والشام وشمال أفريقيا وأوروبا.', en: 'I work in Arabic and English, remotely, with clients in Saudi Arabia, the Gulf, Egypt, the Levant, North Africa and Europe.' },
@@ -144,7 +144,7 @@ window.SITE_I18N = {
   'a.f4v': { ar: 'ملف قابل للتعديل مع شرح قصير', en: 'An editable file with a short walkthrough' },
   'a.f5': { ar: 'الخبرة', en: 'Experience' },
   'a.f5v': { ar: 'أكثر من 415 مشروعًا لعملاء في 13 دولة منذ 2022', en: 'Over 415 projects for clients in 13 countries since 2022' },
-  'img.aboutAlt': { ar: 'صورة شخصية لإسلام خطاب، محلل بيانات مستقل مقيم في القاهرة', en: 'Headshot of Islam Khattab, a freelance data analyst based in Cairo' },
+  'img.aboutAlt': { ar: 'صورة شخصية لإسلام خطاب، محلل بيانات ومستشار ذكاء أعمال مقيم في القاهرة', en: 'Headshot of Islam Khattab, a Data Analyst & Business Intelligence Consultant based in Cairo' },
 
   's.eyebrow': { ar: 'الخدمات', en: 'Services' },
   's.title': { ar: 'الخدمات', en: 'Services' },
@@ -301,6 +301,6 @@ window.SITE_I18N = {
   'case.ro.result': { ar: '', en: '' },
   'wa.aria': { ar: 'تواصل على واتساب', en: 'Message on WhatsApp' },
   'wa.cta': { ar: 'ناقش مشروعك على واتساب', en: 'Discuss your project on WhatsApp' },
-  'f.note': { ar: 'تقارير ولوحات معلومات — إسلام خطاب', en: 'Reports and dashboards — Islam Khattab' },
+  'f.note': { ar: 'محلل بيانات ومستشار ذكاء أعمال — إسلام خطاب', en: 'Data Analyst & Business Intelligence Consultant — Islam Khattab' },
   'f.rights': { ar: 'جميع الحقوق محفوظة', en: 'All rights reserved' }
 };

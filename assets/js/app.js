@@ -9,7 +9,7 @@
     home: { ar: 'إسلام خطاب — تقارير ولوحات معلومات لبيانات شركتك', en: 'Islam Khattab — dashboards and reports for your business data' },
     services: { ar: 'الخدمات — لوحات وتقارير بيانات | إسلام خطاب', en: 'Services — dashboards and reports | Islam Khattab' },
     projects: { ar: 'الأعمال — دراسات حالة لوحات بيانات | إسلام خطاب', en: 'Projects — dashboard case studies | Islam Khattab' },
-    about: { ar: 'نبذة — إسلام خطاب، محلل بيانات مستقل في القاهرة', en: 'About — Islam Khattab, freelance data analyst in Cairo' },
+    about: { ar: 'نبذة — إسلام خطاب، محلل بيانات ومستشار ذكاء أعمال في القاهرة', en: 'About — Islam Khattab, Data Analyst & Business Intelligence Consultant in Cairo' },
     contact: { ar: 'تواصل — إسلام خطاب', en: 'Contact — Islam Khattab' }
   };
 
