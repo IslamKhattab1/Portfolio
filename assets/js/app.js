@@ -350,10 +350,11 @@
         dots.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: (Math.random() - 0.5) * 0.22,
-          r: Math.random() * 1.8 + 0.7,
-          a: Math.random() * 0.3 + 0.1
+          vx: (Math.random() - 0.5) * 0.13,
+          vy: (Math.random() - 0.5) * 0.13,
+          r: Math.random() * 1.7 + 0.8,
+          a: Math.random() * 0.26 + 0.1,
+          ph: Math.random() * Math.PI * 2
         });
       }
     }
@@ -361,18 +362,25 @@
       var dark = root.getAttribute('data-theme') === 'dark';
       return dark ? '96,165,250' : '13,148,136';
     }
-    function frame() {
+    function frame(now) {
       ctx.clearRect(0, 0, w, h);
       var c = color();
+      var t = now || 0;
+      var k = root.getAttribute('data-theme') === 'dark' ? 1 : 0.62;
       for (var i = 0; i < dots.length; i++) {
         var d = dots[i];
         d.x += d.vx; d.y += d.vy;
         if (d.x < -10) d.x = w + 10; if (d.x > w + 10) d.x = -10;
         if (d.y < -10) d.y = h + 10; if (d.y > h + 10) d.y = -10;
-        ctx.beginPath();
-        ctx.fillStyle = 'rgba(' + c + ',' + d.a + ')';
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fill();
+        // each dot is a soft glow rather than a hard disc, and it breathes
+        var a = k * d.a * (0.72 + 0.28 * Math.sin(t * 0.00042 + d.ph));
+        var g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 7);
+        g.addColorStop(0, 'rgba(' + c + ',' + (a * 1.15).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(' + c + ',0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r * 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(' + c + ',' + Math.min(0.85, a * 1.8).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
       }
       raf = requestAnimationFrame(frame);
     }
@@ -497,6 +505,34 @@
     view.addEventListener('pointerleave', start);
   }
 
+  /* ---------- soft scroll cue in the hero ---------- */
+  function scrollCue() {
+    var hero = document.querySelector('.hero');
+    if (!hero || hero.querySelector('.scroll-cue')) return;
+    var cue = document.createElement('span');
+    cue.className = 'scroll-cue';
+    cue.setAttribute('aria-hidden', 'true');
+    hero.appendChild(cue);
+    var sync = function () {
+      var y = window.scrollY;
+      cue.classList.toggle('is-on', y < 40);
+      cue.classList.toggle('is-gone', y >= 40);
+    };
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+  }
+
+  /* ---------- soft halo behind each portrait ---------- */
+  function portraitHalo() {
+    document.querySelectorAll('.portrait').forEach(function (p) {
+      if (p.querySelector('.halo')) return;
+      var h = document.createElement('span');
+      h.className = 'halo';
+      h.setAttribute('aria-hidden', 'true');
+      p.insertBefore(h, p.firstChild);
+    });
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     applyLang(lang);
@@ -507,6 +543,8 @@
     tilt();
     readBar();
     heroRoll();
+    scrollCue();
+    portraitHalo();
     particles();
     cardPointer();
     chipPointer();
