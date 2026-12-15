@@ -397,3 +397,7 @@ html[dir="ltr"] .case-nav .cn-prev svg{transform:scaleX(-1)}
   .nav a{padding-inline:8px;font-size:.88rem}
 }
 .fcard[data-nozoom] .fshot img{cursor:pointer}
+
+/* the summary card is one link, so nothing inside it should carry the link
+   underline. The home page cards had it too. */
+.fcard{text-decoration:none}
