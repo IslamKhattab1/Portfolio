@@ -130,12 +130,13 @@
     var host = document.getElementById('review-host');
     if (!host || !window.SITE_REVIEWS) return;
     var html = '';
-    window.SITE_REVIEWS.forEach(function (r, i) {
+    window.SITE_REVIEWS.slice(0, 3).forEach(function (r, i) {
       var initial = r.name.trim().charAt(0).toUpperCase();
       html += '<article class="tcard reveal" data-delay="' + (i % 3) + '">' +
         '<span class="qm" aria-hidden="true">”</span>' +
         '<div style="position:relative;width:max-content">' + starRow(r.rating) + '</div>' +
         '<blockquote dir="auto">' + escapeHtml(r.text[lang]) + '</blockquote>' +
+        '<button class="tmore-btn" type="button" aria-expanded="false" data-i18n="testi.more">' + ((window.SITE_I18N && window.SITE_I18N['testi.more'][lang]) || 'اقرأ المزيد') + '</button>' +
         '<div class="tfoot">' +
         '<span class="avatar" aria-hidden="true">' + escapeHtml(initial) + '</span>' +
         '<span class="tmeta"><b dir="auto">' + escapeHtml(r.name) + '</b><span dir="auto">' + escapeHtml(r.service[lang]) + '</span></span>' +
@@ -642,6 +643,46 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLightbox);
   else initLightbox();
+
+  /* ---- reviews: read more per card ---- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.tmore-btn');
+    if (!btn) return;
+    var card = btn.closest('.tcard');
+    if (!card) return;
+    var open = card.classList.toggle('is-expanded');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var lang = document.documentElement.getAttribute('lang') || 'ar';
+    var key = open ? 'testi.less' : 'testi.more';
+    var entry = window.SITE_I18N && window.SITE_I18N[key];
+    if (entry) btn.textContent = entry[lang] || entry.ar;
+  });
+
+  /* ---- request page: preselect a package from ?pkg= ---- */
+  (function () {
+    if (document.body.getAttribute('data-page') !== 'request') return;
+    var m = /[?&]pkg=([123])\b/.exec(window.location.search);
+    if (!m) return;
+    var radio = document.getElementById('pkg-' + m[1]);
+    if (!radio) return;
+    radio.checked = true;
+    radio.dispatchEvent(new Event('change', { bubbles: true }));
+    if (window.pfQuote) window.pfQuote();
+  })();
+
+  /* ---- reviews: read more per card ---- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.tmore-btn');
+    if (!btn) return;
+    var card = btn.closest('.tcard');
+    if (!card) return;
+    var open = card.classList.toggle('is-expanded');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var lang = document.documentElement.getAttribute('lang') || 'ar';
+    var key = open ? 'testi.less' : 'testi.more';
+    var entry = window.SITE_I18N && window.SITE_I18N[key];
+    if (entry) btn.textContent = entry[lang] || entry.ar;
+  });
 
   /* ---- reviews: three on phones, then "show all" ---- */
   var grid = document.getElementById('review-host');

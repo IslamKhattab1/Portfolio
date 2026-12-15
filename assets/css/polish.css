@@ -539,3 +539,26 @@ html[data-theme="dark"] .addon-check:checked ~ .addon-box{background:var(--brand
 .pay-note p{margin:0}
 html[data-theme="dark"] .pay-note{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.10)}
 @media (max-width:420px){ .pay-note{font-size:.86rem;padding:12px 14px} }
+
+/* 13. "what do you need" cards, review clamp, closing note */
+.need-grid{display:grid;gap:16px}
+@media (min-width:760px){.need-grid{grid-template-columns:repeat(3,1fr)}}
+.need-card{
+  display:flex;flex-direction:column;gap:8px;padding:24px 22px;border-radius:var(--r);
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  text-decoration:none;color:inherit;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease);
+}
+.need-card:hover,.need-card:focus-visible{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--brand) 40%,var(--line));text-decoration:none}
+.need-card b{font-size:1.05rem;line-height:1.5}
+.need-meta{color:var(--muted);font-size:.92rem}
+.need-go{margin-top:auto;padding-top:12px;font-weight:700;font-size:.9rem;color:var(--brand-ink)}
+.need-go::after{content:" ←";display:inline-block}
+html[dir="rtl"] .need-go::after{content:" ←"}
+.tcard blockquote{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tcard.is-expanded blockquote{display:block;overflow:visible;-webkit-line-clamp:unset}
+.tmore-btn{
+  margin-top:10px;background:none;border:0;padding:0;font:inherit;font-size:.86rem;font-weight:700;
+  color:var(--brand-ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+}
+.cl-note{margin-top:12px;font-size:.82rem;color:var(--muted)}
+html[data-theme="dark"] .need-card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.10)}
