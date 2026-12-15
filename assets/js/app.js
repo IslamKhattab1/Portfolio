@@ -10,7 +10,8 @@
     services: { ar: 'الخدمات — لوحات وتقارير بيانات | إسلام خطاب', en: 'Services — dashboards and reports | Islam Khattab' },
     projects: { ar: 'الأعمال — دراسات حالة لوحات بيانات | إسلام خطاب', en: 'Projects — dashboard case studies | Islam Khattab' },
     about: { ar: 'نبذة — إسلام خطاب، محلل بيانات ومستشار ذكاء أعمال في القاهرة', en: 'About — Islam Khattab, Data Analyst & Business Intelligence Consultant in Cairo' },
-    contact: { ar: 'تواصل — إسلام خطاب', en: 'Contact — Islam Khattab' }
+    contact: { ar: 'تواصل — إسلام خطاب', en: 'Contact — Islam Khattab' },
+    request: { ar: 'طلب خدمة — الباقات والأسعار | إسلام خطاب', en: 'Request a service — packages and prices | Islam Khattab' }
   };
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
@@ -179,11 +180,11 @@
 
   /* ---------- contact: whatsapp prefilled message ---------- */
   function applyWaLink() {
-    var a = document.querySelector('[data-wa]');
-    if (!a) return;
-    var num = a.getAttribute('data-wa');
-    var msg = t('c.waMsg');
-    a.setAttribute('href', 'https://wa.me/' + num + (msg ? '?text=' + encodeURIComponent(msg) : ''));
+    document.querySelectorAll('[data-wa]').forEach(function (a) {
+      var num = a.getAttribute('data-wa');
+      var msg = t(a.getAttribute('data-wa-msg') || 'c.waMsg');
+      a.setAttribute('href', 'https://wa.me/' + num + (msg ? '?text=' + encodeURIComponent(msg) : ''));
+    });
   }
 
   /* ---------- contact: copy to clipboard ---------- */
@@ -595,7 +596,10 @@
       if (Math.abs(e.clientX - downX) > 8 || Math.abs(e.clientY - downY) > 8) dragged = true;
     }, true);
     document.addEventListener('click', function (e) {
-      var img = e.target.closest ? e.target.closest('.case-shot img, .fshot img') : null;
+      var img = e.target.closest ? e.target.closest('.case-shot img, .case-hero-shot img, .fshot img') : null;
+      /* On the projects list a card image is the way into the case study, so it
+         navigates instead of opening the lightbox. */
+      if (img && img.closest('[data-nozoom]')) img = null;
       if (img && !e.target.closest('.lightbox')) {
         e.preventDefault();
         var full = img.currentSrc || img.src;

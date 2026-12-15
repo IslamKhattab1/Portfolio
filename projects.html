@@ -28,7 +28,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d9488'/%3E%3Cpath d='M8 21l5-6 4 3 7-9' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=14">
-<link rel="stylesheet" href="assets/css/polish.css?v=21">
+<link rel="stylesheet" href="assets/css/polish.css?v=22">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,6 +50,7 @@
     <nav class="nav" id="site-nav" aria-label="صفحات الموقع">
       <a href="index.html" data-i18n="nav.home">الرئيسية</a>
       <a href="services.html" data-i18n="nav.services">الخدمات</a>
+      <a href="request.html" data-i18n="nav.request">الباقات</a>
       <a href="projects.html" data-i18n="nav.projects">الأعمال</a>
       <a href="about.html" data-i18n="nav.about">نبذة</a>
       <a href="contact.html" data-i18n="nav.contact">تواصل</a>
@@ -74,7 +75,7 @@
     <div class="section-head reveal" style="max-width:760px">
       <span class="eyebrow" data-i18n="k.eyebrow">الأعمال</span>
       <h1 data-i18n="k.title" style="font-size:clamp(2rem,4vw,2.9rem);margin-top:12px;letter-spacing:-.022em">الأعمال</h1>
-      <p data-i18n="k.lead" style="margin-top:14px;color:var(--muted);font-size:1.06rem">خمس لوحات معلومات، كل واحدة كدراسة حالة: ما تتابعه، والبيانات التي تبدأ منها، والأدوات المستخدمة، والقرارات التي تدعمها.</p>
+      <p data-i18n="k.lead" style="margin-top:14px;color:var(--muted);font-size:1.06rem">خمس لوحات معلومات. كل بطاقة تعرض ملخصًا سريعًا، وتفتح دراسة الحالة الكاملة: ما تتابعه اللوحة، والبيانات التي تبدأ منها، والأدوات، والقرارات التي تدعمها.</p>
     </div>
   </div>
 </section>
@@ -82,111 +83,68 @@
 <section class="section" style="padding-top:0">
   <div class="wrap">
 
-    <article class="case reveal" id="financial-collections">
-      <div class="case-shot"><picture><source type="image/webp" srcset="assets/img/projects/webp/financial-collections-600.webp 600w, assets/img/projects/webp/financial-collections-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw"><img src="assets/img/projects/financial-collections.jpg" width="1200" height="653" alt="لوحة التحصيل والمالية: مؤشرات المحصّل والمستهدف والمتأخرات" data-i18n-alt="k1.alt" loading="eager" decoding="async" class="zoom"></picture></div>
-      <div>
-        <div class="case-head"><span class="chip" data-tool="excel">Excel</span><span class="chip" data-i18n="k.fin">المالية</span></div>
-        <h2 data-i18n="k1.t">لوحة التحصيل والمالية</h2>
-        <p class="case-lead" data-i18n="k1.lead">لوحة تحصيل لشركة تعمل على ملفات <bdi>Excel</bdi><span class="sep">،</span> تجمع المحصّل والمستحق والمتأخر في شاشة واحدة.</p>
-        <div class="case-grid">
-          <div class="case-item"><h3 data-i18n="p.tracks">ما تتابعه اللوحة</h3><p data-i18n="k1.tracks">المبالغ المحصّلة والأرصدة المستحقة والمتأخرات عبر الفترات، مع كفاءة التحصيل وأنماط السداد ومؤشرات الأداء المالي.</p></div>
-          <div class="case-item"><h3 data-i18n="p.starts">البيانات التي تبدأ منها</h3><p data-i18n="k1.starts">سجل بأرصدة العملاء والمبالغ المحصّلة وتواريخ الاستحقاق والسداد، مصدّر من ملفات الحسابات.</p></div>
-          <div class="case-item"><h3 data-i18n="p.tools">الأدوات</h3><p data-i18n="k1.tools"><bdi>Excel</bdi><span class="sep">،</span> <bdi>Power Query</bdi><span class="sep">،</span> <bdi>PivotTables</bdi><span class="sep">،</span> <bdi>PivotCharts</bdi>.</p></div>
-          <div class="case-item"><h3 data-i18n="p.decides">القرارات التي تدعمها</h3><p data-i18n="k1.decides">أي الحسابات تُتابع أولًا، ومقارنة التحصيل بين الفترات قبل اجتماع المالية.</p></div>
+    <div class="fgrid">
+      <a class="fcard reveal" data-nozoom data-delay="1" href="project-financial-collections.html">
+        <div class="fshot"><picture><source type="image/webp" srcset="assets/img/projects/webp/financial-collections-600.webp 600w, assets/img/projects/webp/financial-collections-1200.webp 1200w" sizes="(min-width:1000px) 340px, (min-width:760px) 46vw, 92vw"><img src="assets/img/projects/financial-collections.jpg" width="1200" height="653" alt="لوحة التحصيل والمالية: مؤشرات المحصّل والمستهدف والمتأخرات" data-i18n-alt="k1.alt" loading="eager" decoding="async" class="zoom"></picture></div>
+        <div class="fbody">
+          <h2 data-i18n="k1.t">لوحة التحصيل والمالية</h2>
+          <p data-i18n="k1.lead">لوحة تحصيل لشركة تعمل على ملفات <bdi>Excel</bdi>، تجمع المحصّل والمستحق والمتأخر في شاشة واحدة.</p>
+          <div class="ptags"><span class="chip" data-tool="excel">Excel</span><span class="chip" data-i18n="k.fin">المالية</span></div>
+          <span class="fmore"><span data-i18n="case.details">تفاصيل المشروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
         </div>
-        <div class="case-grid case-extra">
-          <div class="case-item" data-case-field><h3 data-i18n="p.problem">المشكلة قبل اللوحة</h3><p data-i18n="case.fc.problem"></p></div>
-          <div class="case-item" data-case-field><h3 data-i18n="p.built">ما الذي بنيته</h3><p data-i18n="case.fc.built"></p></div>
-          <div class="case-item" data-case-field><h3 data-i18n="p.result">ما الذي تغيّر بعدها</h3><p data-i18n="case.fc.result"></p></div>
+      </a>
+      <a class="fcard reveal" data-nozoom data-delay="2" href="project-sales-performance.html">
+        <div class="fshot"><picture><source type="image/webp" srcset="assets/img/projects/webp/sales-performance-600.webp 600w, assets/img/projects/webp/sales-performance-1200.webp 1200w" sizes="(min-width:1000px) 340px, (min-width:760px) 46vw, 92vw"><img src="assets/img/projects/sales-performance.jpg" width="1200" height="615" alt="لوحة أداء المبيعات والتحليلات: الإيراد وأداء المستشارين وقنوات الإعلان" data-i18n-alt="k2.alt" loading="lazy" decoding="async" class="zoom"></picture></div>
+        <div class="fbody">
+          <h2 data-i18n="k2.t">لوحة أداء المبيعات وتحليلات الأعمال</h2>
+          <p data-i18n="k2.lead">لوحة واحدة تجمع الإيراد وأداء الفريق وقنوات الإعلان بدل تقارير منفصلة.</p>
+          <div class="ptags"><span class="chip" data-tool="excel">Excel</span><span class="chip" data-i18n="k.sales">المبيعات</span></div>
+          <span class="fmore"><span data-i18n="case.details">تفاصيل المشروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
         </div>
-      <p class="case-wa"><a class="btn btn-ghost" href="https://wa.me/201146349905" target="_blank" rel="noopener"><span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg></span><span data-i18n="wa.cta">ناقش مشروعك على واتساب</span></a></p>
-      </div>
-      </article>
+      </a>
+      <a class="fcard reveal" data-nozoom data-delay="3" href="project-project-risk.html">
+        <div class="fshot"><picture><source type="image/webp" srcset="assets/img/projects/webp/project-risk-600.webp 600w, assets/img/projects/webp/project-risk-1200.webp 1200w" sizes="(min-width:1000px) 340px, (min-width:760px) 46vw, 92vw"><img src="assets/img/projects/project-risk.jpg" width="1200" height="655" alt="لوحة سجل المخاطر وتحليل المخاطر: توزيع المخاطر ومستوياتها ومراحل المشروع" data-i18n-alt="k3.alt" loading="lazy" decoding="async" class="zoom"></picture></div>
+        <div class="fbody">
+          <h2 data-i18n="k3.t">لوحة سجل المخاطر وتحليل المخاطر</h2>
+          <p data-i18n="k3.lead">سجل مخاطر المشاريع في صورة تُقرأ سريعًا، بدل جدول طويل يُفتح عند الحاجة فقط.</p>
+          <div class="ptags"><span class="chip" data-tool="excel">Excel</span><span class="chip" data-i18n="k.pm">إدارة المشاريع</span></div>
+          <span class="fmore"><span data-i18n="case.details">تفاصيل المشروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="fcard reveal" data-nozoom data-delay="1" href="project-real-estate-sales.html">
+        <div class="fshot"><picture><source type="image/webp" srcset="assets/img/projects/webp/real-estate-sales-600.webp 600w, assets/img/projects/webp/real-estate-sales-1200.webp 1200w" sizes="(min-width:1000px) 340px, (min-width:760px) 46vw, 92vw"><img src="assets/img/projects/real-estate-sales.jpg" width="1200" height="1078" alt="لوحة تحليل المبيعات والتحصيل العقاري: المبيعات والعمولات وحالة الوحدات" data-i18n-alt="k4.alt" loading="lazy" decoding="async" class="zoom"></picture></div>
+        <div class="fbody">
+          <h2 data-i18n="k4.t">لوحة تحليل المبيعات والتحصيل العقاري</h2>
+          <p data-i18n="k4.lead">لوحة لإدارة المبيعات والتحصيل في شركة عقارية، بمرشّحات حسب المشروع والسنة والشهر والربع.</p>
+          <div class="ptags"><span class="chip" data-tool="excel">Excel</span><span class="chip" data-i18n="k.re">العقارات</span></div>
+          <span class="fmore"><span data-i18n="case.details">تفاصيل المشروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="fcard reveal" data-nozoom data-delay="2" href="project-real-estate-occupancy.html">
+        <div class="fshot"><picture><source type="image/webp" srcset="assets/img/projects/webp/real-estate-occupancy-600.webp 600w, assets/img/projects/webp/real-estate-occupancy-1200.webp 1200w" sizes="(min-width:1000px) 340px, (min-width:760px) 46vw, 92vw"><img src="assets/img/projects/real-estate-occupancy.jpg" width="1200" height="986" alt="لوحة الإشغال وإدارة العقارات: نسب الإشغال وإيرادات الإيجار وأداء العقود" data-i18n-alt="k5.alt" loading="lazy" decoding="async" class="zoom"></picture></div>
+        <div class="fbody">
+          <h2 data-i18n="k5.t">لوحة الإشغال وإدارة العقارات</h2>
+          <p data-i18n="k5.lead">لوحة تحليلية لمجمع سكني يضم 640 وحدة عقارية، تتابع الإشغال والإيراد والعقود.</p>
+          <div class="ptags"><span class="chip" data-tool="excel">Excel</span><span class="chip" data-i18n="k.re">العقارات</span></div>
+          <span class="fmore"><span data-i18n="case.details">تفاصيل المشروع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
 
-    <article class="case reveal" id="sales-performance">
-      <div class="case-shot"><picture><source type="image/webp" srcset="assets/img/projects/webp/sales-performance-600.webp 600w, assets/img/projects/webp/sales-performance-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw"><img src="assets/img/projects/sales-performance.jpg" width="1200" height="615" alt="لوحة أداء المبيعات والتحليلات: الإيراد وأداء المستشارين وقنوات الإعلان" data-i18n-alt="k2.alt" loading="lazy" decoding="async" class="zoom"></picture></div>
-      <div>
-        <div class="case-head"><span class="chip" data-tool="excel">Excel</span><span class="chip" data-i18n="k.sales">المبيعات</span></div>
-        <h2 data-i18n="k2.t">لوحة أداء المبيعات وتحليلات الأعمال</h2>
-        <p class="case-lead" data-i18n="k2.lead">لوحة واحدة تجمع الإيراد وأداء الفريق وقنوات الإعلان بدل تقارير منفصلة.</p>
-        <div class="case-grid">
-          <div class="case-item"><h3 data-i18n="p.tracks">ما تتابعه اللوحة</h3><p data-i18n="k2.tracks">الإيرادات وأداء المبيعات وترتيب المستشارين وحالة السداد وقنوات الإعلان ونشاط التدريب.</p></div>
-          <div class="case-item"><h3 data-i18n="p.starts">البيانات التي تبدأ منها</h3><p data-i18n="k2.starts">سجلات المبيعات لكل مستشار وحالة السداد ومصادر العملاء من قنوات الإعلان.</p></div>
-          <div class="case-item"><h3 data-i18n="p.tools">الأدوات</h3><p data-i18n="k2.tools"><bdi>Excel</bdi> مع مرشّحات تفاعلية ورسوم متحركة ومؤشرات أداء.</p></div>
-          <div class="case-item"><h3 data-i18n="p.decides">القرارات التي تدعمها</h3><p data-i18n="k2.decides">مقارنة أداء الفريق، ومعرفة القناة التي تأتي منها المبيعات، ومتابعة الاتجاهات الشهرية.</p></div>
-        </div>
-        <div class="case-grid case-extra">
-          <div class="case-item" data-case-field><h3 data-i18n="p.problem">المشكلة قبل اللوحة</h3><p data-i18n="case.sp.problem"></p></div>
-          <div class="case-item" data-case-field><h3 data-i18n="p.built">ما الذي بنيته</h3><p data-i18n="case.sp.built"></p></div>
-          <div class="case-item" data-case-field><h3 data-i18n="p.result">ما الذي تغيّر بعدها</h3><p data-i18n="case.sp.result"></p></div>
-        </div>
-      <p class="case-wa"><a class="btn btn-ghost" href="https://wa.me/201146349905" target="_blank" rel="noopener"><span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg></span><span data-i18n="wa.cta">ناقش مشروعك على واتساب</span></a></p>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="wa-band reveal">
+      <div class="wa-copy">
+        <b data-i18n="wa.bandT">عندك مشروع مشابه؟</b>
+        <p data-i18n="wa.bandP">ابعتلي صورة من ملفك أو وصفًا قصيرًا على واتساب، وأرد عليك بنطاق العمل والوقت والسعر.</p>
       </div>
-      </article>
-
-    <article class="case reveal" id="project-risk">
-      <div class="case-shot"><picture><source type="image/webp" srcset="assets/img/projects/webp/project-risk-600.webp 600w, assets/img/projects/webp/project-risk-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw"><img src="assets/img/projects/project-risk.jpg" width="1200" height="655" alt="لوحة سجل المخاطر وتحليل المخاطر: توزيع المخاطر ومستوياتها ومراحل المشروع" data-i18n-alt="k3.alt" loading="lazy" decoding="async" class="zoom"></picture></div>
-      <div>
-        <div class="case-head"><span class="chip" data-tool="excel">Excel</span><span class="chip" data-i18n="k.pm">إدارة المشاريع</span></div>
-        <h2 data-i18n="k3.t">لوحة سجل المخاطر وتحليل المخاطر</h2>
-        <p class="case-lead" data-i18n="k3.lead">سجل مخاطر المشاريع في صورة تُقرأ سريعًا، بدل جدول طويل يُفتح عند الحاجة فقط.</p>
-        <div class="case-grid">
-          <div class="case-item"><h3 data-i18n="p.tracks">ما تتابعه اللوحة</h3><p data-i18n="k3.tracks">توزيع المخاطر ومستويات خطورتها ومراحل المشروع ومالكو المخاطر واستراتيجيات الاستجابة وحالة كل خطر، مع اتجاه المخاطر عبر الزمن.</p></div>
-          <div class="case-item"><h3 data-i18n="p.starts">البيانات التي تبدأ منها</h3><p data-i18n="k3.starts">سجل المخاطر: وصف كل خطر ومرحلته ومالكه واحتماله وأثره واستراتيجية الاستجابة وحالته.</p></div>
-          <div class="case-item"><h3 data-i18n="p.tools">الأدوات</h3><p data-i18n="k3.tools"><bdi>Excel</bdi><span class="sep">،</span> <bdi>PivotTables</bdi> ومخططات لتوزيع المخاطر واتجاهها.</p></div>
-          <div class="case-item"><h3 data-i18n="p.decides">القرارات التي تدعمها</h3><p data-i18n="k3.decides">أي المخاطر تحتاج تدخلًا أولًا، وأي مرحلة في المشروع تتركّز فيها المخاطر.</p></div>
-        </div>
-        <div class="case-grid case-extra">
-          <div class="case-item" data-case-field><h3 data-i18n="p.problem">المشكلة قبل اللوحة</h3><p data-i18n="case.pr.problem"></p></div>
-          <div class="case-item" data-case-field><h3 data-i18n="p.built">ما الذي بنيته</h3><p data-i18n="case.pr.built"></p></div>
-          <div class="case-item" data-case-field><h3 data-i18n="p.result">ما الذي تغيّر بعدها</h3><p data-i18n="case.pr.result"></p></div>
-        </div>
-      <p class="case-wa"><a class="btn btn-ghost" href="https://wa.me/201146349905" target="_blank" rel="noopener"><span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg></span><span data-i18n="wa.cta">ناقش مشروعك على واتساب</span></a></p>
-      </div>
-      </article>
-
-    <article class="case reveal" id="real-estate-sales">
-      <div class="case-shot"><picture><source type="image/webp" srcset="assets/img/projects/webp/real-estate-sales-600.webp 600w, assets/img/projects/webp/real-estate-sales-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw"><img src="assets/img/projects/real-estate-sales.jpg" width="1200" height="1078" alt="لوحة تحليل المبيعات والتحصيل العقاري: المبيعات والعمولات وحالة الوحدات" data-i18n-alt="k4.alt" loading="lazy" decoding="async" class="zoom"></picture></div>
-      <div>
-        <div class="case-head"><span class="chip" data-tool="excel">Excel</span><span class="chip" data-i18n="k.re">العقارات</span></div>
-        <h2 data-i18n="k4.t">لوحة تحليل المبيعات والتحصيل العقاري</h2>
-        <p class="case-lead" data-i18n="k4.lead">لوحة لإدارة المبيعات والتحصيل في شركة عقارية، بمرشّحات حسب المشروع والسنة والشهر والربع.</p>
-        <div class="case-grid">
-          <div class="case-item"><h3 data-i18n="p.tracks">ما تتابعه اللوحة</h3><p data-i18n="k4.tracks">إجمالي المبيعات والعمولات والمبالغ المحصّلة والمستحقة وحالة الوحدات وأداء المشاريع وترتيب الوسطاء.</p></div>
-          <div class="case-item"><h3 data-i18n="p.starts">البيانات التي تبدأ منها</h3><p data-i18n="k4.starts">سجلات الوحدات والمبيعات والوسطاء والعمولات والمبالغ المحصّلة شهريًا.</p></div>
-          <div class="case-item"><h3 data-i18n="p.tools">الأدوات</h3><p data-i18n="k4.tools"><bdi>Excel</bdi> مع مرشّحات للمشروع والسنة والشهر والربع<span class="sep">،</span> وتحليل الاتجاهات الشهرية.</p></div>
-          <div class="case-item"><h3 data-i18n="p.decides">القرارات التي تدعمها</h3><p data-i18n="k4.decides">أي مشروع أو وسيط يحتاج متابعة، وقراءة اتجاه التحصيل قبل قرار البيع التالي.</p></div>
-        </div>
-        <div class="case-grid case-extra">
-          <div class="case-item" data-case-field><h3 data-i18n="p.problem">المشكلة قبل اللوحة</h3><p data-i18n="case.res.problem"></p></div>
-          <div class="case-item" data-case-field><h3 data-i18n="p.built">ما الذي بنيته</h3><p data-i18n="case.res.built"></p></div>
-          <div class="case-item" data-case-field><h3 data-i18n="p.result">ما الذي تغيّر بعدها</h3><p data-i18n="case.res.result"></p></div>
-        </div>
-      <p class="case-wa"><a class="btn btn-ghost" href="https://wa.me/201146349905" target="_blank" rel="noopener"><span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg></span><span data-i18n="wa.cta">ناقش مشروعك على واتساب</span></a></p>
-      </div>
-      </article>
-
-    <article class="case reveal" id="real-estate-occupancy">
-      <div class="case-shot"><picture><source type="image/webp" srcset="assets/img/projects/webp/real-estate-occupancy-600.webp 600w, assets/img/projects/webp/real-estate-occupancy-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw"><img src="assets/img/projects/real-estate-occupancy.jpg" width="1200" height="986" alt="لوحة الإشغال وإدارة العقارات: نسب الإشغال وإيرادات الإيجار وأداء العقود" data-i18n-alt="k5.alt" loading="lazy" decoding="async" class="zoom"></picture></div>
-      <div>
-        <div class="case-head"><span class="chip" data-tool="excel">Excel</span><span class="chip" data-i18n="k.re">العقارات</span></div>
-        <h2 data-i18n="k5.t">لوحة الإشغال وإدارة العقارات</h2>
-        <p class="case-lead" data-i18n="k5.lead">لوحة تحليلية لمجمع سكني يضم 640 وحدة عقارية، تتابع الإشغال والإيراد والعقود.</p>
-        <div class="case-grid">
-          <div class="case-item"><h3 data-i18n="p.tracks">ما تتابعه اللوحة</h3><p data-i18n="k5.tracks">نسب الإشغال وتوزيع الوحدات وإيرادات الإيجار وأداء العقود، مع الإيراد السنوي وفئات الوحدات وبيانات العملاء وفترات العقود.</p></div>
-          <div class="case-item"><h3 data-i18n="p.starts">البيانات التي تبدأ منها</h3><p data-i18n="k5.starts">قائمة الوحدات وفئاتها، وعقود الإيجار وتواريخها، وبيانات المستأجرين.</p></div>
-          <div class="case-item"><h3 data-i18n="p.tools">الأدوات</h3><p data-i18n="k5.tools"><bdi>Excel</bdi><span class="sep">،</span> <bdi>PivotTables</bdi> ومخططات لتوزيع الوحدات والإيراد السنوي.</p></div>
-          <div class="case-item"><h3 data-i18n="p.decides">القرارات التي تدعمها</h3><p data-i18n="k5.decides">الوحدات الشاغرة التي تحتاج تسويقًا، وفئات الوحدات الأعلى إيرادًا، والعقود التي تنتهي قريبًا.</p></div>
-        </div>
-        <div class="case-grid case-extra">
-          <div class="case-item" data-case-field><h3 data-i18n="p.problem">المشكلة قبل اللوحة</h3><p data-i18n="case.ro.problem"></p></div>
-          <div class="case-item" data-case-field><h3 data-i18n="p.built">ما الذي بنيته</h3><p data-i18n="case.ro.built"></p></div>
-          <div class="case-item" data-case-field><h3 data-i18n="p.result">ما الذي تغيّر بعدها</h3><p data-i18n="case.ro.result"></p></div>
-        </div>
-      <p class="case-wa"><a class="btn btn-ghost" href="https://wa.me/201146349905" target="_blank" rel="noopener"><span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg></span><span data-i18n="wa.cta">ناقش مشروعك على واتساب</span></a></p>
-      </div>
-      </article>
-
+      <a class="btn btn-wa" href="https://wa.me/201146349905" data-wa="201146349905" data-wa-msg="wa.msg" target="_blank" rel="noopener">
+        <span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg></span>
+        <span data-i18n="wa.cta">ناقش مشروعك على واتساب</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -215,6 +173,7 @@
     <nav class="foot-nav" aria-label="صفحات الموقع">
       <a href="index.html" data-i18n="nav.home">الرئيسية</a>
       <a href="services.html" data-i18n="nav.services">الخدمات</a>
+      <a href="request.html" data-i18n="nav.request">الباقات</a>
       <a href="projects.html" data-i18n="nav.projects">الأعمال</a>
       <a href="about.html" data-i18n="nav.about">نبذة</a>
       <a href="contact.html" data-i18n="nav.contact">تواصل</a>
@@ -222,9 +181,9 @@
     <p class="foot-note"><span data-i18n="f.rights">جميع الحقوق محفوظة</span> © <span id="year">2026</span></p>
   </div>
 </footer>
-<script src="assets/js/i18n.js?v=16"></script>
+<script src="assets/js/i18n.js?v=17"></script>
 <script src="assets/js/data.js?v=13"></script>
-<script src="assets/js/app.js?v=16"></script>
+<script src="assets/js/app.js?v=17"></script>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة بالحجم الكامل" data-i18n-aria="lb.label">
   <button class="lb-close" type="button" aria-label="إغلاق" data-i18n-aria="lb.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <img alt="">
