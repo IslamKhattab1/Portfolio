@@ -562,3 +562,16 @@ html[dir="rtl"] .need-go::after{content:" ←"}
 }
 .cl-note{margin-top:12px;font-size:.82rem;color:var(--muted)}
 html[data-theme="dark"] .need-card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.10)}
+
+/* 14. folded technical details, about languages line */
+.svc-more{margin-top:6px;border:1px solid var(--line-soft);border-radius:var(--r-sm);background:var(--surface-2)}
+.svc-more>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:.92rem;color:var(--brand-ink);list-style:none}
+.svc-more>summary::-webkit-details-marker{display:none}
+.svc-more>summary::after{content:"+";float:inline-end;font-weight:800}
+.svc-more[open]>summary::after{content:"–"}
+.svc-more>div{padding:0 16px 14px}
+.about-langs{margin-top:16px;font-size:.95rem;color:var(--muted)}
+html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.10)}
+
+/* 15. three equal "how I work" cards on the about page */
+@media (min-width:900px){.why-grid.about-three{grid-template-columns:repeat(3,1fr)}}
