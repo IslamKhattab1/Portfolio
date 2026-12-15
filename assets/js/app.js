@@ -77,6 +77,7 @@
       else { var v = t(key); if (v) setText(el, v); }
     });
     if (window.pfSyncCaseFields) window.pfSyncCaseFields();
+    if (window.pfQuote) window.pfQuote();
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
     });
@@ -679,6 +680,115 @@
     }
   };
   window.pfSyncCaseFields();
+})();
+
+/* Package and add-ons selector: one package, any add-ons, a live total, and the
+   WhatsApp message rebuilt from whatever is chosen right now. */
+(function () {
+  'use strict';
+  var box = document.getElementById('quote');
+  if (!box) return;
+
+  var radios = document.querySelectorAll('input[name="pkg"]');
+  var checks = document.querySelectorAll('input[name="addon"]');
+  var outPkg = document.getElementById('q-pkg');
+  var outAdd = document.getElementById('q-addons');
+  var outTotal = document.getElementById('q-total');
+  var outSave = document.getElementById('q-save');
+  var wa = document.getElementById('q-wa');
+  if (!radios.length || !outPkg || !outTotal) return;
+
+  function lang() {
+    return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'ar';
+  }
+  function s(key) {
+    var e = window.SITE_I18N && window.SITE_I18N[key];
+    if (!e) return '';
+    return String(e[lang()] || e.ar).replace(/[\u2068\u2069]/g, '');
+  }
+  function money(n) { return '$' + n; }
+  function fill(tpl, map) {
+    return tpl.replace(/\{(\w+)\}/g, function (m, k) {
+      return map[k] !== undefined ? map[k] : m;
+    });
+  }
+  function text(el) {
+    return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function update() {
+    var pkg = document.querySelector('input[name="pkg"]:checked');
+    if (!pkg) return;
+    var card = pkg.closest('.tier');
+    var name = text(card && card.querySelector('h2'));
+    var price = parseInt(pkg.getAttribute('data-price'), 10) || 0;
+    var was = parseInt(pkg.getAttribute('data-was'), 10) || 0;
+
+    var chosen = [];
+    var total = price;
+    Array.prototype.forEach.call(checks, function (c) {
+      if (!c.checked) return;
+      var row = c.closest('.addon');
+      var p = parseInt(c.getAttribute('data-price'), 10) || 0;
+      chosen.push({ name: text(row && row.querySelector('.addon-body b')), price: p });
+      total += p;
+    });
+
+    outPkg.textContent = name;
+    outAdd.textContent = chosen.length
+      ? chosen.map(function (a) { return a.name + ' (' + money(a.price) + ')'; }).join(s('q.sep'))
+      : s('q.none');
+    outTotal.textContent = money(total);
+    if (outSave) {
+      outSave.textContent = was > price ? fill(s('q.save'), { amount: money(was - price) }) : '';
+    }
+
+    if (wa) {
+      var list = chosen.length
+        ? fill(s('q.msgAddons'), {
+            list: chosen.map(function (a) { return a.name + ' (+' + money(a.price) + ')'; }).join(s('q.sep'))
+          })
+        : s('q.msgNone');
+      var msg = [
+        fill(s('q.msgIntro'), { pkg: name, price: money(price) }),
+        list,
+        fill(s('q.msgTotal'), { total: money(total) }),
+        s('q.msgFields')
+      ].join('\n');
+      wa.setAttribute('href', 'https://wa.me/' + wa.getAttribute('data-wa-quote') +
+        '?text=' + encodeURIComponent(msg));
+    }
+  }
+
+  /* The language switch is a link to the other page, so the choice is kept in
+     localStorage and restored there; without it, tapping EN would quietly reset
+     the total to the default package. */
+  var KEY = 'pf-quote';
+  function remember() {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({
+        pkg: (document.querySelector('input[name="pkg"]:checked') || {}).value || '',
+        addons: Array.prototype.filter.call(checks, function (c) { return c.checked; })
+          .map(function (c) { return c.value; })
+      }));
+    } catch (e) { /* storage blocked */ }
+  }
+  function restore() {
+    var saved = null;
+    try { saved = JSON.parse(window.localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+    if (!saved) return;
+    Array.prototype.forEach.call(radios, function (r) { if (r.value === saved.pkg) r.checked = true; });
+    Array.prototype.forEach.call(checks, function (c) {
+      c.checked = (saved.addons || []).indexOf(c.value) > -1;
+    });
+  }
+  function change() { update(); remember(); }
+
+  Array.prototype.forEach.call(radios, function (r) { r.addEventListener('change', change); });
+  Array.prototype.forEach.call(checks, function (c) { c.addEventListener('change', change); });
+  window.pfQuote = update;
+  restore();
+  update();
 })();
 
 /* Analytics: which contact route people actually use (cookieless, GoatCounter events). */
