@@ -530,3 +530,12 @@ html[data-theme="dark"] .addon-check:checked ~ .addon-box{background:var(--brand
   .quote-total{flex-direction:row;align-items:center}
   .quote-total dd{margin-inline-start:auto}
 }
+
+/* 12. payment terms under the prices */
+.pay-note{
+  margin-top:18px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:var(--bg-soft);color:var(--text);font-size:.9rem;line-height:1.75;
+}
+.pay-note p{margin:0}
+html[data-theme="dark"] .pay-note{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.10)}
+@media (max-width:420px){ .pay-note{font-size:.86rem;padding:12px 14px} }
