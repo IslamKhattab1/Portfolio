@@ -31,6 +31,7 @@ window.SITE_REVIEWS = [
   },
   {
     name: 'Najma A.',
+    featured: true,
     rating: 5,
     service: { ar: 'لوحة إكسيل تفاعلية', en: 'Excel dashboard' },
     text: {
@@ -67,6 +68,7 @@ window.SITE_REVIEWS = [
   },
   {
     name: 'Sameha A.',
+    featured: true,
     rating: 5,
     service: { ar: 'ملف إكسيل احترافي', en: 'Professional Excel file' },
     text: {
@@ -76,6 +78,7 @@ window.SITE_REVIEWS = [
   },
   {
     name: 'San K.',
+    featured: true,
     rating: 5,
     service: { ar: 'لوحة إكسيل تفاعلية', en: 'Excel dashboard' },
     text: {

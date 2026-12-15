@@ -130,7 +130,9 @@
     var host = document.getElementById('review-host');
     if (!host || !window.SITE_REVIEWS) return;
     var html = '';
-    window.SITE_REVIEWS.slice(0, 3).forEach(function (r, i) {
+    (window.SITE_REVIEWS.filter(function (r) { return r.featured; }).length === 3
+      ? window.SITE_REVIEWS.filter(function (r) { return r.featured; })
+      : window.SITE_REVIEWS.slice(0, 3)).forEach(function (r, i) {
       var initial = r.name.trim().charAt(0).toUpperCase();
       html += '<article class="tcard reveal" data-delay="' + (i % 3) + '">' +
         '<span class="qm" aria-hidden="true">”</span>' +
