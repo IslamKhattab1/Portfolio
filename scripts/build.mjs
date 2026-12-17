@@ -423,7 +423,7 @@ function syncStats() {
     })) {
       const shown = key === 'average' ? Number(value).toFixed(1) : String(value);
       const re = new RegExp(`(data-stat="${key}")[^>]*>([^<]*)<`, 'g');
-      src = src.replace(re, (m, attrPart) => `${attrPart.replace(/ data-count="[^"]*"/, '')} data-count="${shown}">${shown}<`);
+      src = src.replace(re, (m, attrPart) => `${attrPart} data-count="${shown}">${shown}<`);
     }
     writeFileSync(path, src);
   }
