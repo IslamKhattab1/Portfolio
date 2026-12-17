@@ -100,7 +100,8 @@ window.SITE_I18N = {
 
   'testi.label': { ar: 'تقييمات العملاء', en: 'Client reviews' },
   'testi.title': { ar: 'ماذا قالوا بعد التسليم؟', en: 'What did they say after delivery?' },
-  'testi.lead': { ar: 'تقييمات حقيقية من عملاء على مشاريع منفذة، منشورة كما كتبوها.', en: 'Real reviews from clients on delivered projects, published as they wrote them.' },
+  'testi.lead': { ar: 'تقييمات حقيقية من عملاء بعد تسليم مشاريعهم، منشورة كما كتبوها.', en: 'Real reviews from clients after delivery, published as they wrote them.' },
+  'testi.count': { ar: '65 تقييمًا من عملاء بعد تسليم أعمالهم.', en: '65 reviews from clients after delivery.' },
   'testi.note': { ar: 'النصوص منقولة كما هي من تقييمات العملاء؛ التقييمات الظاهرة هي تقييم كل عميل لطلبه.', en: 'Review text is quoted as published by each client; the rating shown is that client’s rating for their order.' },
 
   'faq.label': { ar: 'أسئلة متكررة', en: 'FAQ' },
