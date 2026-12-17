@@ -1,0 +1,393 @@
+#!/usr/bin/env node
+/* Build the static site from data/*.json.
+ *
+ *   node scripts/build.mjs
+ *
+ * Generates:
+ *   - project-<slug>.html and en/project-<slug>.html  (real HTML, one file per language)
+ *   - the project cards in projects.html and en/projects.html   (between the markers)
+ *   - the "selected work" cards on the home pages               (between the markers)
+ *   - sitemap.xml
+ *
+ * No dependencies: Node built-ins only. Fails loudly and writes nothing if the
+ * data is incomplete. See docs/ADD-PROJECT.md.
+ */
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE_URL = 'https://islamkhattab1.github.io/Portfolio';   // the one place the domain lives
+
+const TOOLS = {
+  excel: 'Excel',
+  powerbi: 'Power BI',
+  looker: 'Looker Studio',
+  sql: 'SQL',
+  sheets: 'Google Sheets',
+};
+const SECTORS = ['finance', 'sales', 'realestate', 'hr', 'projects', 'other'];
+const LANGS = ['ar', 'en'];
+
+const LABELS = {
+  ar: { caseStudy: 'دراسة حالة', details: 'تفاصيل المشروع', all: 'كل الأعمال',
+        prev: 'المشروع السابق', next: 'المشروع التالي', person: 'إسلام خطاب', locale: 'ar_EG' },
+  en: { caseStudy: 'Case study', details: 'Project details', all: 'All projects',
+        prev: 'Previous project', next: 'Next project', person: 'Islam Khattab', locale: 'en_US' },
+};
+
+/* invisible direction marks from the translation strings: kept in the visible
+   text, stripped from meta tags and JSON-LD */
+const plain = (s) => String(s).replace(/[\u2066-\u2069]/g, '');
+
+function readJSON(rel) {
+  const path = join(ROOT, rel);
+  if (!existsSync(path)) fail(`${rel} is missing`);
+  try {
+    return JSON.parse(readFileSync(path, 'utf8'));
+  } catch (e) {
+    fail(`${rel} is not valid JSON: ${e.message}`);
+  }
+}
+
+function fail(msg) {
+  console.error(`\nbuild failed: ${msg}\n`);
+  process.exit(1);
+}
+
+/* ---------- data ---------- */
+
+const stats = readJSON('data/stats.json');
+const projects = readJSON('data/projects.json');
+const reviews = readJSON('data/reviews.json');
+
+if (!Array.isArray(projects) || projects.length === 0) fail('data/projects.json holds no projects');
+
+const seen = new Set();
+for (const p of projects) {
+  const where = `project "${p.slug || '(no slug)'}"`;
+  if (!p.slug || !/^[a-z0-9-]+$/.test(p.slug)) fail(`${where}: slug must be lowercase letters, digits and dashes`);
+  if (seen.has(p.slug)) fail(`${where}: duplicate slug`);
+  seen.add(p.slug);
+  if (!['published', 'draft'].includes(p.status)) fail(`${where}: status must be "published" or "draft"`);
+  for (const lang of LANGS) {
+    if (!p.title || !p.title[lang]) fail(`${where}: missing ${lang} title`);
+    if (!p.summary || !p.summary[lang]) fail(`${where}: missing ${lang} summary`);
+  }
+  if (!Array.isArray(p.tools) || p.tools.length === 0) fail(`${where}: tools must list at least one tool`);
+  for (const t of p.tools) if (!TOOLS[t]) fail(`${where}: unknown tool "${t}" (allowed: ${Object.keys(TOOLS).join(', ')})`);
+  if (!Array.isArray(p.sectors) || p.sectors.length === 0) fail(`${where}: sectors must list at least one sector`);
+  for (const s of p.sectors) if (!SECTORS.includes(s)) fail(`${where}: unknown sector "${s}" (allowed: ${SECTORS.join(', ')})`);
+  if (!Array.isArray(p.images) || p.images.length === 0) fail(`${where}: at least one image is required`);
+  for (const img of p.images) {
+    if (!img.file) fail(`${where}: an image entry has no "file"`);
+    if (!existsSync(join(ROOT, 'assets/img/projects', img.file))) fail(`${where}: image assets/img/projects/${img.file} does not exist`);
+    for (const lang of LANGS) if (!img.caption || !img.caption[lang]) fail(`${where}: image ${img.file} has no ${lang} caption`);
+  }
+  if (p.embed && !['looker', 'powerbi', 'video'].includes(p.embed.type)) fail(`${where}: embed.type must be looker, powerbi or video`);
+}
+
+const shownReviews = reviews.filter((r) => r.display !== false);
+if (shownReviews.length !== stats.reviews) {
+  fail(`data/reviews.json shows ${shownReviews.length} reviews but data/stats.json says ${stats.reviews}: the site must show one number everywhere`);
+}
+
+const published = projects
+  .filter((p) => p.status === 'published')
+  .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.slug.localeCompare(b.slug));
+
+if (published.length === 0) fail('no published projects to build');
+
+/* ---------- helpers ---------- */
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const attr = (s) => esc(s).replace(/"/g, '&quot;');
+
+
+/* Visible text keeps the same markup the site's own language pass produces:
+   a run marked with U+2068/U+2069 becomes <bdi>, and Arabic commas become
+   <span class="sep"> so a Latin word never mixes with the Arabic around it. */
+function rich(value) {
+  const v = String(value);
+  if (v.indexOf('\u2068') === -1) return esc(v);
+  const withCommas = (txt) => txt.split('\u060C').map(esc).join('<span class="sep">\u060C</span>');
+  const parts = v.split('\u2068');
+  let out = withCommas(parts[0]);
+  for (let i = 1; i < parts.length; i++) {
+    const seg = parts[i].split('\u2069');
+    out += '<bdi>' + esc(seg[0]) + '</bdi>' + withCommas(seg[1] || '');
+  }
+  return out;
+}
+
+function urls(p) {
+  return {
+    ar: `${SITE_URL}/project-${p.slug}.html`,
+    en: `${SITE_URL}/en/project-${p.slug}.html`,
+  };
+}
+
+function headTitle(p, lang) {
+  return lang === 'ar'
+    ? `${plain(p.title.ar)} — ${LABELS.ar.caseStudy} | ${LABELS.ar.person}`
+    : `${plain(p.title.en)} — ${LABELS.en.caseStudy} | ${LABELS.en.person}`;
+}
+
+function chips(p, lang) {
+  const tools = p.tools
+    .map((t) => `<span class="chip" data-tool="${t}">${TOOLS[t]}</span>`)
+    .join('');
+  const sector = p.sector_label && p.sector_label[lang]
+    ? `<span class="chip" data-sector="${p.sectors[0]}">${esc(p.sector_label[lang])}</span>`
+    : '';
+  return tools + sector;
+}
+
+function hero(p, lang) {
+  const img = p.images[0];
+  const pre = lang === 'en' ? '../' : '';
+  const stem = img.file.replace(/\.jpe?g$/i, '');
+  return `<picture><source type="image/webp" srcset="${pre}assets/img/projects/webp/${stem}-600.webp 600w, ${pre}assets/img/projects/webp/${stem}-1200.webp 1200w" sizes="(min-width:1140px) 1080px, 92vw"><img src="${pre}assets/img/projects/${img.file}" width="${img.width || 1200}" height="${img.height || 630}" alt="${attr(plain(img.caption[lang]))}" loading="eager" decoding="async" class="zoom"></picture>`;
+}
+
+function caseItems(p, lang) {
+  const items = Array.isArray(p.case_items) ? p.case_items : [];
+  if (items.length === 0) return '';
+  return items
+    .map((it) => `          <div class="case-item"><h2>${rich(it.label[lang])}</h2><p>${rich(it.value[lang])}</p></div>`)
+    .join('\n');
+}
+
+function ldJson(p, lang) {
+  const u = urls(p);
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: plain(p.title[lang]),
+    description: plain(p.summary[lang]),
+    url: u[lang],
+    image: `${SITE_URL}/assets/img/og/${p.slug}.jpg`,
+    creator: { '@type': 'Person', name: 'Islam Khattab', url: `${SITE_URL}/` },
+    inLanguage: lang,
+  }, null, 2);
+}
+
+function page(lang, p, prev, next) {
+  const tpl = readFileSync(join(ROOT, 'scripts/templates', `project.${lang}.html`), 'utf8');
+  const u = urls(p);
+  const map = {
+    HEAD_TITLE: headTitle(p, lang),
+    DESC: attr(plain(p.summary[lang])),
+    URL_AR: u.ar,
+    URL_EN: u.en,
+    OG_IMAGE: `${SITE_URL}/assets/img/og/${p.slug}.jpg`,
+    OTHER_LANG_URL: lang === 'ar' ? `en/project-${p.slug}.html` : `../project-${p.slug}.html`,
+    H1: rich(p.title[lang]),
+    LEAD: rich(p.summary[lang]),
+    CHIPS: chips(p, lang),
+    HERO: hero(p, lang),
+    CASE_ITEMS: caseItems(p, lang),
+    PREV_URL: `project-${prev.slug}.html`,
+    PREV_TITLE: esc(prev.title[lang]),
+    NEXT_URL: `project-${next.slug}.html`,
+    NEXT_TITLE: esc(next.title[lang]),
+    LD_JSON: ldJson(p, lang),
+  };
+  let out = tpl;
+  for (const [k, v] of Object.entries(map)) out = out.split(`{{${k}}}`).join(v);
+  const left = out.match(/\{\{[A-Z0-9_]+\}\}/g);
+  if (left) fail(`template project.${lang}.html has unused placeholders: ${[...new Set(left)].join(', ')}`);
+  return out;
+}
+
+function card(lang, p, i) {
+  const img = p.images[0];
+  const pre = lang === 'en' ? '../' : '';
+  const stem = img.file.replace(/\.jpe?g$/i, '');
+  const eager = i === 0 ? 'eager' : 'lazy';
+  return `      <a class="fcard reveal" data-nozoom data-delay="${i + 1}" href="project-${p.slug}.html">
+        <div class="fshot"><picture><source type="image/webp" srcset="${pre}assets/img/projects/webp/${stem}-600.webp 600w, ${pre}assets/img/projects/webp/${stem}-1200.webp 1200w" sizes="(min-width:1000px) 340px, (min-width:760px) 46vw, 92vw"><img src="${pre}assets/img/projects/${img.file}" width="${img.width || 1200}" height="${img.height || 630}" alt="${attr(plain(img.caption[lang]))}" loading="${eager}" decoding="async" class="zoom"></picture></div>
+        <div class="fbody">
+          <h2>${rich(p.title[lang])}</h2>
+          <p>${rich(p.summary[lang])}</p>
+          <div class="ptags">${chips(p, lang)}</div>
+          <span class="fmore"><span>${LABELS[lang].details}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>`;
+}
+
+function fillBlock(file, name, html) {
+  const path = join(ROOT, file);
+  const src = readFileSync(path, 'utf8');
+  const start = `<!-- ${name}:start -->`;
+  const end = `<!-- ${name}:end -->`;
+  const i = src.indexOf(start);
+  const j = src.indexOf(end);
+  if (i < 0 || j < 0) fail(`${file} has no ${start} / ${end} markers`);
+  const out = src.slice(0, i + start.length) + '\n' + html + '\n' + src.slice(j);
+  writeFileSync(path, out);
+  return out.length !== src.length;
+}
+
+
+/* ---------- reviews ---------- */
+
+const RLAB = {
+  ar: { delivered: 'تم التسليم', prev: 'التقييم السابق', next: 'التقييم التالي',
+        all: 'اقرأ كل التقييمات', count: (n) => `${n} تقييمًا من عملاء بعد تسليم أعمالهم.`,
+        group: 'تقييمات العملاء', more: 'اقرأ المزيد', less: 'اقرأ أقل' },
+  en: { delivered: 'Delivered', prev: 'Previous review', next: 'Next review',
+        all: 'Read all reviews', count: (n) => `${n} reviews from clients after delivery.`,
+        group: 'Client reviews', more: 'Read more', less: 'Show less' },
+};
+
+const escText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function reviewWho(r, lang) {
+  const pre = lang === 'en' ? '../' : '';
+  return `<div class="rwho"><img class="rav" src="${pre}${r.avatar}" width="80" height="80" alt="" loading="lazy" decoding="async"><span class="rname" dir="auto">${escText(r.name)}</span></div>
+        <div class="rstars" style="--r:${r.rating}" role="img" aria-label="${r.rating}"><i></i></div>
+        <p class="rsvc"><span class="rtag">${RLAB.ar.delivered}</span><span class="rsvcn" dir="auto">${escText(r.service)}</span></p>`;
+}
+
+function staticReviewCard(r, i, lang) {
+  return `      <article class="rcard rcard-static reveal" data-delay="${i + 1}">
+        ${reviewWho(r, lang)}
+        <p class="rtxt" dir="auto">${escText(r.text)}</p>
+      </article>`;
+}
+
+function slide(r, i, total, lang) {
+  return `      <figure class="rslide" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${total}">
+        <article class="rcard">
+          ${reviewWho(r, lang)}
+          <p class="rtxt" dir="auto">${escText(r.text)}</p>
+        </article>
+      </figure>`;
+}
+
+function featuredReviews(lang) {
+  const feat = shownReviews.filter((r) => r.featured).slice(0, 3);
+  if (feat.length === 0) fail('data/reviews.json has no review marked featured');
+  const t = RLAB[lang];
+  return `      <div class="tgrid tgrid-3">
+${feat.map((r, i) => staticReviewCard(r, i, lang)).join('\n')}
+      </div>
+      <p class="rall"><a class="btn btn-ghost" href="request.html#reviews">${t.all}</a></p>
+      <p class="rcount">${t.count(stats.reviews)}</p>`;
+}
+
+function sliderBlock(lang) {
+  const t = RLAB[lang];
+  const total = shownReviews.length;
+  const prev = lang === 'ar' ? '›' : '‹';
+  const next = lang === 'ar' ? '‹' : '›';
+  return `    <div class="rslider reveal" id="rslider" data-autoplay="off" data-more="${t.more}" data-less="${t.less}">
+      <div class="rtrack" id="rtrack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${t.group}">
+${shownReviews.map((r, i) => slide(r, i, total, lang)).join('\n')}
+      </div>
+      <div class="rbar">
+        <button class="rbtn" type="button" data-r="prev" aria-label="${t.prev}">${prev}</button>
+        <span class="rpos" dir="ltr" aria-live="off"><b id="rcur">1</b><span class="rsep" aria-hidden="true">/</span>${total}</span>
+        <button class="rbtn" type="button" data-r="next" aria-label="${t.next}">${next}</button>
+      </div>
+      <p class="rcount">${t.count(stats.reviews)}</p>
+    </div>`;
+}
+
+/* ---------- write ---------- */
+
+const written = [];
+const n = published.length;
+published.forEach((p, i) => {
+  const prev = published[(i - 1 + n) % n];
+  const next = published[(i + 1) % n];
+  for (const lang of LANGS) {
+    const file = lang === 'ar' ? `project-${p.slug}.html` : `en/project-${p.slug}.html`;
+    writeFileSync(join(ROOT, file), page(lang, p, prev, next));
+    written.push(file);
+  }
+});
+
+const featured = published.filter((p) => p.featured);
+const homeSet = (featured.length ? featured : published).slice(0, 3);
+
+fillBlock('projects.html', 'projects', published.map((p, i) => card('ar', p, i)).join('\n'));
+fillBlock('en/projects.html', 'projects', published.map((p, i) => card('en', p, i)).join('\n'));
+fillBlock('index.html', 'featured', homeSet.map((p, i) => card('ar', p, i)).join('\n'));
+fillBlock('en/index.html', 'featured', homeSet.map((p, i) => card('en', p, i)).join('\n'));
+fillBlock('index.html', 'reviews-featured', featuredReviews('ar'));
+fillBlock('en/index.html', 'reviews-featured', featuredReviews('en'));
+fillBlock('request.html', 'reviews-slider', sliderBlock('ar'));
+fillBlock('en/request.html', 'reviews-slider', sliderBlock('en'));
+
+/* every number printed on a page comes from data/stats.json */
+function syncStats() {
+  const files = ['index.html', 'en/index.html'];
+  for (const file of files) {
+    const path = join(ROOT, file);
+    let src = readFileSync(path, 'utf8');
+    for (const [key, value] of Object.entries({
+      clients: stats.clients, projects: stats.projects,
+      countries: stats.countries, average: stats.average,
+    })) {
+      const shown = key === 'average' ? Number(value).toFixed(1) : String(value);
+      const re = new RegExp(`(data-stat="${key}")[^>]*>([^<]*)<`, 'g');
+      src = src.replace(re, (m, attrPart) => `${attrPart.replace(/ data-count="[^"]*"/, '')} data-count="${shown}">${shown}<`);
+    }
+    writeFileSync(path, src);
+  }
+  /* the translated sentences that carry the review count */
+  const i18nPath = join(ROOT, 'assets/js/i18n.js');
+  let i18n = readFileSync(i18nPath, 'utf8');
+  i18n = i18n.replace(/'testi\.count': \{ ar: '\d+ تقييمًا([^']*)', en: '\d+ reviews([^']*)' \}/,
+    `'testi.count': { ar: '${stats.reviews} تقييمًا$1', en: '${stats.reviews} reviews$2' }`);
+  i18n = i18n.replace(/'stats\.c4s': \{ ar: 'من \d+ تقييمًا', en: 'from \d+ reviews' \}/,
+    `'stats.c4s': { ar: 'من ${stats.reviews} تقييمًا', en: 'from ${stats.reviews} reviews' }`);
+  writeFileSync(i18nPath, i18n);
+}
+
+syncStats();
+
+/* sitemap: the fixed pages keep their shape, project pages come from the data */
+const today = new Date().toISOString().slice(0, 10);
+const fixed = [
+  ['/', '1.0', true], ['services.html', '0.9', true], ['projects.html', '0.9', true],
+  ['about.html', '0.7', true], ['contact.html', '0.6', true], ['request.html', '0.9', true],
+  ['en/', '0.9', true], ['en/services.html', '0.8', false], ['en/projects.html', '0.8', false],
+  ['en/about.html', '0.6', false], ['en/contact.html', '0.5', false], ['en/request.html', '0.8', false],
+];
+const sm = [];
+sm.push('<?xml version="1.0" encoding="UTF-8"?>');
+sm.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">');
+for (const [path, prio, pair] of fixed) {
+  const loc = `${SITE_URL}/${path}`;
+  if (pair) {
+    const arPath = path.startsWith('en/') ? path.slice(3) : path;
+    sm.push(`  <url><loc>${loc}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${prio}</priority>`);
+    sm.push(`    <xhtml:link rel="alternate" hreflang="ar" href="${SITE_URL}/${arPath}"/>`);
+    sm.push(`    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/en/${arPath}"/>`);
+    sm.push('  </url>');
+  } else {
+    sm.push(`  <url><loc>${loc}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${prio}</priority></url>`);
+  }
+}
+for (const p of published) {
+  const u = urls(p);
+  sm.push(`  <url><loc>${u.ar}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>`);
+  sm.push(`    <xhtml:link rel="alternate" hreflang="ar" href="${u.ar}"/>`);
+  sm.push(`    <xhtml:link rel="alternate" hreflang="en" href="${u.en}"/>`);
+  sm.push('  </url>');
+  sm.push(`  <url><loc>${u.en}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
+}
+sm.push('</urlset>');
+writeFileSync(join(ROOT, 'sitemap.xml'), sm.join('\n') + '\n');
+
+/* ---------- report ---------- */
+
+console.log(`built ${published.length} projects (${published.map((p) => p.slug).join(', ')})`);
+console.log(`  pages:  ${written.length} (ar + en)`);
+console.log(`  cards:  projects.html ${published.length}, home ${homeSet.length}`);
+console.log(`  sitemap: ${fixed.length + published.length * 2} urls`);
+console.log(`  stats:  ${stats.reviews} reviews, ${stats.projects} projects, ${stats.clients} clients, ${stats.countries} countries, avg ${stats.average}`);
+console.log(`  reviews shown: ${shownReviews.length} of ${reviews.length} in data/reviews.json, featured: ${reviews.filter((r) => r.featured).map((r) => r.n).join(', ')}`);

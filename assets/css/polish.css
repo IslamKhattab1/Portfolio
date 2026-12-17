@@ -630,3 +630,8 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 .tgrid .rcard-static{height:auto;min-height:330px;border:1px solid var(--line);border-radius:var(--r-lg);
   background:var(--surface);box-shadow:var(--shadow-sm);padding:22px 22px 18px}
 .tgrid .rcard-static .rtxt{display:block;overflow:visible}
+
+/* 18. the three review cards on the home page, and the link to the rest */
+@media (min-width:900px){.tgrid.tgrid-3{grid-template-columns:repeat(3,1fr)}}
+.rall{margin:22px 0 0;text-align:center}
+.rall .btn{display:inline-flex}

@@ -1,0 +1,492 @@
+[
+  {
+    "slug": "financial-collections",
+    "order": 10,
+    "featured": true,
+    "status": "published",
+    "title": {
+      "ar": "لوحة التحصيل والمالية",
+      "en": "Financial and collections dashboard"
+    },
+    "summary": {
+      "ar": "لوحة تحصيل لشركة تعمل على ملفات ⁨Excel⁩، تجمع المحصّل والمستحق والمتأخر في شاشة واحدة.",
+      "en": "A collections dashboard for a company working in Excel, bringing collected, outstanding and overdue amounts into one view."
+    },
+    "tools": [
+      "excel"
+    ],
+    "sectors": [
+      "finance"
+    ],
+    "sector_label": {
+      "ar": "المالية",
+      "en": "Finance"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "المبالغ المحصّلة والأرصدة المستحقة والمتأخرات عبر الفترات، مع كفاءة التحصيل وأنماط السداد ومؤشرات الأداء المالي.",
+          "en": "Collected amounts, outstanding balances and overdue payments across periods, with collection efficiency, payment patterns and financial KPIs."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "سجل بأرصدة العملاء والمبالغ المحصّلة وتواريخ الاستحقاق والسداد، مصدّر من ملفات الحسابات.",
+          "en": "A record of client balances, collected amounts, due dates and payment dates exported from the accounting files."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Excel⁩، ⁨Power Query⁩، ⁨PivotTables⁩، ⁨PivotCharts⁩.",
+          "en": "Excel with Power Query, PivotTables and PivotCharts."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "أي الحسابات تُتابع أولًا، ومقارنة التحصيل بين الفترات قبل اجتماع المالية.",
+          "en": "Which accounts to follow up first, and comparing collection across periods before the finance meeting."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "financial-collections.jpg",
+        "width": 1200,
+        "height": 653,
+        "caption": {
+          "ar": "لوحة التحصيل والمالية: مؤشرات المحصّل والمستهدف والمتأخرات",
+          "en": "Collections and finance dashboard: collected amount, target and shortfall KPIs"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null
+  },
+  {
+    "slug": "sales-performance",
+    "order": 20,
+    "featured": true,
+    "status": "published",
+    "title": {
+      "ar": "لوحة أداء المبيعات وتحليلات الأعمال",
+      "en": "Sales performance and business analytics dashboard"
+    },
+    "summary": {
+      "ar": "لوحة واحدة تجمع الإيراد وأداء الفريق وقنوات الإعلان بدل تقارير منفصلة.",
+      "en": "One dashboard for revenue, team performance and ad channels instead of separate reports."
+    },
+    "tools": [
+      "excel"
+    ],
+    "sectors": [
+      "sales"
+    ],
+    "sector_label": {
+      "ar": "المبيعات",
+      "en": "Sales"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "الإيرادات وأداء المبيعات وترتيب المستشارين وحالة السداد وقنوات الإعلان ونشاط التدريب.",
+          "en": "Revenue, sales performance, consultant rankings, payment status, advertising channels and training activity."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "سجلات المبيعات لكل مستشار وحالة السداد ومصادر العملاء من قنوات الإعلان.",
+          "en": "Sales records per consultant, payment status, and where clients came from across ad channels."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Excel⁩ مع مرشّحات تفاعلية ورسوم متحركة ومؤشرات أداء.",
+          "en": "Excel with interactive filters, animated charts and KPI indicators."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "مقارنة أداء الفريق، ومعرفة القناة التي تأتي منها المبيعات، ومتابعة الاتجاهات الشهرية.",
+          "en": "Comparing team performance, seeing which channel brings sales, and following monthly trends."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "sales-performance.jpg",
+        "width": 1200,
+        "height": 615,
+        "caption": {
+          "ar": "لوحة أداء المبيعات والتحليلات: الإيراد وأداء المستشارين وقنوات الإعلان",
+          "en": "Sales performance and analytics dashboard with revenue and consultant rankings"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null
+  },
+  {
+    "slug": "project-risk",
+    "order": 30,
+    "featured": false,
+    "status": "published",
+    "title": {
+      "ar": "لوحة سجل المخاطر وتحليل المخاطر",
+      "en": "Project risk register and risk analysis dashboard"
+    },
+    "summary": {
+      "ar": "سجل مخاطر المشاريع في صورة تُقرأ سريعًا، بدل جدول طويل يُفتح عند الحاجة فقط.",
+      "en": "A project risk register in a form that reads quickly, instead of a long sheet opened only when needed."
+    },
+    "tools": [
+      "excel"
+    ],
+    "sectors": [
+      "projects"
+    ],
+    "sector_label": {
+      "ar": "إدارة المشاريع",
+      "en": "Project management"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "توزيع المخاطر ومستويات خطورتها ومراحل المشروع ومالكو المخاطر واستراتيجيات الاستجابة وحالة كل خطر، مع اتجاه المخاطر عبر الزمن.",
+          "en": "Risk distribution, severity levels, project phases, risk owners, response strategies and each risk status, with risk trends over time."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "سجل المخاطر: وصف كل خطر ومرحلته ومالكه واحتماله وأثره واستراتيجية الاستجابة وحالته.",
+          "en": "The risk register: each risk description, its phase, owner, likelihood, impact, response strategy and status."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Excel⁩، ⁨PivotTables⁩ ومخططات لتوزيع المخاطر واتجاهها.",
+          "en": "Excel with PivotTables and charts for risk distribution and trend."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "أي المخاطر تحتاج تدخلًا أولًا، وأي مرحلة في المشروع تتركّز فيها المخاطر.",
+          "en": "Which risks need attention first, and which project phase concentrates the risk."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "project-risk.jpg",
+        "width": 1200,
+        "height": 655,
+        "caption": {
+          "ar": "لوحة سجل المخاطر وتحليل المخاطر: توزيع المخاطر ومستوياتها ومراحل المشروع",
+          "en": "Risk register dashboard: risk distribution, severity levels and project phases"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null
+  },
+  {
+    "slug": "real-estate-sales",
+    "order": 40,
+    "featured": false,
+    "status": "published",
+    "title": {
+      "ar": "لوحة تحليل المبيعات والتحصيل العقاري",
+      "en": "Real estate sales and collections analysis dashboard"
+    },
+    "summary": {
+      "ar": "لوحة لإدارة المبيعات والتحصيل في شركة عقارية، بمرشّحات حسب المشروع والسنة والشهر والربع.",
+      "en": "A dashboard for sales and collections at a real estate company, with filters for project, year, month and quarter."
+    },
+    "tools": [
+      "excel"
+    ],
+    "sectors": [
+      "realestate"
+    ],
+    "sector_label": {
+      "ar": "العقارات",
+      "en": "Real estate"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "إجمالي المبيعات والعمولات والمبالغ المحصّلة والمستحقة وحالة الوحدات وأداء المشاريع وترتيب الوسطاء.",
+          "en": "Total sales, commissions, collected and outstanding amounts, unit statuses, project performance and broker rankings."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "سجلات الوحدات والمبيعات والوسطاء والعمولات والمبالغ المحصّلة شهريًا.",
+          "en": "Unit, sales, broker and commission records, with amounts collected month by month."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Excel⁩ مع مرشّحات للمشروع والسنة والشهر والربع، وتحليل الاتجاهات الشهرية.",
+          "en": "Excel with filters for project, year, month and quarter, and monthly trend analysis."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "أي مشروع أو وسيط يحتاج متابعة، وقراءة اتجاه التحصيل قبل قرار البيع التالي.",
+          "en": "Which project or broker needs follow-up, and reading the collection trend before the next sales decision."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "real-estate-sales.jpg",
+        "width": 1200,
+        "height": 1078,
+        "caption": {
+          "ar": "لوحة تحليل المبيعات والتحصيل العقاري: المبيعات والعمولات وحالة الوحدات",
+          "en": "Real estate sales and collections dashboard: sales, commissions and unit statuses"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null
+  },
+  {
+    "slug": "real-estate-occupancy",
+    "order": 50,
+    "featured": true,
+    "status": "published",
+    "title": {
+      "ar": "لوحة الإشغال وإدارة العقارات",
+      "en": "Occupancy and property management dashboard"
+    },
+    "summary": {
+      "ar": "لوحة تحليلية لمجمع سكني يضم 640 وحدة عقارية، تتابع الإشغال والإيراد والعقود.",
+      "en": "An analytics dashboard for a residential compound of 640 units, tracking occupancy, revenue and contracts."
+    },
+    "tools": [
+      "excel"
+    ],
+    "sectors": [
+      "realestate"
+    ],
+    "sector_label": {
+      "ar": "العقارات",
+      "en": "Real estate"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "نسب الإشغال وتوزيع الوحدات وإيرادات الإيجار وأداء العقود، مع الإيراد السنوي وفئات الوحدات وبيانات العملاء وفترات العقود.",
+          "en": "Occupancy rates, unit distribution, rental revenue and contract performance, with yearly income, unit categories, customer data and contract periods."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "قائمة الوحدات وفئاتها، وعقود الإيجار وتواريخها، وبيانات المستأجرين.",
+          "en": "The unit list with categories, rental contracts with their dates, and tenant details."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Excel⁩، ⁨PivotTables⁩ ومخططات لتوزيع الوحدات والإيراد السنوي.",
+          "en": "Excel with PivotTables and charts for unit distribution and yearly income."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "الوحدات الشاغرة التي تحتاج تسويقًا، وفئات الوحدات الأعلى إيرادًا، والعقود التي تنتهي قريبًا.",
+          "en": "Which vacant units need marketing, which unit categories earn most, and which contracts end soon."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "real-estate-occupancy.jpg",
+        "width": 1200,
+        "height": 986,
+        "caption": {
+          "ar": "لوحة الإشغال وإدارة العقارات: نسب الإشغال وإيرادات الإيجار وأداء العقود",
+          "en": "Occupancy and property management dashboard: occupancy rates, rental revenue and contract performance"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null
+  }
+]

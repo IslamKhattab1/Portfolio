@@ -6,12 +6,15 @@
   var slider = document.getElementById('rslider');
   if (!slider) return;
   var track = document.getElementById('rtrack');
+  if (!track) return;
   var slides = [].slice.call(track.querySelectorAll('.rslide'));
   var n = slides.length;
   if (!n) return;
   var cur = document.getElementById('rcur');
   var pauseBtn = slider.querySelector('[data-r="pause"]');
   var interval = parseInt(slider.getAttribute('data-interval'), 10) || 4000;
+  /* the reviews page shows the whole strip without any automatic advance */
+  var autoplay = slider.getAttribute('data-autoplay') !== 'off';
   var idx = 0, stopped = false, paused = false, hovering = false, focused = false,
       touching = false, visible = false, expanded = false, timer = null;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -124,7 +127,7 @@
   }
 
   function running() {
-    return !stopped && !paused && !hovering && !focused && !touching && visible &&
+    return autoplay && !stopped && !paused && !hovering && !focused && !touching && visible &&
            !expanded && !document.hidden && !reduced.matches;
   }
 
@@ -136,6 +139,7 @@
 
   function restart() {
     if (timer) clearInterval(timer);
+    if (!autoplay) return;
     timer = setInterval(tick, interval);
   }
 
@@ -224,7 +228,7 @@
     }, { threshold: 0.15 }).observe(slider);
   } else { visible = true; }
 
-  if (reduced.matches && pauseBtn) pauseBtn.hidden = true;
+  if ((reduced.matches || !autoplay) && pauseBtn) pauseBtn.hidden = true;
   [].forEach.call(slider.querySelectorAll('.rcard'), setup);
   sizeTrack();
   load(0); load(1); label();
@@ -256,4 +260,58 @@
       if (other) { var pre = new Image(); pre.src = other; }
     });
   }, 1500);
+})();
+
+/* the fixed review cards outside the slider (the home page) use the same
+   read-more behaviour: six lines with a soft fade, then the whole text */
+(function () {
+  'use strict';
+  var host = document.querySelector('.rfeatured');
+  if (!host) return;
+  var more = host.getAttribute('data-more') || '\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0632\u064a\u062f';
+  var less = host.getAttribute('data-less') || '\u0627\u0642\u0631\u0623 \u0623\u0642\u0644';
+  var LINES = 6;
+
+  function lineHeight(el) {
+    return parseFloat(getComputedStyle(el).lineHeight) || 26;
+  }
+
+  function setup(card) {
+    var t = card.querySelector('.rtxt');
+    if (!t) return;
+    if (!t.classList.contains('is-open')) t.classList.remove('is-long');
+    var long = t.scrollHeight > Math.round(lineHeight(t) * LINES) + 2;
+    t.classList.toggle('is-long', long);
+    var b = card.querySelector('.rmore');
+    if (!long) {
+      if (b) b.hidden = true;
+      return;
+    }
+    if (!b) {
+      b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rmore';
+      b.setAttribute('aria-expanded', 'false');
+      b.textContent = more;
+      b.addEventListener('click', function () {
+        var open = !t.classList.contains('is-open');
+        t.classList.toggle('is-open', open);
+        b.textContent = open ? less : more;
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      t.parentNode.insertBefore(b, t.nextSibling);
+    }
+    b.hidden = false;
+  }
+
+  var cards = host.querySelectorAll('.rcard-static');
+  [].forEach.call(cards, setup);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { [].forEach.call(cards, setup); });
+  }
+  var t;
+  window.addEventListener('resize', function () {
+    if (t) clearTimeout(t);
+    t = setTimeout(function () { [].forEach.call(cards, setup); }, 160);
+  });
 })();
