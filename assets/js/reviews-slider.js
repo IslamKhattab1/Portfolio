@@ -13,8 +13,90 @@
   var pauseBtn = slider.querySelector('[data-r="pause"]');
   var interval = parseInt(slider.getAttribute('data-interval'), 10) || 4000;
   var idx = 0, stopped = false, paused = false, hovering = false, focused = false,
-      touching = false, visible = false, timer = null;
+      touching = false, visible = false, expanded = false, timer = null;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var moreLbl = slider.getAttribute('data-more') || 'اقرأ المزيد';
+  var lessLbl = slider.getAttribute('data-less') || 'اقرأ أقل';
+  var LINES = 6;
+
+  /* a long review is shown as the first lines with a soft fade, plus a button
+     that opens the whole text in place. While one is open the slider waits. */
+  function lineHeight(el) {
+    return parseFloat(getComputedStyle(el).lineHeight) || 26;
+  }
+
+  function isLong(t) {
+    return t.scrollHeight > Math.round(lineHeight(t) * LINES) + 2;
+  }
+
+  function setExpanded(open) {
+    expanded = !!slider.querySelector('.rtxt.is-open');
+  }
+
+  function toggle(card, t, b) {
+    var open = !t.classList.contains('is-open');
+    t.classList.toggle('is-open', open);
+    t.classList.add('is-long');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.textContent = open ? lessLbl : moreLbl;
+    setExpanded(open);
+    if (!expanded) restart();
+    sizeTrack();
+  }
+
+  function setup(card) {
+    var t = card.querySelector('.rtxt');
+    if (!t) return;
+    var b = card.querySelector('.rmore');
+    var open = t.classList.contains('is-open');
+    if (!open) t.classList.remove('is-long');          /* measure the whole text */
+    var long = open ? card.getAttribute('data-long') === '1' : isLong(t);
+    card.setAttribute('data-long', long ? '1' : '0');
+    t.classList.toggle('is-long', long && !open);
+    if (!long) {
+      if (open) { t.classList.remove('is-open'); }
+      if (b) b.hidden = true;
+      return;
+    }
+    if (!b) {
+      b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rmore';
+      b.setAttribute('aria-expanded', 'false');
+      b.textContent = moreLbl;
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggle(card, t, b);
+      });
+      t.parentNode.insertBefore(b, t.nextSibling);
+    }
+    b.hidden = false;
+    if (open) { b.textContent = lessLbl; b.setAttribute('aria-expanded', 'true'); }
+  }
+
+  function collapseAll() {
+    [].forEach.call(slider.querySelectorAll('.rtxt.is-open'), function (t) {
+      t.classList.remove('is-open');
+      var b = t.parentNode.querySelector('.rmore');
+      if (b) { b.textContent = moreLbl; b.setAttribute('aria-expanded', 'false'); }
+    });
+    setExpanded();
+  }
+
+  /* the strip keeps the height of the tallest card in view, so the page never
+     jumps as it advances and the controls stay where they are */
+  function sizeTrack() {
+    var base = track.getBoundingClientRect();
+    var tallest = 0;
+    for (var i = 0; i < n; i++) {
+      var r = slides[i].getBoundingClientRect();
+      if (r.width && r.right > base.left + 1 && r.left < base.right - 1) {
+        tallest = Math.max(tallest, r.height);
+      }
+    }
+    track.style.minHeight = tallest ? Math.round(tallest) + 'px' : '';
+  }
 
   function theme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -43,7 +125,7 @@
 
   function running() {
     return !stopped && !paused && !hovering && !focused && !touching && visible &&
-           !document.hidden && !reduced.matches;
+           !expanded && !document.hidden && !reduced.matches;
   }
 
   function tick() {
@@ -75,33 +157,45 @@
       idx = current();
       load(idx); load(idx + 1); load(idx - 1);
       label();
+      sizeTrack();
     }, 140);
   }, { passive: true });
 
   /* taking over: a press or drag on the strip ends the automatic advance */
-  track.addEventListener('pointerdown', function () { stopped = true; });
+  track.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('.rmore')) return;   /* opening a review is not taking over */
+    stopped = true;
+  });
   track.addEventListener('touchstart', function () { touching = true; }, { passive: true });
   track.addEventListener('touchend', function () { touching = false; }, { passive: true });
   track.addEventListener('touchcancel', function () { touching = false; }, { passive: true });
   slider.addEventListener('mouseenter', function () { hovering = true; });
   slider.addEventListener('mouseleave', function () { hovering = false; });
-  slider.addEventListener('focusin', function () { focused = true; });
-  slider.addEventListener('focusout', function () { focused = false; });
+  /* the read-more button keeps focus after a click; that must not stop the
+     automatic advance once the review is closed again */
+  slider.addEventListener('focusin', function (e) {
+    if (e.target.closest && e.target.closest('.rmore')) return;
+    focused = true;
+  });
+  slider.addEventListener('focusout', function (e) {
+    if (e.target.closest && e.target.closest('.rmore')) return;
+    focused = false;
+  });
 
   track.addEventListener('keydown', function (e) {
     var rtl = (document.documentElement.getAttribute('dir') || '') === 'rtl';
     var back = rtl ? 'ArrowRight' : 'ArrowLeft';
     var fwd = rtl ? 'ArrowLeft' : 'ArrowRight';
-    if (e.key === back) { e.preventDefault(); stopped = true; go(idx - 1, true); }
-    else if (e.key === fwd) { e.preventDefault(); stopped = true; go(idx + 1, true); }
+    if (e.key === back) { e.preventDefault(); stopped = true; collapseAll(); go(idx - 1, true); }
+    else if (e.key === fwd) { e.preventDefault(); stopped = true; collapseAll(); go(idx + 1, true); }
   });
 
   slider.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-r]') : null;
     if (!b) return;
     var r = b.getAttribute('data-r');
-    if (r === 'prev') { stopped = true; go(idx - 1, true); }
-    else if (r === 'next') { stopped = true; go(idx + 1, true); }
+    if (r === 'prev') { stopped = true; collapseAll(); go(idx - 1, true); }
+    else if (r === 'next') { stopped = true; collapseAll(); go(idx + 1, true); }
     else if (r === 'pause') {
       paused = !paused;
       b.setAttribute('aria-pressed', paused ? 'true' : 'false');
@@ -131,9 +225,26 @@
   } else { visible = true; }
 
   if (reduced.matches && pauseBtn) pauseBtn.hidden = true;
+  [].forEach.call(slider.querySelectorAll('.rcard'), setup);
+  sizeTrack();
   load(0); load(1); label();
   restart();
   go(0, false);
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      [].forEach.call(slider.querySelectorAll('.rcard'), setup);
+      sizeTrack();
+    }, 160);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      [].forEach.call(slider.querySelectorAll('.rcard'), setup);
+      sizeTrack();
+    });
+  }
 
   /* the other theme's copy of the two pictures already in play, so switching
      themes does not leave a blank card while it fetches */
