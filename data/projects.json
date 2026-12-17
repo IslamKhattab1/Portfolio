@@ -95,7 +95,8 @@
       "ar": "",
       "en": ""
     },
-    "year": null
+    "year": null,
+    "pkg": "dashboard"
   },
   {
     "slug": "sales-performance",
@@ -193,7 +194,8 @@
       "ar": "",
       "en": ""
     },
-    "year": null
+    "year": null,
+    "pkg": "dashboard"
   },
   {
     "slug": "project-risk",
@@ -291,7 +293,8 @@
       "ar": "",
       "en": ""
     },
-    "year": null
+    "year": null,
+    "pkg": "quick"
   },
   {
     "slug": "real-estate-sales",
@@ -389,7 +392,8 @@
       "ar": "",
       "en": ""
     },
-    "year": null
+    "year": null,
+    "pkg": "system"
   },
   {
     "slug": "real-estate-occupancy",
@@ -487,6 +491,7 @@
       "ar": "",
       "en": ""
     },
-    "year": null
+    "year": null,
+    "pkg": "system"
   }
 ]

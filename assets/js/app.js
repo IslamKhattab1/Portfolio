@@ -24,6 +24,37 @@
   var theme = params.get('theme') || lsGet('pf-theme') ||
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
+
+  /* every WhatsApp message ends with the page it came from, so he can see which
+     page turns visitors into requests */
+  var PAGE_SOURCE = {
+    home: { ar: 'الصفحة الرئيسية', en: 'home' },
+    projects: { ar: 'صفحة الأعمال', en: 'works' },
+    project: { ar: 'صفحة مشروع', en: 'project page' },
+    services: { ar: 'صفحة الخدمات', en: 'services' },
+    about: { ar: 'صفحة عني', en: 'about' },
+    contact: { ar: 'صفحة التواصل', en: 'contact' },
+    start: { ar: 'صفحة ابدأ مشروعك', en: 'start page' },
+  };
+  function sourceLabel() {
+    var ref = new URLSearchParams(window.location.search).get('ref');
+    if (ref) {
+      var clean = ref.replace(/[^a-zA-Z0-9\u0600-\u06FF _-]/g, '').slice(0, 40).trim();
+      if (clean) return clean;
+    }
+    var page = (document.body && document.body.getAttribute('data-page')) || '';
+    var entry = PAGE_SOURCE[page];
+    if (entry) return entry[lang] || entry.ar;
+    var slug = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+    if (slug.indexOf('project-') === 0) return PAGE_SOURCE.project[lang] || PAGE_SOURCE.project.ar;
+    return slug || PAGE_SOURCE.home[lang];
+  }
+  function withSource(msg) {
+    var label = sourceLabel();
+    if (!label) return msg;
+    return msg + ' (' + label + ')';
+  }
+
   function t(key) {
     var e = window.SITE_I18N[key];
     return e ? e[lang] : key;
@@ -187,7 +218,7 @@
     document.querySelectorAll('[data-wa]').forEach(function (a) {
       var num = a.getAttribute('data-wa');
       var msg = t(a.getAttribute('data-wa-msg') || 'c.waMsg');
-      a.setAttribute('href', 'https://wa.me/' + num + (msg ? '?text=' + encodeURIComponent(msg) : ''));
+      a.setAttribute('href', 'https://wa.me/' + num + (msg ? '?text=' + encodeURIComponent(withSource(msg)) : ''));
     });
   }
 

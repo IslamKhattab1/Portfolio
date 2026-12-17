@@ -193,6 +193,7 @@ function page(lang, p, prev, next) {
     NEXT_URL: `project-${next.slug}.html`,
     NEXT_TITLE: esc(next.title[lang]),
     LD_JSON: ldJson(p, lang),
+    CTA_URL: `start.html?pkg=${p.pkg || 'dashboard'}&ref=${p.slug}`,
   };
   let out = tpl;
   for (const [k, v] of Object.entries(map)) out = out.split(`{{${k}}}`).join(v);
@@ -206,7 +207,7 @@ function card(lang, p, i) {
   const pre = lang === 'en' ? '../' : '';
   const stem = img.file.replace(/\.jpe?g$/i, '');
   const eager = i === 0 ? 'eager' : 'lazy';
-  return `      <a class="fcard reveal" data-nozoom data-delay="${i + 1}" href="project-${p.slug}.html">
+  return `      <a class="fcard reveal" data-nozoom data-delay="${i + 1}" data-tool="${p.tools[0]}" data-sector="${p.sectors[0]}" href="project-${p.slug}.html">
         <div class="fshot"><picture><source type="image/webp" srcset="${pre}assets/img/projects/webp/${stem}-600.webp 600w, ${pre}assets/img/projects/webp/${stem}-1200.webp 1200w" sizes="(min-width:1000px) 340px, (min-width:760px) 46vw, 92vw"><img src="${pre}assets/img/projects/${img.file}" width="${img.width || 1200}" height="${img.height || 630}" alt="${attr(plain(img.caption[lang]))}" loading="${eager}" decoding="async" class="zoom"></picture></div>
         <div class="fbody">
           <h2>${rich(p.title[lang])}</h2>
@@ -341,6 +342,44 @@ function workFilter(lang) {
     .join('\n');
 }
 
+
+/* the works page filters: every card is in the HTML, the buttons only show and
+   hide, and the choice is kept in the URL so a filtered link can be sent */
+function worksFilter(lang) {
+  const L = {
+    ar: { all: 'الكل', tool: 'الأداة', sector: 'القطاع' },
+    en: { all: 'All', tool: 'Tool', sector: 'Sector' },
+  }[lang];
+  const SECTOR_LABEL = {
+    finance: { ar: 'المالية', en: 'Finance' },
+    sales: { ar: 'المبيعات', en: 'Sales' },
+    realestate: { ar: 'العقارات', en: 'Real estate' },
+    hr: { ar: 'الموارد البشرية', en: 'HR' },
+    projects: { ar: 'إدارة المشاريع', en: 'Project management' },
+    other: { ar: 'أخرى', en: 'Other' },
+  };
+  const tools = [...new Set(published.flatMap((p) => p.tools))];
+  const sectors = [...new Set(published.flatMap((p) => p.sectors))];
+  const btn = (kind, key, label, count) =>
+    `        <button type="button" data-filter="${kind}" data-value="${key}" aria-pressed="${key === 'all'}">${label}<span>${count}</span></button>`;
+  const rows = [];
+  rows.push(`      <div class="wf-row">`);
+  rows.push(btn('tool', 'all', L.all, published.length));
+  for (const t of tools) {
+    rows.push(btn('tool', t, TOOLS[t], published.filter((p) => p.tools.includes(t)).length));
+  }
+  rows.push('      </div>');
+  if (sectors.length > 1) {
+    rows.push(`      <div class="wf-row">`);
+    rows.push(btn('sector', 'all', L.all, published.length));
+    for (const sec of sectors) {
+      rows.push(btn('sector', sec, SECTOR_LABEL[sec][lang], published.filter((p) => p.sectors.includes(sec)).length));
+    }
+    rows.push('      </div>');
+  }
+  return rows.join('\n');
+}
+
 function startPage(lang) {
   const tpl = readFileSync(join(ROOT, 'scripts/templates', `start.${lang}.html`), 'utf8');
   const map = {
@@ -400,6 +439,8 @@ published.forEach((p, i) => {
 const featured = published.filter((p) => p.featured);
 const homeSet = (featured.length ? featured : published).slice(0, 3);
 
+fillBlock('projects.html', 'works-filter', worksFilter('ar'));
+fillBlock('en/projects.html', 'works-filter', worksFilter('en'));
 fillBlock('projects.html', 'projects', published.map((p, i) => card('ar', p, i)).join('\n'));
 fillBlock('en/projects.html', 'projects', published.map((p, i) => card('en', p, i)).join('\n'));
 fillBlock('index.html', 'featured', homeSet.map((p, i) => card('ar', p, i)).join('\n'));

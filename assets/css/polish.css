@@ -645,3 +645,20 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 
 /* 20. the price line under the primary button, so the price supports the invitation */
 .hero-price{display:block;width:100%;margin-top:2px;font-size:.86rem;color:var(--muted);text-align:center}
+
+/* 21. the works page: filter buttons and equal cards */
+.works-filter{display:grid;gap:8px;margin:0 0 18px}
+.wf-row{display:flex;flex-wrap:wrap;gap:8px}
+.works-filter button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:7px 14px;font:inherit;font-size:.86rem;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease)}
+.works-filter button:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.works-filter button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.works-filter button span{opacity:.7;margin-inline-start:6px;font-size:.8em}
+.fgrid{align-items:stretch}
+.fcard{height:100%}
+.fbody{display:flex;flex-direction:column;flex:1}
+.fbody .ptags{margin-top:auto}
+.fshot img{object-position:top}
+
+/* 22. each service ends with the same pair of actions */
+.svc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
