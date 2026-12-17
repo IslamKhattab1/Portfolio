@@ -138,6 +138,7 @@
     </div>
     <div class="pkgs">
       <article class="pkg reveal" data-pkg="quick" data-tool="excel">
+        <input class="vh" type="radio" name="pkg" id="pkg-quick" value="quick" data-price="69" data-was="75" data-name="Quick report">
         <h3>Quick report</h3>
         <p class="pkg-for">One file and a few KPIs you need before a meeting.</p>
         <p class="pkg-price"><span class="vh">Before the discount</span><s>$75</s><b>$69</b><span class="pkg-sar">≈ 259 SAR</span></p>
@@ -149,9 +150,10 @@
             <li>Basic data cleaning</li>
             <li>An editable Excel file</li>
         </ul>
-        <a class="btn btn-primary" href="https://wa.me/201146349905?text=Hello%20Islam%2C%20I%20would%20like%20the%20Quick%20report%20package%20(%2469)." target="_blank" rel="noopener" data-pick data-picked="Your package"><span class="shine" aria-hidden="true"></span><span>Choose this package</span></a>
+        <button class="btn btn-primary" type="button" data-choose><span class="shine" aria-hidden="true"></span><span data-choose-label>Choose this package</span></button>
       </article>
       <article class="pkg reveal is-pop" data-pkg="dashboard" data-tool="excel">
+        <input class="vh" type="radio" name="pkg" id="pkg-dashboard" value="dashboard" data-price="149" data-was="160" data-name="Interactive dashboard" checked>
         <span class="pkg-pop">Best fit for most teams</span>
         <h3>Interactive dashboard</h3>
         <p class="pkg-for">Monthly tracking for a sales, collections or management team.</p>
@@ -165,9 +167,10 @@
             <li>A first review with you before delivery</li>
             <li>A short call on how to refresh it</li>
         </ul>
-        <a class="btn btn-primary" href="https://wa.me/201146349905?text=Hello%20Islam%2C%20I%20would%20like%20the%20Interactive%20dashboard%20package%20(%24149)." target="_blank" rel="noopener" data-pick data-picked="Your package"><span class="shine" aria-hidden="true"></span><span>Choose this package</span></a>
+        <button class="btn btn-primary" type="button" data-choose><span class="shine" aria-hidden="true"></span><span data-choose-label>Choose this package</span></button>
       </article>
       <article class="pkg reveal" data-pkg="system" data-tool="excel">
+        <input class="vh" type="radio" name="pkg" id="pkg-system" value="system" data-price="259" data-was="300" data-name="Full reporting build">
         <h3>Full reporting build</h3>
         <p class="pkg-for">More than one data source, and a report a whole team needs every week.</p>
         <p class="pkg-price"><span class="vh">Before the discount</span><s>$300</s><b>$259</b><span class="pkg-sar">≈ 971 SAR</span></p>
@@ -180,7 +183,7 @@
             <li>A 45-minute walkthrough session</li>
             <li>14 days of follow-up after delivery</li>
         </ul>
-        <a class="btn btn-primary" href="https://wa.me/201146349905?text=Hello%20Islam%2C%20I%20would%20like%20the%20Full%20reporting%20build%20package%20(%24259)." target="_blank" rel="noopener" data-pick data-picked="Your package"><span class="shine" aria-hidden="true"></span><span>Choose this package</span></a>
+        <button class="btn btn-primary" type="button" data-choose><span class="shine" aria-hidden="true"></span><span data-choose-label>Choose this package</span></button>
       </article>
     </div>
     <p class="req-note">Every package includes an editable file, a walkthrough, and your data is never shared with anyone.</p>
@@ -188,7 +191,7 @@
   </div>
 </section>
 
-<section class="section" id="addons" style="background:var(--bg-soft);border-block:1px solid var(--line-soft)">
+<section class="section" id="addons">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Optional add-ons</span>
@@ -250,11 +253,6 @@
       <div class="quote-head">
         <span class="eyebrow">Order summary</span>
         <h2>Your choice and the total</h2>
-      </div>
-      <div class="q-pkgs" role="radiogroup" aria-label="Package">
-        <label class="q-pkg"><input class="vh" type="radio" name="pkg" value="quick" data-price="69" data-was="75" data-name="Quick report"><span>Quick report<b dir="ltr">$69</b></span></label>
-        <label class="q-pkg"><input class="vh" type="radio" name="pkg" value="dashboard" data-price="149" data-was="160" data-name="Interactive dashboard" checked><span>Interactive dashboard<b dir="ltr">$149</b></span></label>
-        <label class="q-pkg"><input class="vh" type="radio" name="pkg" value="system" data-price="259" data-was="300" data-name="Full reporting build"><span>Full reporting build<b dir="ltr">$259</b></span></label>
       </div>
       <dl class="quote-rows">
         <div class="quote-row"><dt>Package</dt><dd id="q-pkg">Interactive dashboard</dd></div>

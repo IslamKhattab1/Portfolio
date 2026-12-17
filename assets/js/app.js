@@ -844,6 +844,28 @@
   }
   function change() { update(); remember(); }
 
+  /* choosing on the card itself: the radio inside the card is the choice, and
+     the page then takes the reader to the add-ons right under the cards */
+  var addonSec = document.getElementById('addons');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-choose]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.pkg');
+      var radio = card && card.querySelector('input[name="pkg"]');
+      if (!radio) return;
+      radio.checked = true;
+      change();
+      Array.prototype.forEach.call(document.querySelectorAll('.pkg'), function (c) {
+        c.classList.toggle('is-chosen', c === card);
+      });
+      if (addonSec) {
+        var y = addonSec.getBoundingClientRect().top + window.pageYOffset - 12;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        addonSec.classList.add('is-called');
+        setTimeout(function () { addonSec.classList.remove('is-called'); }, 2200);
+      }
+    });
+  });
+
   Array.prototype.forEach.call(radios, function (r) { r.addEventListener('change', change); });
   Array.prototype.forEach.call(checks, function (c) { c.addEventListener('change', change); });
   window.pfQuote = update;

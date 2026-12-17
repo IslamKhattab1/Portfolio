@@ -339,7 +339,9 @@ function packageCard(p, lang) {
   const msg = lang === 'ar'
     ? `مرحبًا إسلام، أرغب في باقة ${plain(p.name.ar)} ($${p.price_usd}).`
     : `Hello Islam, I would like the ${plain(p.name.en)} package ($${p.price_usd}).`;
+  const name = attr(plain(p.name[lang]));
   return `      <article class="pkg reveal${p.popular ? ' is-pop' : ''}" data-pkg="${p.slug}" data-tool="${(p.tools || ['excel'])[0]}">
+        <input class="vh" type="radio" name="pkg" id="pkg-${p.slug}" value="${p.slug}" data-price="${p.price_usd}" data-was="${p.was_usd}" data-name="${name}"${p.popular ? ' checked' : ''}>
 ${p.popular ? `        <span class="pkg-pop">${t.pop}</span>\n` : ''}        <h3>${rich(p.name[lang])}</h3>
         <p class="pkg-for">${rich(p.for[lang])}</p>
         <p class="pkg-price"><span class="vh">${t.was}</span><s>$${p.was_usd}</s><b>$${p.price_usd}</b><span class="pkg-sar">${t.sar.replace('{n}', sar(p.price_usd))}</span></p>
@@ -348,7 +350,7 @@ ${p.popular ? `        <span class="pkg-pop">${t.pop}</span>\n` : ''}        <h3
         <ul class="svc-ul">
 ${includes}
         </ul>
-        <a class="btn btn-primary" href="${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-pick data-picked="${t.picked}"><span class="shine" aria-hidden="true"></span><span>${t.pick}</span></a>
+        <button class="btn btn-primary" type="button" data-choose><span class="shine" aria-hidden="true"></span><span data-choose-label>${t.pick}</span></button>
       </article>`;
 }
 
