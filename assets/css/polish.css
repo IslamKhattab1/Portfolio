@@ -635,3 +635,10 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 @media (min-width:900px){.tgrid.tgrid-3{grid-template-columns:repeat(3,1fr)}}
 .rall{margin:22px 0 0;text-align:center}
 .rall .btn{display:inline-flex}
+
+/* 19. the one call to action in the top bar */
+.nav-cta{background:var(--brand);color:#fff !important;padding:8px 15px;border-radius:10px;font-weight:600;
+  line-height:1.2;white-space:nowrap;transition:background .2s var(--ease),transform .2s var(--ease)}
+.nav-cta:hover{background:color-mix(in srgb,var(--brand) 88%,#000);transform:translateY(-1px)}
+.nav-cta:focus-visible{outline:none;box-shadow:var(--ring)}
+@media (max-width:760px){.nav-cta{margin-top:6px;text-align:center}}

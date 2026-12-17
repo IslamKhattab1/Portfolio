@@ -1,0 +1,96 @@
+/* 1. the «ابدأ مشروعك» page: the one page he sends to a client */
+.start-hero{padding-block:clamp(30px,5vw,58px) clamp(26px,4vw,44px)}
+.start-hero-in{max-width:820px;margin-inline:auto;text-align:center}
+.start-hero h1{font-size:clamp(1.75rem,3.6vw,2.7rem);line-height:1.25;letter-spacing:-.022em;margin:12px 0 0}
+.start-lead{margin:14px 0 0;color:var(--muted);font-size:1.05rem;line-height:1.8}
+.start-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.trust-strip{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin:26px 0 0;padding:0;list-style:none;
+  font-size:.9rem;color:var(--muted)}
+.trust-strip li{display:flex;align-items:baseline;gap:7px}
+.trust-strip b{color:var(--text);font-size:1.05rem}
+
+/* 2. what you get */
+.dl-grid{display:grid;gap:14px;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+@media (min-width:760px){.dl-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.dl-grid{grid-template-columns:repeat(3,1fr)}}
+.dl-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;
+  box-shadow:var(--shadow-sm)}
+.dl-item b{display:block;margin-bottom:6px;font-size:1rem}
+.dl-item span{color:var(--muted);font-size:.93rem;line-height:1.75}
+
+/* 3. packages */
+.pkgs{display:grid;gap:16px;grid-template-columns:1fr;margin-top:6px}
+@media (min-width:900px){.pkgs{grid-template-columns:repeat(3,1fr);align-items:start}}
+.pkg{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:22px 22px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+.pkg.is-pop{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));box-shadow:0 12px 30px -18px color-mix(in srgb,var(--brand) 60%,transparent)}
+.pkg.is-picked{outline:2px solid var(--brand);outline-offset:2px}
+.pkg-pop{position:absolute;top:-11px;inset-inline-start:18px;background:var(--brand);color:#fff;font-size:.72rem;
+  font-weight:700;padding:3px 10px;border-radius:999px}
+.pkg h3{margin:0;font-size:1.15rem}
+.pkg-for{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7;min-height:2.9em}
+.pkg-price{display:flex;align-items:baseline;gap:10px;margin:2px 0 0;flex-wrap:wrap}
+.pkg-price s{color:var(--muted);font-size:.95rem}
+.pkg-price b{font-size:1.75rem;letter-spacing:-.02em}
+.pkg-sar{font-size:.82rem;color:var(--muted)}
+.pkg-meta{display:flex;gap:16px;flex-wrap:wrap;margin:0;font-size:.85rem;color:var(--muted)}
+.pkg-meta b{color:var(--text);font-weight:600}
+.pkg h4{margin:6px 0 0;font-size:.9rem}
+.pkg .svc-ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.pkg .svc-ul li{position:relative;padding-inline-start:18px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.pkg .svc-ul li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:7px;height:7px;border-radius:50%;
+  background:var(--brand)}
+.pkg .btn{margin-top:auto}
+
+/* 4. how we work */
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:step}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:16px 18px}
+.step-n{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;
+  background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand-ink);font-size:.9rem}
+.step b{font-weight:600}
+.need-box{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px}
+.need-box h3{margin:0 0 8px;font-size:1rem}
+
+/* 5. payment and terms */
+.pay-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:760px){.pay-grid{grid-template-columns:repeat(3,1fr)}}
+.pay-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px}
+.pay-card b{display:block;margin-bottom:4px}
+.pay-card span{color:var(--muted);font-size:.9rem;line-height:1.7}
+.terms{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.term{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:.93rem;line-height:1.75}
+.term b{flex:0 0 auto;color:var(--brand-ink)}
+.term span{color:var(--muted)}
+
+/* 6. selected work */
+.work-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.work-filter button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:7px 14px;font:inherit;font-size:.86rem;cursor:pointer}
+.work-filter button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.work-filter button span{opacity:.7;margin-inline-start:5px;font-size:.8em}
+
+/* 7. reviews on this page */
+.rslider-wrap{margin-top:26px}
+
+/* 8. the sticky bar on phones */
+.mobar{position:fixed;inset-inline:0;bottom:0;z-index:40;display:none;gap:10px;padding:10px 12px;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s var(--ease)}
+.mobar.is-on{transform:none}
+@media (max-width:759px){.mobar.is-on{display:flex}}
+.mobar a{flex:1;text-align:center;padding:11px 10px;border-radius:12px;font-weight:600;font-size:.92rem}
+.mobar-wa{background:#25d366;color:#fff}
+.mobar-pkg{background:var(--surface);border:1px solid var(--line);color:var(--text)}
+
+/* 9. print: packages, steps, payment and three projects, no chrome */
+@media print{
+  .site-head,.site-foot,.mobar,.start-actions,.rall,.work-filter,.btn,.rslider-wrap,.faq,.no-print{display:none !important}
+  body{background:#fff;color:#000}
+  .section{padding-block:10px !important;border:0 !important;background:#fff !important}
+  .pkg,.step,.pay-card,.dl-item{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  .pkgs,.dl-grid,.pay-grid{grid-template-columns:repeat(2,1fr) !important}
+  .fgrid{grid-template-columns:repeat(3,1fr) !important}
+  .fcard{break-inside:avoid}
+  a[href]::after{content:""}
+}

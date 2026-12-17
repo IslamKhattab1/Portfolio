@@ -1,0 +1,133 @@
+[
+  {
+    "slug": "quick",
+    "radio": "pkg-1",
+    "name": {
+      "ar": "تقرير سريع",
+      "en": "Quick report"
+    },
+    "for": {
+      "ar": "ملف واحد ومؤشرات محدودة تحتاجها قبل اجتماع.",
+      "en": "One file and a few KPIs you need before a meeting."
+    },
+    "price_usd": 69,
+    "was_usd": 75,
+    "duration": {
+      "ar": "2–3 أيام عمل",
+      "en": "2–3 working days"
+    },
+    "revisions": {
+      "ar": "تعديلان",
+      "en": "2 revisions"
+    },
+    "includes": [
+      {
+        "ar": "لوحة أو تقرير من صفحة واحدة",
+        "en": "A one-page dashboard or report"
+      },
+      {
+        "ar": "حتى 6 مؤشرات",
+        "en": "Up to 6 KPIs"
+      },
+      {
+        "ar": "تنظيف أساسي للبيانات",
+        "en": "Basic data cleaning"
+      },
+      {
+        "ar": "ملف Excel قابل للتعديل",
+        "en": "An editable Excel file"
+      }
+    ],
+    "popular": false
+  },
+  {
+    "slug": "dashboard",
+    "radio": "pkg-2",
+    "name": {
+      "ar": "لوحة تفاعلية",
+      "en": "Interactive dashboard"
+    },
+    "for": {
+      "ar": "متابعة شهرية لفريق مبيعات أو تحصيل أو إدارة.",
+      "en": "Monthly tracking for a sales, collections or management team."
+    },
+    "price_usd": 149,
+    "was_usd": 160,
+    "duration": {
+      "ar": "3–5 أيام عمل",
+      "en": "3–5 working days"
+    },
+    "revisions": {
+      "ar": "ثلاثة تعديلات",
+      "en": "3 revisions"
+    },
+    "includes": [
+      {
+        "ar": "صفحتان بمرشّحات تفاعلية",
+        "en": "Two pages with interactive filters"
+      },
+      {
+        "ar": "حتى 12 مؤشرًا",
+        "en": "Up to 12 KPIs"
+      },
+      {
+        "ar": "تنظيف البيانات وربطها بـ Power Query",
+        "en": "Data cleaning and refresh with Power Query"
+      },
+      {
+        "ar": "مراجعة أولى معك قبل التسليم",
+        "en": "A first review with you before delivery"
+      },
+      {
+        "ar": "شرح للتحديث في مكالمة قصيرة",
+        "en": "A short call on how to refresh it"
+      }
+    ],
+    "popular": true
+  },
+  {
+    "slug": "system",
+    "radio": "pkg-3",
+    "name": {
+      "ar": "نظام تقارير متكامل",
+      "en": "Full reporting build"
+    },
+    "for": {
+      "ar": "أكثر من مصدر بيانات، وتقرير يحتاجه فريق كامل كل أسبوع.",
+      "en": "More than one data source, and a report a whole team needs every week."
+    },
+    "price_usd": 259,
+    "was_usd": 300,
+    "duration": {
+      "ar": "5–7 أيام عمل",
+      "en": "5–7 working days"
+    },
+    "revisions": {
+      "ar": "أربعة تعديلات",
+      "en": "4 revisions"
+    },
+    "includes": [
+      {
+        "ar": "Power BI أو لوحة Excel متعددة الصفحات",
+        "en": "Power BI or a multi-page Excel dashboard"
+      },
+      {
+        "ar": "نموذج بيانات ومقاييس DAX",
+        "en": "A data model and DAX measures"
+      },
+      {
+        "ar": "حتى ثلاثة مصادر بيانات",
+        "en": "Up to three data sources"
+      },
+      {
+        "ar": "جلسة شرح 45 دقيقة",
+        "en": "A 45-minute walkthrough session"
+      },
+      {
+        "ar": "متابعة 14 يومًا بعد التسليم",
+        "en": "14 days of follow-up after delivery"
+      }
+    ],
+    "popular": false
+  }
+]

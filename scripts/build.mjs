@@ -60,6 +60,7 @@ function fail(msg) {
 const stats = readJSON('data/stats.json');
 const projects = readJSON('data/projects.json');
 const reviews = readJSON('data/reviews.json');
+const packages = readJSON('data/packages.json');
 
 if (!Array.isArray(projects) || projects.length === 0) fail('data/projects.json holds no projects');
 
@@ -266,14 +267,14 @@ function slide(r, i, total, lang) {
       </figure>`;
 }
 
-function featuredReviews(lang) {
+function featuredReviews(lang, opts) {
   const feat = shownReviews.filter((r) => r.featured).slice(0, 3);
   if (feat.length === 0) fail('data/reviews.json has no review marked featured');
   const t = RLAB[lang];
   return `      <div class="tgrid tgrid-3">
 ${feat.map((r, i) => staticReviewCard(r, i, lang)).join('\n')}
       </div>
-      <p class="rall"><a class="btn btn-ghost" href="request.html#reviews">${t.all}</a></p>
+      ${(!opts || opts.link !== false) ? `<p class="rall"><a class="btn btn-ghost" href="request.html#reviews">${t.all}</a></p>` : ''}
       <p class="rcount">${t.count(stats.reviews)}</p>`;
 }
 
@@ -293,6 +294,93 @@ ${shownReviews.map((r, i) => slide(r, i, total, lang)).join('\n')}
       </div>
       <p class="rcount">${t.count(stats.reviews)}</p>
     </div>`;
+}
+
+/* ---------- the «ابدأ مشروعك» page ---------- */
+
+const START_URL = `${SITE_URL}/start.html`;
+const START_URL_EN = `${SITE_URL}/en/start.html`;
+
+function sar(usd) {
+  const rate = stats.usd_to_sar || 3.75;
+  return String(Math.round(usd * rate));
+}
+
+function packageCard(p, lang) {
+  const t = {
+    ar: { was: 'قبل الخصم', sar: '≈ {n} ر.س', dur: 'المدة', rev: 'التعديلات', inc: 'يشمل',
+          pick: 'اختر هذه الباقة', picked: 'هذه باقتك', pop: 'الأنسب لأغلب الفرق' },
+    en: { was: 'Before the discount', sar: '≈ {n} SAR', dur: 'Duration', rev: 'Revisions', inc: 'Includes',
+          pick: 'Choose this package', picked: 'Your package', pop: 'Best fit for most teams' },
+  }[lang];
+  const includes = p.includes.map((it) => `            <li>${rich(it[lang])}</li>`).join('\n');
+  const wa = 'https://wa.me/201146349905';
+  const msg = lang === 'ar'
+    ? `مرحبًا إسلام، أرغب في باقة ${plain(p.name.ar)} ($${p.price_usd}).`
+    : `Hello Islam, I would like the ${plain(p.name.en)} package ($${p.price_usd}).`;
+  return `      <article class="pkg reveal${p.popular ? ' is-pop' : ''}" data-pkg="${p.slug}" data-tool="${(p.tools || ['excel'])[0]}">
+${p.popular ? `        <span class="pkg-pop">${t.pop}</span>\n` : ''}        <h3>${rich(p.name[lang])}</h3>
+        <p class="pkg-for">${rich(p.for[lang])}</p>
+        <p class="pkg-price"><span class="vh">${t.was}</span><s>$${p.was_usd}</s><b>$${p.price_usd}</b><span class="pkg-sar">${t.sar.replace('{n}', sar(p.price_usd))}</span></p>
+        <p class="pkg-meta"><span>${t.dur}: <b>${rich(p.duration[lang])}</b></span><span>${t.rev}: <b>${rich(p.revisions[lang])}</b></span></p>
+        <h4>${t.inc}</h4>
+        <ul class="svc-ul">
+${includes}
+        </ul>
+        <a class="btn btn-primary" href="${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-pick data-picked="${t.picked}"><span class="shine" aria-hidden="true"></span><span>${t.pick}</span></a>
+      </article>`;
+}
+
+function workFilter(lang) {
+  const labels = { ar: 'كل الأعمال', en: 'All work' };
+  const tools = [...new Set(published.flatMap((p) => p.tools))];
+  const btn = (key, label, count) =>
+    `      <button type="button" data-filter="${key}" aria-pressed="${key === 'all'}">${label}<span>${count}</span></button>`;
+  return [btn('all', labels[lang], published.length)]
+    .concat(tools.map((t) => btn(t, TOOLS[t], published.filter((p) => p.tools.includes(t)).length)))
+    .join('\n');
+}
+
+function startPage(lang) {
+  const tpl = readFileSync(join(ROOT, 'scripts/templates', `start.${lang}.html`), 'utf8');
+  const map = {
+    HEAD_TITLE: lang === 'ar' ? 'ابدأ مشروعك — إسلام خطاب' : 'Start your project — Islam Khattab',
+    DESC: lang === 'ar'
+      ? 'الباقات والخطوات والدفع في صفحة واحدة: من ملفك إلى لوحة جاهزة.'
+      : 'Packages, steps and payment on one page: from your file to a finished dashboard.',
+    URL_AR: START_URL,
+    URL_EN: START_URL_EN,
+    OG_IMAGE: `${SITE_URL}/assets/img/og-share.jpg`,
+    STAT_PROJECTS: String(stats.projects),
+    STAT_RATING: Number(stats.average).toFixed(1),
+    STAT_REVIEWS: String(stats.reviews),
+    STAT_SAUDI_PCT: String(Math.round((stats.saudi_projects / stats.projects) * 100)),
+    PACKAGES: packages.map((p) => packageCard(p, lang)).join('\n'),
+    WORK_FILTER: workFilter(lang),
+    WORK_CARDS: published.map((p, i) => card(lang, p, i)).join('\n'),
+    REVIEWS3: featuredReviews(lang, { link: false }),
+    REVIEWS_SLIDER: sliderBlock(lang),
+    LD_OFFER: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Offer',
+      name: lang === 'ar' ? 'باقات بناء لوحات المعلومات' : 'Dashboard packages',
+      url: lang === 'ar' ? START_URL : START_URL_EN,
+      priceCurrency: 'USD',
+      price: packages[0].price_usd,
+      priceSpecification: packages.map((p) => ({
+        '@type': 'UnitPriceSpecification',
+        name: plain(p.name[lang]),
+        price: p.price_usd,
+        priceCurrency: 'USD',
+      })),
+      seller: { '@type': 'Person', name: 'Islam Khattab', url: `${SITE_URL}/` },
+    }, null, 2),
+  };
+  let out = tpl;
+  for (const [k, v] of Object.entries(map)) out = out.split(`{{${k}}}`).join(v);
+  const left = out.match(/\{\{[A-Z0-9_]+\}\}/g);
+  if (left) fail(`start.${lang}.html has unused placeholders: ${[...new Set(left)].join(', ')}`);
+  return out;
 }
 
 /* ---------- write ---------- */
@@ -318,8 +406,10 @@ fillBlock('index.html', 'featured', homeSet.map((p, i) => card('ar', p, i)).join
 fillBlock('en/index.html', 'featured', homeSet.map((p, i) => card('en', p, i)).join('\n'));
 fillBlock('index.html', 'reviews-featured', featuredReviews('ar'));
 fillBlock('en/index.html', 'reviews-featured', featuredReviews('en'));
-fillBlock('request.html', 'reviews-slider', sliderBlock('ar'));
-fillBlock('en/request.html', 'reviews-slider', sliderBlock('en'));
+writeFileSync(join(ROOT, 'start.html'), startPage('ar'));
+writeFileSync(join(ROOT, 'en/start.html'), startPage('en'));
+written.push('start.html', 'en/start.html');
+
 
 /* every number printed on a page comes from data/stats.json */
 function syncStats() {
@@ -370,9 +460,9 @@ syncStats();
 const today = new Date().toISOString().slice(0, 10);
 const fixed = [
   ['/', '1.0', true], ['services.html', '0.9', true], ['projects.html', '0.9', true],
-  ['about.html', '0.7', true], ['contact.html', '0.6', true], ['request.html', '0.9', true],
+  ['about.html', '0.7', true], ['contact.html', '0.6', true], ['start.html', '0.9', true],
   ['en/', '0.9', true], ['en/services.html', '0.8', false], ['en/projects.html', '0.8', false],
-  ['en/about.html', '0.6', false], ['en/contact.html', '0.5', false], ['en/request.html', '0.8', false],
+  ['en/about.html', '0.6', false], ['en/contact.html', '0.5', false], ['en/start.html', '0.8', false],
 ];
 const sm = [];
 sm.push('<?xml version="1.0" encoding="UTF-8"?>');

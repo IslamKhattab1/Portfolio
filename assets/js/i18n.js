@@ -318,6 +318,7 @@ window.SITE_I18N = {
   'wa.bandT': { ar: 'تريد لوحة مثلها؟', en: 'Want a dashboard like this?' },
   'wa.bandP': { ar: 'اطلب لوحة بنفس الأسلوب، واختر الباقة المناسبة من صفحة الأسعار.', en: 'Order a dashboard in the same style, and pick the package that fits on the prices page.' },
   'wa.msg': { ar: 'مرحبًا إسلام، شفت الأعمال على الموقع وأرغب في مناقشة مشروع مشابه.', en: 'Hello Islam, I saw the work on your site and would like to discuss a similar project.' },
+  'nav.start': { ar: 'ابدأ مشروعك', en: 'Start your project' },
   'nav.request': { ar: 'الأسعار', en: 'Pricing' },
   'r.eyebrow': { ar: 'الأسعار', en: 'Pricing' },
   'r.title': { ar: 'اختر الباقة المناسبة لك', en: 'Choose the package that fits you' },
