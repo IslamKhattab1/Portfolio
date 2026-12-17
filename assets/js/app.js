@@ -650,7 +650,7 @@
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('.tmore-btn');
     if (!btn) return;
-    var card = btn.closest('.tcard');
+    var card = btn.closest('.tcard, .rcard');
     if (!card) return;
     var open = card.classList.toggle('is-expanded');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');

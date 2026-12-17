@@ -614,3 +614,9 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 .rsep{opacity:.5}
 .rcount{margin:14px 0 0;font-size:.9rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.rtrack{scroll-behavior:auto}.rbtn{transition:none}}
+
+/* 17. the two review cards on the prices page, same card as the slider */
+@media (min-width:1040px){.tgrid{grid-template-columns:repeat(2,1fr)}}
+.tgrid .rcard-static{height:auto;min-height:330px;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--surface);box-shadow:var(--shadow-sm);padding:22px 22px 18px}
+.tgrid .rcard-static .rtxt{-webkit-line-clamp:unset;display:block;overflow:visible}
