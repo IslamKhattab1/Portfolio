@@ -669,3 +669,18 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 @media (min-width:900px){
   .rslider[data-per="3"] .rslide{flex:0 0 calc((100% - 32px)/3);max-width:calc((100% - 32px)/3);min-height:330px}
 }
+
+/* 23. the videos strip: one compact card, a proof point rather than a section */
+.yt-band{padding-block:clamp(18px,3vw,30px)}
+.yt-card{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:16px 18px}
+.yt-mark{flex:0 0 44px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand-ink)}
+.yt-mark svg{width:22px;height:22px}
+.yt-copy{min-width:0;flex:1 1 260px}
+.yt-copy h2{margin:0;font-size:1.05rem}
+.yt-copy p{margin:4px 0 0;font-size:.9rem;line-height:1.6;color:var(--muted)}
+.yt-go{flex:0 0 auto}
+@media (max-width:560px){.yt-go{width:100%;justify-content:center}}
+.icon-btn.yt-btn:hover{color:#ff0033;border-color:color-mix(in srgb,#ff0033 40%,var(--line))}
+.foot-social{display:flex;align-items:center;gap:8px;margin-top:10px}
