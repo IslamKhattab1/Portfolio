@@ -7,7 +7,7 @@
     "text": "اسلام محترف في عمله و يؤدي المطلوب على اكمل وجه",
     "avatar": "assets/reviews/avatars/01.webp",
     "featured": false,
-    "display": false,
+    "display": true,
     "order": 1
   },
   {
@@ -62,7 +62,7 @@
     "text": "شكرا اسلام على العمل المتقن",
     "avatar": "assets/reviews/avatars/06.webp",
     "featured": false,
-    "display": false,
+    "display": true,
     "order": 6
   },
   {
@@ -84,7 +84,7 @@
     "text": "بروفشنال بمعنى الكلمه حدا متعاون",
     "avatar": "assets/reviews/avatars/08.webp",
     "featured": false,
-    "display": false,
+    "display": true,
     "order": 8
   },
   {
@@ -172,7 +172,7 @@
     "text": "يعطيك العافية إسلام شغل ممتاز للمرة الثانية، شكراً لك",
     "avatar": "assets/reviews/avatars/16.webp",
     "featured": false,
-    "display": false,
+    "display": true,
     "order": 16
   },
   {
@@ -271,7 +271,7 @@
     "text": "للمرة الثانية يتم الطلب\nسرعة في التجاوب واتقان للمطلوب\nبطل الله يبارك علمه وعمله",
     "avatar": "assets/reviews/avatars/25.webp",
     "featured": false,
-    "display": false,
+    "display": true,
     "order": 25
   },
   {
@@ -326,7 +326,7 @@
     "text": "انصح بالتعامل معه جدا فاهم ويساعدك على الحلول اللي تناسب مشروعك",
     "avatar": "assets/reviews/avatars/30.webp",
     "featured": false,
-    "display": false,
+    "display": true,
     "order": 30
   },
   {
@@ -370,7 +370,7 @@
     "text": "NICE",
     "avatar": "assets/reviews/avatars/34.webp",
     "featured": false,
-    "display": false,
+    "display": true,
     "order": 34
   },
   {
@@ -447,7 +447,7 @@
     "text": "شكرا لك أخي اسلام على الجهد الجبار و مساعدتي لإتمام المهام الخاصة بي في وقت قياسي سعيدة كتير بعملك و الشكل و التقرير كتير رائع عنجد بكفي رأي الادارة ياللي سمعته عن التقرير مشكور وان شالله ليس أخر تعامل بإذن الله",
     "avatar": "assets/reviews/avatars/41.webp",
     "featured": false,
-    "display": false,
+    "display": true,
     "order": 41
   },
   {

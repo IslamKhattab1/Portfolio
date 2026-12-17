@@ -340,11 +340,28 @@ function syncStats() {
   /* the translated sentences that carry the review count */
   const i18nPath = join(ROOT, 'assets/js/i18n.js');
   let i18n = readFileSync(i18nPath, 'utf8');
-  i18n = i18n.replace(/'testi\.count': \{ ar: '\d+ تقييمًا([^']*)', en: '\d+ reviews([^']*)' \}/,
-    `'testi.count': { ar: '${stats.reviews} تقييمًا$1', en: '${stats.reviews} reviews$2' }`);
-  i18n = i18n.replace(/'stats\.c4s': \{ ar: 'من \d+ تقييمًا', en: 'from \d+ reviews' \}/,
-    `'stats.c4s': { ar: 'من ${stats.reviews} تقييمًا', en: 'from ${stats.reviews} reviews' }`);
+  i18n = i18n.replace(/\d+(?= تقييمًا)/g, String(stats.reviews))
+             .replace(/\d+(?= client reviews)/g, String(stats.reviews))
+             .replace(/\d+(?= reviews)/g, String(stats.reviews));
   writeFileSync(i18nPath, i18n);
+
+  /* the inline badge text next to the rating on the home pages */
+  for (const [file] of [['index.html'], ['en/index.html']]) {
+    const path = join(ROOT, file);
+    let src = readFileSync(path, 'utf8');
+    src = src.replace(/(data-i18n="stats\.c4s">)(من |from )\d+ (تقييمًا|reviews)/g,
+      (m, open, lead, unit) => `${open}${lead}${stats.reviews} ${unit}`);
+    writeFileSync(path, src);
+  }
+
+  /* the rating card on the about pages */
+  for (const [file, word] of [['about.html', 'من'], ['en/about.html', 'from']]) {
+    const path = join(ROOT, file);
+    let src = readFileSync(path, 'utf8');
+    src = src.replace(/(<span class="stat-lbl">)(من |from )\d+ (تقييمًا|reviews)(<\/span>)/g,
+      (m, open, lead, unit, close) => `${open}${lead}${stats.reviews} ${unit}${close}`);
+    writeFileSync(path, src);
+  }
 }
 
 syncStats();

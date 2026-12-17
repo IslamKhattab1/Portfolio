@@ -37,8 +37,8 @@ window.SITE_I18N = {
   'intro.label': { ar: 'نبذة سريعة', en: 'At a glance' },
   'intro.title': { ar: 'أعمل بشكل مستقل على بيانات الشركات منذ سبتمبر 2022', en: 'Working independently on business data since September 2022' },
   'intro.lead': {
-    ar: 'بدأت العمل الحر على خمسات في سبتمبر 2022، ومنذ ذلك الحين أنجزت 415 مشروعًا لعملاء في 13 دولة. أغلب العمل في لوحات المعلومات وتقارير الأداء لفرق المبيعات والتحصيل والموارد البشرية والعقارات، مع تقييم 5.0 من 5 بناءً على 57 تقييمًا.',
-    en: 'I started freelancing on Khamsat in September 2022, and since then I have delivered 415 projects for clients in 13 countries. Most of the work is dashboards and performance reporting for sales, collections, HR and real estate teams, with a 5.0 out of 5 rating from 57 reviews.'
+    ar: 'بدأت العمل الحر على خمسات في سبتمبر 2022، ومنذ ذلك الحين أنجزت 415 مشروعًا لعملاء في 13 دولة. أغلب العمل في لوحات المعلومات وتقارير الأداء لفرق المبيعات والتحصيل والموارد البشرية والعقارات، مع تقييم 5.0 من 5 بناءً على 65 تقييمًا.',
+    en: 'I started freelancing on Khamsat in September 2022, and since then I have delivered 415 projects for clients in 13 countries. Most of the work is dashboards and performance reporting for sales, collections, HR and real estate teams, with a 5.0 out of 5 rating from 65 reviews.'
   },
   'stats.label': { ar: 'الأرقام', en: 'The numbers' },
   'stats.title': { ar: 'شغلي بالأرقام', en: 'My work in numbers' },
@@ -47,7 +47,7 @@ window.SITE_I18N = {
   'stats.c2l': { ar: 'مشروع', en: 'projects' },
   'stats.c3l': { ar: 'دولة', en: 'countries' },
   'stats.c4l': { ar: 'تقييم من ٥', en: 'rating out of 5' },
-  'stats.c4s': { ar: 'من 57 تقييمًا', en: 'from 57 reviews' },
+  'stats.c4s': { ar: 'من 65 تقييمًا', en: 'from 65 reviews' },
   'stats.top': { ar: 'أكثر الدول', en: 'Top countries' },
   'stats.note': { ar: 'عملت مع عملاء في 13 دولة.', en: 'I have worked with clients in 13 countries.' },
   'stats.src': { ar: 'المصدر: سجل مشاريعي وتقييمات العملاء.', en: 'Source: my own project log and client reviews.' },
@@ -101,7 +101,7 @@ window.SITE_I18N = {
   'testi.label': { ar: 'تقييمات العملاء', en: 'Client reviews' },
   'testi.title': { ar: 'ماذا قالوا بعد التسليم؟', en: 'What did they say after delivery?' },
   'testi.lead': { ar: 'تقييمات حقيقية من عملاء بعد تسليم مشاريعهم، منشورة كما كتبوها.', en: 'Real reviews from clients after delivery, published as they wrote them.' },
-  'testi.count': { ar: '57 تقييمًا من عملاء بعد تسليم أعمالهم.', en: '57 reviews from clients after delivery.' },
+  'testi.count': { ar: '65 تقييمًا من عملاء بعد تسليم أعمالهم.', en: '65 reviews from clients after delivery.' },
   'testi.note': { ar: 'النصوص منقولة كما هي من تقييمات العملاء؛ التقييمات الظاهرة هي تقييم كل عميل لطلبه.', en: 'Review text is quoted as published by each client; the rating shown is that client’s rating for their order.' },
 
   'faq.label': { ar: 'أسئلة متكررة', en: 'FAQ' },
@@ -139,7 +139,7 @@ window.SITE_I18N = {
   'a.recordTitle': { ar: 'ما تراكم من العمل', en: 'What the work adds up to' },
   'a.r1': { ar: 'بدأت العمل الحر على خمسات في سبتمبر 2022 وما زلت أعمل عليه.', en: 'I started freelancing on Khamsat in September 2022 and still work there.' },
   'a.r2': { ar: '415 مشروعًا منفذًا لعملاء في 13 دولة.', en: '415 projects delivered for clients in 13 countries.' },
-  'a.r3': { ar: 'تقييم 5.0 من 5 بناءً على 57 تقييمًا من عملاء.', en: 'A 5.0 out of 5 rating from 57 client reviews.' },
+  'a.r3': { ar: 'تقييم 5.0 من 5 بناءً على 65 تقييمًا من عملاء.', en: 'A 5.0 out of 5 rating from 65 client reviews.' },
   'a.r4': { ar: 'أغلب المشاريع لوحات معلومات وتقارير أداء في ⁨Excel⁩، ⁨Power BI⁩، ⁨Looker Studio⁩.', en: 'Most projects are dashboards and performance reports in Excel, Power BI and Looker Studio.' },
   'a.r5': { ar: 'عمل مدفوع على بيانات الشركات منذ سبتمبر 2022.', en: 'Paid work on business data since September 2022.' },
   'a.f1': { ar: 'الأدوات', en: 'Tools' },
