@@ -1,6 +1,6 @@
 /* Client-review slider: one review in view at a time, advancing on its own
-   until someone takes over. Only the slide in view and its neighbours are
-   fetched, so 65 screenshots never arrive at once. */
+   until someone takes over. Each slide carries a light and a dark picture and
+   only the matching one is fetched, so 65 reviews never arrive at once. */
 (function () {
   'use strict';
   var slider = document.getElementById('rslider');
@@ -16,13 +16,19 @@
       touching = false, visible = false, timer = null;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function load(i) {
+  function theme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function img(i) { return slides[i] ? slides[i].querySelector('img') : null; }
+
+  function load(i, force) {
     if (i < 0 || i >= n) return;
-    var img = slides[i].querySelector('img');
-    if (img && img.getAttribute('data-src')) {
-      img.src = img.getAttribute('data-src');
-      img.removeAttribute('data-src');
-    }
+    var el = img(i);
+    if (!el) return;
+    var want = el.getAttribute('data-' + theme());
+    if (!want) return;
+    if (el.getAttribute('src') !== want || force) el.src = want;
   }
 
   function label() { if (cur) cur.textContent = String(idx + 1); }
@@ -104,6 +110,20 @@
     }
   });
 
+  /* the theme can be switched at any time: every picture already on the page
+     follows it, and the one in view is fetched again straight away */
+  function onTheme() {
+    for (var i = 0; i < n; i++) {
+      var el = img(i);
+      if (el && el.getAttribute('src')) load(i, true);
+    }
+    load(idx); load(idx + 1);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(onTheme).observe(document.documentElement,
+      { attributes: true, attributeFilter: ['data-theme', 'class'] });
+  }
+
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { visible = en.isIntersecting; });
@@ -114,4 +134,15 @@
   load(0); load(1); label();
   restart();
   go(0, false);
+
+  /* the other theme's copy of the two pictures already in play, so switching
+     themes does not leave a blank card while it fetches */
+  setTimeout(function () {
+    [idx, idx + 1].forEach(function (i) {
+      var el = img(i);
+      if (!el) return;
+      var other = el.getAttribute('data-' + (theme() === 'dark' ? 'light' : 'dark'));
+      if (other) { var pre = new Image(); pre.src = other; }
+    });
+  }, 1500);
 })();
