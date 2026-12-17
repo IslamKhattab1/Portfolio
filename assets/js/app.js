@@ -672,20 +672,6 @@
     if (window.pfQuote) window.pfQuote();
   })();
 
-  /* ---- reviews: read more per card ---- */
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest && e.target.closest('.tmore-btn');
-    if (!btn) return;
-    var card = btn.closest('.tcard');
-    if (!card) return;
-    var open = card.classList.toggle('is-expanded');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    var lang = document.documentElement.getAttribute('lang') || 'ar';
-    var key = open ? 'testi.less' : 'testi.more';
-    var entry = window.SITE_I18N && window.SITE_I18N[key];
-    if (entry) btn.textContent = entry[lang] || entry.ar;
-  });
-
   /* ---- reviews: three on phones, then "show all" ---- */
   var grid = document.getElementById('review-host');
   var toggle = document.getElementById('reviews-toggle');
