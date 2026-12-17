@@ -284,7 +284,7 @@ function sliderBlock(lang) {
   const total = shownReviews.length;
   const prev = lang === 'ar' ? '›' : '‹';
   const next = lang === 'ar' ? '‹' : '›';
-  return `    <div class="rslider reveal" id="rslider" data-autoplay="off" data-more="${t.more}" data-less="${t.less}">
+  return `    <div class="rslider reveal" id="rslider" data-per="3" data-autoplay="off" data-more="${t.more}" data-less="${t.less}">
       <div class="rtrack" id="rtrack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${t.group}">
 ${shownReviews.map((r, i) => slide(r, i, total, lang)).join('\n')}
       </div>
@@ -423,7 +423,6 @@ function startPage(lang) {
     PKG_CHOICES: packages.map((p) => choiceChip(p, lang)).join('\n'),
     WORK_FILTER: workFilter(lang),
     WORK_CARDS: published.map((p, i) => card(lang, p, i)).join('\n'),
-    REVIEWS3: featuredReviews(lang, { link: false }),
     REVIEWS_SLIDER: sliderBlock(lang),
     LD_OFFER: JSON.stringify({
       '@context': 'https://schema.org',
