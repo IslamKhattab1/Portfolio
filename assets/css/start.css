@@ -19,7 +19,7 @@
 .dl-item span{color:var(--muted);font-size:.93rem;line-height:1.75}
 
 /* 3. packages */
-.pkgs{display:grid;gap:16px;grid-template-columns:1fr;margin-top:6px}
+.pkgs{display:grid;gap:16px;grid-template-columns:1fr;grid-auto-rows:1fr;margin-top:6px}
 @media (min-width:900px){.pkgs{grid-template-columns:repeat(3,1fr);align-items:stretch}}
 .pkg{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
   padding:22px 22px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
