@@ -11,7 +11,7 @@
   if (!n) return;
   var cur = document.getElementById('rcur');
   var pauseBtn = slider.querySelector('[data-r="pause"]');
-  var interval = parseInt(slider.getAttribute('data-interval'), 10) || 6000;
+  var interval = parseInt(slider.getAttribute('data-interval'), 10) || 4000;
   var idx = 0, stopped = false, paused = false, hovering = false, focused = false,
       touching = false, visible = false, timer = null;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
