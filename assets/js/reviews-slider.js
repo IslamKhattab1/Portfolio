@@ -122,7 +122,13 @@
     idx = Math.max(0, Math.min(n - 1, i));
     load(idx); load(idx + 1); load(idx - 1);
     var behavior = (smooth === false || reduced.matches) ? 'auto' : 'smooth';
-    slides[idx].scrollIntoView({ inline: 'start', block: 'nearest', behavior: behavior });
+    /* move the strip sideways only. scrollIntoView also pulls the page down to
+       the slider when it sits below the fold, which opened pages on the reviews. */
+    var base = track.getBoundingClientRect();
+    var box = slides[idx].getBoundingClientRect();
+    var left = track.scrollLeft + (box.left - base.left);
+    if (track.scrollTo) track.scrollTo({ left: left, behavior: behavior });
+    else track.scrollLeft = left;
     label();
   }
 
