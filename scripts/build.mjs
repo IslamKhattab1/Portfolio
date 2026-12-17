@@ -218,6 +218,11 @@ function card(lang, p, i) {
       </a>`;
 }
 
+function workSlide(lang, p, i) {
+  return `      <figure class="rslide is-card" role="group" aria-roledescription="slide" aria-label="${i + 1}">${card(lang, p, i)}
+      </figure>`;
+}
+
 function fillBlock(file, name, html) {
   const path = join(ROOT, file);
   const src = readFileSync(path, 'utf8');
@@ -423,8 +428,7 @@ function startPage(lang) {
     STAT_SAUDI_PCT: String(Math.round((stats.saudi_projects / stats.projects) * 100)),
     PACKAGES: packages.map((p) => packageCard(p, lang)).join('\n'),
     PKG_CHOICES: packages.map((p) => choiceChip(p, lang)).join('\n'),
-    WORK_FILTER: workFilter(lang),
-    WORK_CARDS: published.map((p, i) => card(lang, p, i)).join('\n'),
+    WORK_CARDS: published.map((p, i) => workSlide(lang, p, i)).join('\n'),
     REVIEWS_SLIDER: sliderBlock(lang),
     LD_OFFER: JSON.stringify({
       '@context': 'https://schema.org',

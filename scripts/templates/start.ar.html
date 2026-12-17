@@ -28,7 +28,7 @@
 <link rel="preload" href="assets/fonts/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=14">
 <link rel="stylesheet" href="assets/css/polish.css?v=36">
-<link rel="stylesheet" href="assets/css/start.css?v=2">
+<link rel="stylesheet" href="assets/css/start.css?v=3">
 <script type="application/ld+json">
 {{LD_OFFER}}
 </script>
@@ -237,13 +237,16 @@
       <span class="eyebrow">أعمال مختارة</span>
       <h2>لوحات بنيتها لمشاريع حقيقية</h2>
     </div>
-    <div class="work-filter reveal" role="group" aria-label="التصفية بالأداة">
-{{WORK_FILTER}}
-    </div>
-    <div class="fgrid">
+    <div class="rslider reveal" id="wslider" data-per="3" data-autoplay="off" aria-label="أعمال مختارة">
+      <div class="rtrack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="أعمال مختارة">
 {{WORK_CARDS}}
+      </div>
+      <div class="rbar">
+        <button class="rbtn" type="button" data-r="prev" aria-label="المشروع السابق">›</button>
+        <span class="rpos" dir="ltr" aria-live="off"><b data-r="cur">1</b><span class="rsep" aria-hidden="true">/</span>5</span>
+        <button class="rbtn" type="button" data-r="next" aria-label="المشروع التالي">‹</button>
+      </div>
     </div>
-    <p class="rall"><a class="btn btn-ghost" href="projects.html">كل الأعمال</a></p>
   </div>
 </section>
 
