@@ -46,8 +46,6 @@
 .steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:step}
 .step{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
   border-radius:var(--r-lg);padding:16px 18px}
-.step-n{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;
-  background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand-ink);font-size:.9rem}
 .step b{font-weight:600}
 .need-box{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px}
 .need-box h3{margin:0 0 8px;font-size:1rem}
@@ -96,3 +94,17 @@
   .fcard{break-inside:avoid}
   a[href]::after{content:""}
 }
+
+/* the package chips inside the quote panel */
+.q-pkgs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.q-pkg{position:relative;display:inline-flex}
+.q-pkg span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+  padding:8px 14px;font-size:.9rem;line-height:1.4;cursor:pointer;background:var(--surface);color:var(--text);
+  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.q-pkg span:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.q-pkg b{font-weight:700;opacity:.8}
+.q-pkg input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff}
+.q-pkg input:checked + span b{opacity:.95}
+.q-pkg input:focus-visible + span{outline:2px solid var(--brand-2);outline-offset:3px}
+/* the step number now comes from the shared counter badge, not a second span */
+.step::before{margin-bottom:0}

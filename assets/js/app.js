@@ -780,7 +780,7 @@
     var pkg = document.querySelector('input[name="pkg"]:checked');
     if (!pkg) return;
     var card = pkg.closest('.tier');
-    var name = text(card && card.querySelector('h2'));
+    var name = pkg.getAttribute('data-name') || text(card && card.querySelector('h2'));
     var price = parseInt(pkg.getAttribute('data-price'), 10) || 0;
     var was = parseInt(pkg.getAttribute('data-was'), 10) || 0;
 

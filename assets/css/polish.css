@@ -643,16 +643,16 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 .nav-cta:focus-visible{outline:none;box-shadow:var(--ring)}
 @media (max-width:760px){.nav-cta{margin-top:6px;text-align:center}}
 
-/* 20. the price line under the primary button, so the price supports the invitation */
 
 /* 21. the works page: filter buttons and equal cards */
 .works-filter{display:grid;gap:8px;margin:0 0 18px}
 .wf-row{display:flex;flex-wrap:wrap;gap:8px}
-.works-filter button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--text);
-  border-radius:999px;padding:7px 14px;font:inherit;font-size:.86rem;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease)}
+.works-filter button{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);border-radius:999px;padding:7px 14px;font:inherit;font-size:.86rem;
+  cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease)}
 .works-filter button:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
 .works-filter button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
-.works-filter button span{opacity:.7;margin-inline-start:6px;font-size:.8em}
+.works-filter button span{opacity:.7;font-size:.8em;line-height:1}
 .fgrid{align-items:stretch}
 .fcard{height:100%}
 .fbody{display:flex;flex-direction:column;flex:1}
@@ -663,3 +663,9 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 .svc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 /* a filtered-out card leaves the grid; its own display rule would otherwise win over [hidden] */
 .fgrid .fcard[hidden]{display:none}
+
+/* 22. the home testimonials slider: one review in view on a phone, three on a wide screen */
+.rslider[data-per="3"] .rslide{flex:0 0 100%;max-width:100%}
+@media (min-width:900px){
+  .rslider[data-per="3"] .rslide{flex:0 0 calc((100% - 32px)/3);max-width:calc((100% - 32px)/3);min-height:330px}
+}

@@ -290,9 +290,29 @@ ${shownReviews.map((r, i) => slide(r, i, total, lang)).join('\n')}
       </div>
       <div class="rbar">
         <button class="rbtn" type="button" data-r="prev" aria-label="${t.prev}">${prev}</button>
-        <span class="rpos" dir="ltr" aria-live="off"><b id="rcur">1</b><span class="rsep" aria-hidden="true">/</span>${total}</span>
+        <span class="rpos" dir="ltr" aria-live="off"><b id="rcur" data-r="cur">1</b><span class="rsep" aria-hidden="true">/</span>${total}</span>
         <button class="rbtn" type="button" data-r="next" aria-label="${t.next}">${next}</button>
       </div>
+      <p class="rcount">${t.count(stats.reviews)}</p>
+    </div>`;
+}
+
+function homeReviewsBlock(lang) {
+  const t = RLAB[lang];
+  const total = shownReviews.length;
+  const ordered = [...shownReviews.filter((r) => r.featured), ...shownReviews.filter((r) => !r.featured)];
+  const prev = lang === 'ar' ? '\u203A' : '\u2039';
+  const next = lang === 'ar' ? '\u2039' : '\u203A';
+  return `    <div class="rslider reveal" id="hslider" data-per="3" data-interval="4000" data-more="${t.more}" data-less="${t.less}">
+      <div class="rtrack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${t.group}">
+${ordered.map((r, i) => slide(r, i, total, lang)).join('\n')}
+      </div>
+      <div class="rbar">
+        <button class="rbtn" type="button" data-r="prev" aria-label="${t.prev}">${prev}</button>
+        <span class="rpos" dir="ltr" aria-live="off"><b data-r="cur">1</b><span class="rsep" aria-hidden="true">/</span>${total}</span>
+        <button class="rbtn" type="button" data-r="next" aria-label="${t.next}">${next}</button>
+      </div>
+      <p class="rall"><a class="btn btn-ghost" href="${lang === 'en' ? '../start.html' : 'start.html'}#reviews">${t.all}</a></p>
       <p class="rcount">${t.count(stats.reviews)}</p>
     </div>`;
 }
@@ -330,6 +350,11 @@ ${includes}
         </ul>
         <a class="btn btn-primary" href="${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-pick data-picked="${t.picked}"><span class="shine" aria-hidden="true"></span><span>${t.pick}</span></a>
       </article>`;
+}
+
+function choiceChip(p, lang) {
+  const name = attr(plain(p.name[lang]));
+  return `        <label class="q-pkg"><input class="vh" type="radio" name="pkg" value="${p.slug}" data-price="${p.price_usd}" data-was="${p.was_usd}" data-name="${name}"${p.popular ? ' checked' : ''}><span>${rich(p.name[lang])}<b dir="ltr">$${p.price_usd}</b></span></label>`;
 }
 
 function workFilter(lang) {
@@ -395,6 +420,7 @@ function startPage(lang) {
     STAT_REVIEWS: String(stats.reviews),
     STAT_SAUDI_PCT: String(Math.round((stats.saudi_projects / stats.projects) * 100)),
     PACKAGES: packages.map((p) => packageCard(p, lang)).join('\n'),
+    PKG_CHOICES: packages.map((p) => choiceChip(p, lang)).join('\n'),
     WORK_FILTER: workFilter(lang),
     WORK_CARDS: published.map((p, i) => card(lang, p, i)).join('\n'),
     REVIEWS3: featuredReviews(lang, { link: false }),
@@ -445,8 +471,8 @@ fillBlock('projects.html', 'projects', published.map((p, i) => card('ar', p, i))
 fillBlock('en/projects.html', 'projects', published.map((p, i) => card('en', p, i)).join('\n'));
 fillBlock('index.html', 'featured', homeSet.map((p, i) => card('ar', p, i)).join('\n'));
 fillBlock('en/index.html', 'featured', homeSet.map((p, i) => card('en', p, i)).join('\n'));
-fillBlock('index.html', 'reviews-featured', featuredReviews('ar'));
-fillBlock('en/index.html', 'reviews-featured', featuredReviews('en'));
+fillBlock('index.html', 'reviews-featured', homeReviewsBlock('ar'));
+fillBlock('en/index.html', 'reviews-featured', homeReviewsBlock('en'));
 writeFileSync(join(ROOT, 'start.html'), startPage('ar'));
 writeFileSync(join(ROOT, 'en/start.html'), startPage('en'));
 written.push('start.html', 'en/start.html');
