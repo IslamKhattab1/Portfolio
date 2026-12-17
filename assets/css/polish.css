@@ -662,3 +662,5 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 
 /* 22. each service ends with the same pair of actions */
 .svc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+/* a filtered-out card leaves the grid; its own display rule would otherwise win over [hidden] */
+.fgrid .fcard[hidden]{display:none}
