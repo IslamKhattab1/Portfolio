@@ -424,7 +424,6 @@ window.SITE_I18N = {
   'h.lead': { ar: 'أرتّب ملفك كما هو، وأبني لك لوحة أو تقريرًا تفهمه من أول نظرة، وتحدّثه بنفسك.', en: 'I tidy your file as it is, build a dashboard or report you understand at first glance, and hand it over so you can update it yourself.' },
   'h.cta1': { ar: 'ابدأ مشروعك', en: 'Start your project' },
   'h.cta2': { ar: 'شاهد الأعمال', en: 'See the work' },
-  'h.price': { ar: 'الأسعار تبدأ من $69', en: 'Prices start at $69' },
   'nd.eyebrow': { ar: 'من أين تبدأ', en: 'Where to start' },
   'nd.title': { ar: 'ما الذي تحتاجه؟', en: 'What do you need?' },
   'nd.1t': { ar: 'أحتاج أرقامًا واضحة قبل اجتماع', en: 'I need clear numbers before a meeting' },

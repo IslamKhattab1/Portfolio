@@ -644,7 +644,6 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 @media (max-width:760px){.nav-cta{margin-top:6px;text-align:center}}
 
 /* 20. the price line under the primary button, so the price supports the invitation */
-.hero-price{display:block;width:100%;margin-top:2px;font-size:.86rem;color:var(--muted);text-align:center}
 
 /* 21. the works page: filter buttons and equal cards */
 .works-filter{display:grid;gap:8px;margin:0 0 18px}
