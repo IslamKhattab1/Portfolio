@@ -642,3 +642,6 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 .nav-cta:hover{background:color-mix(in srgb,var(--brand) 88%,#000);transform:translateY(-1px)}
 .nav-cta:focus-visible{outline:none;box-shadow:var(--ring)}
 @media (max-width:760px){.nav-cta{margin-top:6px;text-align:center}}
+
+/* 20. the price line under the primary button, so the price supports the invitation */
+.hero-price{display:block;width:100%;margin-top:2px;font-size:.86rem;color:var(--muted);text-align:center}
