@@ -28,7 +28,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d9488'/%3E%3Cpath d='M8 21l5-6 4 3 7-9' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=14">
-<link rel="stylesheet" href="assets/css/polish.css?v=38">
+<link rel="stylesheet" href="assets/css/polish.css?v=39">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,30 +75,37 @@
 </header>
 
 <main id="main">
-<section class="section" style="padding-block:clamp(34px,5vw,58px) clamp(10px,2vw,20px)">
-  <div class="wrap">
-    <div class="section-head reveal" style="max-width:760px">
+<section class="section" style="padding-block:clamp(34px,5vw,58px) clamp(14px,2vw,26px)">
+  <div class="wrap svc-hero">
+    <div class="svc-hero-txt reveal">
       <span class="eyebrow" data-i18n="s.eyebrow">الخدمات</span>
-      <h1 data-i18n="s.title" style="font-size:clamp(2rem,4vw,2.9rem);margin-top:12px;letter-spacing:-.022em">كيف أساعدك؟</h1>
-      <p data-i18n="s.lead" style="margin-top:14px;color:var(--muted);font-size:1.06rem">خمس خدمات تغطي الطريق من ملف البيانات الخام إلى تقرير تستخدمه كل شهر. الباقات الثلاث بأسعارها ومدتها وتعديلاتها في صفحة طلب الخدمة، وأي عمل خارجها يُتفق على نطاقه وتكلفته بعد مراجعة بياناتك.</p>
+      <h1 data-i18n="s.title">كيف أساعدك؟</h1>
+      <p class="svc-hero-lead" data-i18n="s.lead">خمس خدمات تغطي الطريق من ملف البيانات الخام إلى تقرير تستخدمه كل شهر. الباقات الثلاث بأسعارها ومدتها وتعديلاتها في صفحة طلب الخدمة، وأي عمل خارجها يُتفق على نطاقه وتكلفته بعد مراجعة بياناتك.</p>
     </div>
+    <nav class="svc-index reveal" aria-label="الخدمات الخمس">
+      <span class="svc-index-lbl">في هذه الصفحة</span>
+      <a href="#excel"><span class="n">01</span><span class="t">لوحات <bdi>Excel</bdi> التفاعلية</span></a>
+      <a href="#powerbi"><span class="n">02</span><span class="t">لوحات <bdi>Power BI</bdi></span></a>
+      <a href="#looker"><span class="n">03</span><span class="t">تقارير <bdi>Looker Studio</bdi></span></a>
+      <a href="#cleaning"><span class="n">04</span><span class="t">تنظيف البيانات وتحضيرها</span></a>
+      <a href="#analysis"><span class="n">05</span><span class="t">التقارير والتحليل</span></a>
+    </nav>
   </div>
 </section>
 
 <section class="section" style="padding-top:0">
-  <div class="wrap svc-list">
-
-    <article class="svc-block reveal" id="excel">
-      <div class="svc-head">
-        <span class="svc-num" aria-hidden="true">01</span>
-        <h2 data-i18n="s1.t">لوحات <bdi>Excel</bdi> التفاعلية</h2>
-      </div>
-      <div class="svc-cols">
-<div>
+  <div class="wrap">
+    <div class="svc-grid">
+      <article class="svc-card is-main reveal" id="excel">
+        <div class="svc-card-head">
+          <span class="svc-num" aria-hidden="true">01</span>
+          <h2 data-i18n="s1.t">لوحات <bdi>Excel</bdi> التفاعلية</h2>
+        </div>
+        <div class="svc-fit">
           <h3 data-i18n="s.suits">مناسبة لك إذا…</h3>
           <p data-i18n="s1.w">الشركات التي تعمل على <bdi>Excel</bdi> ولا تريد اشتراكًا أو تدريبًا لفريقها على أداة جديدة.</p>
         </div>
-<div>
+        <div class="svc-recv">
           <h3 data-i18n="s.receives">تستلم</h3>
           <ul class="svc-ul">
             <li data-i18n="s1.r1">ملف <bdi>Excel</bdi> قابل للتعديل<span class="sep">،</span> ولوحة جاهزة للاستخدام.</li>
@@ -113,27 +120,21 @@
             <li data-i18n="s1.c2"><bdi>Power Query</bdi> لتنظيف البيانات وتحديثها<span class="sep">،</span> <bdi>Power Pivot</bdi><span class="sep">،</span> <bdi>PivotTables</bdi> للمؤشرات.</li>
             <li data-i18n="s1.c3">مرشّحات تفاعلية ورسوم بيانية مرتبطة بجدول واحد للبيانات.</li>
           </ul>
-        </div>
+          </div>
         </details>
-      
-      </div>
-          <div class="svc-links">
-        <a class="btn btn-ghost" href="projects.html?tool=excel">شاهد أمثلة</a>
-        <a class="btn btn-primary" href="start.html"><span class="shine" aria-hidden="true"></span><span>ابدأ بهذه الخدمة</span></a>
-      </div>
-    </article>
+        <div class="svc-cta"><a class="btn btn-primary" href="start.html"><span class="shine" aria-hidden="true"></span><span>ابدأ بهذه الخدمة</span></a></div>
+      </article>
 
-    <article class="svc-block reveal" id="powerbi">
-      <div class="svc-head">
-        <span class="svc-num" aria-hidden="true">02</span>
-        <h2 data-i18n="s2.t">لوحات <bdi>Power BI</bdi></h2>
-      </div>
-      <div class="svc-cols">
-<div>
+      <article class="svc-card is-main reveal" id="powerbi">
+        <div class="svc-card-head">
+          <span class="svc-num" aria-hidden="true">02</span>
+          <h2 data-i18n="s2.t">لوحات <bdi>Power BI</bdi></h2>
+        </div>
+        <div class="svc-fit">
           <h3 data-i18n="s.suits">مناسبة لك إذا…</h3>
           <p data-i18n="s2.w">الفرق التي تحتاج تقريرًا مشتركًا يتحدّث تلقائيًا ويتابعه أكثر من شخص.</p>
         </div>
-<div>
+        <div class="svc-recv">
           <h3 data-i18n="s.receives">تستلم</h3>
           <ul class="svc-ul">
             <li data-i18n="s2.r1">ملف <bdi>.pbix</bdi> مع نموذج البيانات والمقاييس.</li>
@@ -148,27 +149,21 @@
             <li data-i18n="s2.c2">تحديث من المصدر، وصلاحيات ومشاركة مع الفريق.</li>
             <li data-i18n="s2.c3">تصدير <bdi>PDF</bdi> أو مشاركة عبر <bdi>Power BI Service</bdi>.</li>
           </ul>
-        </div>
+          </div>
         </details>
-      
-      </div>
-          <div class="svc-links">
-        <a class="btn btn-ghost" href="projects.html">شاهد أمثلة</a>
-        <a class="btn btn-primary" href="start.html"><span class="shine" aria-hidden="true"></span><span>ابدأ بهذه الخدمة</span></a>
-      </div>
-    </article>
+        <div class="svc-cta"><a class="btn btn-primary" href="start.html"><span class="shine" aria-hidden="true"></span><span>ابدأ بهذه الخدمة</span></a></div>
+      </article>
 
-    <article class="svc-block reveal" id="looker">
-      <div class="svc-head">
-        <span class="svc-num" aria-hidden="true">03</span>
-        <h2 data-i18n="s3.t">تقارير <bdi>Looker Studio</bdi></h2>
-      </div>
-      <div class="svc-cols">
-<div>
+      <article class="svc-card reveal" id="looker">
+        <div class="svc-card-head">
+          <span class="svc-num" aria-hidden="true">03</span>
+          <h2 data-i18n="s3.t">تقارير <bdi>Looker Studio</bdi></h2>
+        </div>
+        <div class="svc-fit">
           <h3 data-i18n="s.suits">مناسبة لك إذا…</h3>
           <p data-i18n="s3.w">من يحتاج تقريرًا يُشارَك برابط سريع مع عميل أو فريق دون تثبيت برنامج.</p>
         </div>
-<div>
+        <div class="svc-recv">
           <h3 data-i18n="s.receives">تستلم</h3>
           <ul class="svc-ul">
             <li data-i18n="s3.r1">رابط التقرير وصلاحية الوصول لمن تختار.</li>
@@ -183,27 +178,21 @@
             <li data-i18n="s3.c2">تحديث تلقائي عند تعديل البيانات، ومشاركة برابط واحد.</li>
             <li data-i18n="s3.c3">صفحات للمؤشرات والاتجاهات والتفاصيل.</li>
           </ul>
-        </div>
+          </div>
         </details>
-      
-      </div>
-          <div class="svc-links">
-        <a class="btn btn-ghost" href="projects.html">شاهد أمثلة</a>
-        <a class="btn btn-primary" href="start.html"><span class="shine" aria-hidden="true"></span><span>ابدأ بهذه الخدمة</span></a>
-      </div>
-    </article>
+        <div class="svc-cta"><a class="btn btn-primary" href="start.html"><span class="shine" aria-hidden="true"></span><span>ابدأ بهذه الخدمة</span></a></div>
+      </article>
 
-    <article class="svc-block reveal" id="cleaning">
-      <div class="svc-head">
-        <span class="svc-num" aria-hidden="true">04</span>
-        <h2 data-i18n="s4.t">تنظيف البيانات وتحضيرها</h2>
-      </div>
-      <div class="svc-cols">
-<div>
+      <article class="svc-card reveal" id="cleaning">
+        <div class="svc-card-head">
+          <span class="svc-num" aria-hidden="true">04</span>
+          <h2 data-i18n="s4.t">تنظيف البيانات وتحضيرها</h2>
+        </div>
+        <div class="svc-fit">
           <h3 data-i18n="s.suits">مناسبة لك إذا…</h3>
           <p data-i18n="s4.w">من عنده ملفات متراكمة أو تصديرات من أنظمة مختلفة ولا يثق في أرقامها.</p>
         </div>
-<div>
+        <div class="svc-recv">
           <h3 data-i18n="s.receives">تستلم</h3>
           <ul class="svc-ul">
             <li data-i18n="s4.r1">ملف بيانات نظيف مع توثيق ما تغيّر.</li>
@@ -218,27 +207,21 @@
             <li data-i18n="s4.c2">معالجة القيم الناقصة وبناء أعمدة محسوبة عند الحاجة.</li>
             <li data-i18n="s4.c3">ترتيب الملف في جدول واحد صالح للتحليل.</li>
           </ul>
-        </div>
+          </div>
         </details>
-      
-      </div>
-          <div class="svc-links">
-        <a class="btn btn-ghost" href="projects.html?tool=excel">شاهد أمثلة</a>
-        <a class="btn btn-primary" href="start.html"><span class="shine" aria-hidden="true"></span><span>ابدأ بهذه الخدمة</span></a>
-      </div>
-    </article>
+        <div class="svc-cta"><a class="btn btn-primary" href="start.html"><span class="shine" aria-hidden="true"></span><span>ابدأ بهذه الخدمة</span></a></div>
+      </article>
 
-    <article class="svc-block reveal" id="analysis">
-      <div class="svc-head">
-        <span class="svc-num" aria-hidden="true">05</span>
-        <h2 data-i18n="s5.t">التقارير والتحليل</h2>
-      </div>
-      <div class="svc-cols">
-<div>
+      <article class="svc-card reveal" id="analysis">
+        <div class="svc-card-head">
+          <span class="svc-num" aria-hidden="true">05</span>
+          <h2 data-i18n="s5.t">التقارير والتحليل</h2>
+        </div>
+        <div class="svc-fit">
           <h3 data-i18n="s.suits">مناسبة لك إذا…</h3>
           <p data-i18n="s5.w">الإدارة التي تحتاج قراءة دورية للأرقام قبل اجتماع أو قرار.</p>
         </div>
-<div>
+        <div class="svc-recv">
           <h3 data-i18n="s.receives">تستلم</h3>
           <ul class="svc-ul">
             <li data-i18n="s5.r1">تقرير مكتوب أو لوحة تحتوي المؤشرات والاتجاهات.</li>
@@ -253,20 +236,13 @@
             <li data-i18n="s5.c2">تقارير دورية شهرية أو أسبوعية بمؤشرات ثابتة.</li>
             <li data-i18n="s5.c3">قراءة الاتجاهات ومقارنة الفترات والفروع والفرق.</li>
           </ul>
-        </div>
+          </div>
         </details>
-      
-      </div>
-          <div class="svc-links">
-        <a class="btn btn-ghost" href="projects.html?tool=excel">شاهد أمثلة</a>
-        <a class="btn btn-primary" href="start.html"><span class="shine" aria-hidden="true"></span><span>ابدأ بهذه الخدمة</span></a>
-      </div>
-    </article>
-
+        <div class="svc-cta"><a class="btn btn-primary" href="start.html"><span class="shine" aria-hidden="true"></span><span>ابدأ بهذه الخدمة</span></a></div>
+      </article>
+    </div>
   </div>
 </section>
-
-
 
 <section class="section" style="padding-top:0">
   <div class="wrap">

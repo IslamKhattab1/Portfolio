@@ -685,3 +685,49 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 .yt-body em{font-style:normal;font-size:.85rem;font-weight:600;color:var(--brand-ink);margin-top:auto;padding-top:6px}
 .icon-btn.yt-btn:hover{color:#ff0033;border-color:color-mix(in srgb,#ff0033 40%,var(--line))}
 .foot-social{display:flex;align-items:center;gap:8px;margin-top:10px}
+
+/* 24. the services page, laid out again: a short index, five cards, one action each */
+.svc-hero{display:grid;gap:clamp(22px,3vw,36px);align-items:start}
+@media (min-width:1000px){.svc-hero{grid-template-columns:minmax(0,1.6fr) minmax(296px,.85fr)}}
+.svc-hero-txt h1{font-size:clamp(2rem,4vw,2.9rem);line-height:1.2;letter-spacing:-.022em;margin-top:12px}
+.svc-hero-lead{margin-top:14px;color:var(--muted);font-size:1.06rem;max-width:56ch}
+.svc-index{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow-sm);padding:10px 8px 12px}
+@media (min-width:1000px){.svc-index{position:sticky;top:88px}}
+@media (max-width:999px){.svc-index{display:none}}
+.svc-index-lbl{display:block;padding:6px 12px 8px;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.svc-index a{display:flex;align-items:baseline;gap:10px;padding:9px 12px;border-radius:var(--r-sm);font-size:.94rem;font-weight:600;line-height:1.5;text-decoration:none;color:var(--text);transition:background .2s var(--ease),color .2s var(--ease)}
+.svc-index a:hover,.svc-index a:focus-visible{background:var(--surface-2);color:var(--brand-ink)}
+.svc-index a .n{flex:none;font-size:.74rem;font-weight:800;color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.svc-index a .t{min-width:0}
+
+.svc-grid{display:grid;gap:clamp(16px,2.2vw,22px);grid-template-columns:minmax(0,1fr)}
+@media (min-width:880px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1180px){
+  .svc-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .svc-grid>.svc-card{grid-column:span 2}
+  .svc-grid>.svc-card.is-main{grid-column:span 3}
+}
+.svc-card{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,16px);border:1px solid var(--line);
+  border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow-sm);padding:clamp(18px,2.4vw,26px);
+  scroll-margin-top:88px;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.svc-card:hover{border-color:color-mix(in srgb,var(--brand) 28%,var(--line));box-shadow:var(--shadow)}
+.svc-card:target{border-color:color-mix(in srgb,var(--brand) 46%,var(--line))}
+.svc-card-head{display:flex;align-items:flex-start;gap:12px}
+.svc-card-head .svc-num{flex:none;margin-top:3px}
+.svc-card-head h2{font-size:clamp(1.12rem,1.7vw,1.36rem);line-height:1.4}
+.svc-card h3{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.svc-fit{padding:13px 15px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--line-soft)}
+.svc-fit p{font-size:.94rem;color:var(--muted)}
+.svc-card .svc-ul{gap:7px}
+.svc-card .svc-ul li{font-size:.93rem}
+.svc-cta{margin-top:auto;padding-top:2px}
+.svc-cta .btn{width:100%}
+html[data-theme="dark"] .svc-index{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.10)}
+html[data-theme="dark"] .svc-card{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.10)}
+html[data-theme="dark"] .svc-fit{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+/* the narrow three-card row: a two-line title keeps every card's blocks on the same line */
+@media (min-width:1180px){.svc-grid>.svc-card:not(.is-main) .svc-card-head h2{min-height:2.8em}}
+@media (max-width:560px){
+  .svc-card-head h2{font-size:1.1rem}
+  .svc-fit{padding:12px 14px}
+}
