@@ -2275,5 +2275,401 @@
     },
     "year": null,
     "pkg": "dashboard"
+  },
+  {
+    "slug": "excel-raw-materials-followup",
+    "order": 240,
+    "featured": false,
+    "status": "published",
+    "title": {
+      "ar": "لوحة متابعة المواد الخام على ⁨Excel⁩",
+      "en": "Raw materials follow-up dashboard in Excel"
+    },
+    "summary": {
+      "ar": "لوحة على ⁨Excel⁩ لمتابعة المواد الخام: عدد السجلات وحالة الانحراف لكل شحنة، والكميات الواردة والمستلمة والمتاحة، والسجلات بحسب النوع والحالة، والشحنات بحسب الوجهة والمورد وخط الشحن.",
+      "en": "An Excel dashboard for following raw materials: the number of records and each shipment's deviation status, incoming against arrived quantities, available stock, records by type and status, and shipments by destination, supplier and shipping line."
+    },
+    "tools": [
+      "excel"
+    ],
+    "sectors": [
+      "other"
+    ],
+    "sector_label": {
+      "ar": "سلسلة التوريد",
+      "en": "Supply chain"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "عدد السجلات، وحالة الانحراف لكل سجل (في الموعد، لم تُحدد بعد، متأخر)، ومرشّح السنة والربع، والكميات الواردة والمستلمة والمتاحة، والسجلات بحسب النوع والحالة، والشحنات بحسب الوجهة، وأعلى خمسة موردين، وأعلى خمسة خطوط شحن، وكميات القطع بحسب النوع.",
+          "en": "The number of records and each record’s deviation status (on time, not defined yet, delay), a year and quarter filter, incoming, arrived and available quantities, records by raw type and by status, shipments by destination, the top five suppliers, the top five shipping lines and the cut quantities by type."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "سجل الشحنات: المورد والوجهة وخط الشحن ونوع المادة والكمية الواردة والمستلمة وحالة الشحنة وتاريخ الوصول المتوقع.",
+          "en": "The shipment record: supplier, destination, shipping line, material type, incoming and arrived quantities, shipment status and expected arrival date."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Excel⁩ مع مرشّحات السنة والربع، وبطاقات مؤشرات، ودونات وأعمدة وأشرطة.",
+          "en": "Excel with year and quarter filters, KPI cards, donuts, bars and columns."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "أي الشحنات متأخرة أو لم تُحدد بعد، وأي الموردين وخطوط الشحن تتكرر، وأين يتركّز المخزون المتاح.",
+          "en": "Which shipments are late or not yet defined, which suppliers and shipping lines recur, and where the available stock sits."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "excel-raw-materials-followup.jpg",
+        "width": 1200,
+        "height": 634,
+        "caption": {
+          "ar": "اللوحة: عدد السجلات وحالة الانحراف، والكميات الواردة والمستلمة، والمخزون المتاح، والسجلات بحسب النوع والحالة، والشحنات بحسب الوجهة والمورد وخط الشحن",
+          "en": "The dashboard: records and deviation status, incoming and arrived quantities, available stock, records by type and status, and shipments by destination, supplier and shipping line"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null,
+    "pkg": "dashboard"
+  },
+  {
+    "slug": "excel-annual-report-2023",
+    "order": 250,
+    "featured": false,
+    "status": "published",
+    "title": {
+      "ar": "التقرير السنوي لإدارة عامة على ⁨Excel⁩",
+      "en": "Annual report for a government department in Excel"
+    },
+    "summary": {
+      "ar": "تقرير سنوي على ⁨Excel⁩ لإدارة عامة: الإنجازات والمشاريع ونسب إنجازها، والأنظمة الإلكترونية وعدد الطلبات عليها، والبرامج التطويرية والمبادرات، والمتعاملون والمخرجات العلمية والمناسبات.",
+      "en": "An Excel annual report for a government department: achievements and projects with their completion, the electronic systems and the requests they take, development programmes and initiatives, customers, scientific output and events."
+    },
+    "tools": [
+      "excel"
+    ],
+    "sectors": [
+      "other"
+    ],
+    "sector_label": {
+      "ar": "القطاع العام",
+      "en": "Public sector"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "الإنجازات والمشاريع ونسبة إنجازها، والأنظمة الإلكترونية وعدد الطلبات لكل خدمة، والبرامج التطويرية وعدد الورش، والمبادرات ونسبتها، والمتعاملون بحسب الفئة والجهة، والمخرجات العلمية بحسب الدرجة، والمناسبات المحلية والدولية، والمسابقات.",
+          "en": "Achievements and projects with their completion, the electronic systems and the request count per service, development programmes and their workshops, initiatives and their share, customers by category and body, scientific output by degree, local and international events, and awards."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "بيانات الإدارة العامة للسنة: المشاريع والأنظمة والخدمات والطلبات والبرامج والمبادرات والمتعاملون والمخرجات والمناسبات.",
+          "en": "The department’s figures for the year: projects, systems, services, requests, programmes, initiatives, customers, output and events."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Excel⁩ مع بطاقات مؤشرات وأعمدة ودونات، وكل محور في بطاقة مستقلة.",
+          "en": "Excel with KPI cards, bars and donuts, each theme in its own card."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "أي الأنظمة والخدمات تحمل أكبر عدد من الطلبات، وأين تتأخر نسب الإنجاز، وكيف يتوزع المتعاملون والمخرجات العلمية.",
+          "en": "Which systems and services take the most requests, where completion lags, and how customers and scientific output are distributed."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "excel-annual-report-2023.jpg",
+        "width": 1200,
+        "height": 605,
+        "caption": {
+          "ar": "التقرير: الإنجازات والمشاريع ونسب الإنجاز، والأنظمة الإلكترونية والطلبات، والبرامج والمبادرات، والمتعاملون والمخرجات العلمية والمناسبات",
+          "en": "The report: achievements and projects with completion, the electronic systems and requests, programmes and initiatives, customers, scientific output and events"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null,
+    "pkg": "dashboard"
+  },
+  {
+    "slug": "powerbi-kont-operations",
+    "order": 260,
+    "featured": false,
+    "status": "published",
+    "title": {
+      "ar": "لوحة عمليات مندوبي التوصيل على ⁨Power BI⁩",
+      "en": "Rider operations dashboard in Power BI"
+    },
+    "summary": {
+      "ar": "لوحة على ⁨Power BI⁩ لعمليات مندوبي توصيل: نسبة القبول والطلبات المسلّمة وغير المسلّمة، وأرباح التشغيل مقابل تكلفة المندوبين، والمكافآت والمدفوعات المستهدفة، وحركة الطلبات والمدفوعات على الشهور.",
+      "en": "A Power BI dashboard for rider operations: the acceptance rate and delivered against undelivered orders, operating profit against riders' cost, bonuses and target payments, and how orders and payments move across the months."
+    },
+    "tools": [
+      "powerbi"
+    ],
+    "sectors": [
+      "other"
+    ],
+    "sector_label": {
+      "ar": "العمليات",
+      "en": "Operations"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "نسبة القبول وإجمالي الطلبات والمسلّمة وغير المسلّمة، ونسبة ربح التشغيل ومكافأة المنصة وتكلفة المندوبين وأرباح الطلبات، والمدفوعات الأساسية والمستهدفة والمكافأة، والطلبات المسلّمة مقابل غير المسلّمة على الشهور، ومكافأة المنصة مقابل تكلفة المندوبين، ونصيب التكلفة من الربح.",
+          "en": "The acceptance rate, total orders and delivered against undelivered, the operating profit percentage, the platform bonus, the riders’ cost and the orders profit, the basic, target and bonus payments, delivered against undelivered across the months, the platform bonus against the riders’ cost, and the cost share of profit."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "سجل الطلبات والمدفوعات لكل مندوب وشهر، مع المكافآت والتكاليف وحالة التسليم.",
+          "en": "The order and payment record per rider and month, with bonuses, costs and delivery status."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Power BI⁩ مع بطاقات مؤشرات، وخطوط وأعمدة مكدّسة ودونات، ومرشّح للسنة.",
+          "en": "Power BI with KPI cards, lines, stacked columns and donuts, and a year filter."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "هل نسبة القبول والتسليم مستقرة أم تتراجع، وهل تكلفة المندوبين تترك مساحة للربح، وأين تبتعد المدفوعات عن المستهدف.",
+          "en": "Whether acceptance and delivery hold steady or slip, whether the riders’ cost leaves room for profit, and where payments drift from the target."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "powerbi-kont-operations.jpg",
+        "width": 1200,
+        "height": 510,
+        "caption": {
+          "ar": "اللوحة: نسبة ربح التشغيل ومكافأة المنصة وتكلفة المندوبين وأرباح الطلبات، ومكافأة المنصة مقابل تكلفة المندوبين على الشهور، ونصيب التكلفة من الربح",
+          "en": "The dashboard: the operating profit percentage, platform bonus, riders’ cost and orders profit, the platform bonus against the riders’ cost across the months, and the cost share of profit"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null,
+    "pkg": "dashboard"
+  },
+  {
+    "slug": "powerbi-ajwal-compliance",
+    "order": 270,
+    "featured": false,
+    "status": "published",
+    "title": {
+      "ar": "لوحة التزام مندوبي التوصيل على ⁨Power BI⁩",
+      "en": "Rider compliance dashboard in Power BI"
+    },
+    "summary": {
+      "ar": "لوحة على ⁨Power BI⁩ لمتابعة التزام مندوبي توصيل: نسبة القبول وساعات العمل وزمن التوصيل، والطلبات المقبولة والمكتملة والمرفوضة، ومعدل التحويل من الإشعار إلى الإكمال، ومخالفات الالتزام بحسب نوعها وتاريخها.",
+      "en": "A Power BI dashboard for rider compliance: acceptance rate, working hours and delivery time, accepted, completed and declined orders, the conversion from notified to completed, and compliance cases by type and date."
+    },
+    "tools": [
+      "powerbi"
+    ],
+    "sectors": [
+      "other"
+    ],
+    "sector_label": {
+      "ar": "العمليات",
+      "en": "Operations"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "نسبة القبول وساعات العمل وزمن التوصيل، والطلبات المقبولة والمكتملة والمرفوضة، ومعدل التحويل من الإشعار إلى القبول إلى الإكمال، وحالة الطلبات، والطلبات العادية والمكدّسة، ومخالفات الالتزام بحسب النوع والعدد والتاريخ.",
+          "en": "The acceptance rate, working hours and delivery time, accepted, completed and declined orders, the conversion from notified to accepted to completed, the order status mix, normal against stacked orders, and compliance cases by type, count and date."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "سجل الطلبات اليومي: الإشعار والقبول والإكمال والرفض، وساعات العمل وزمن التوصيل، ومخالفات الالتزام ونوعها وتاريخها.",
+          "en": "The daily order record: notified, accepted, completed and declined, working hours and delivery time, and the compliance cases with their type and date."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Power BI⁩ مع بطاقات مؤشرات، وخطوط وأعمدة ودونات، ومرشّح للفترة.",
+          "en": "Power BI with KPI cards, lines, bars and donuts, and a date-range filter."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "أين تتراجع نسبة القبول أو الإكمال، وأي الأيام يطول فيها التوصيل، وأي أنواع المخالفات تتكرر.",
+          "en": "Where acceptance or completion slips, which days delivery runs long, and which compliance types repeat."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "powerbi-ajwal-compliance.jpg",
+        "width": 1200,
+        "height": 417,
+        "caption": {
+          "ar": "اللوحة: نسبة القبول وساعات العمل وزمن التوصيل والطلبات المقبولة والمرفوضة، ومعدل التحويل من الإشعار إلى الإكمال، والطلبات المسلّمة مقابل المقبولة يومًا بيوم",
+          "en": "The dashboard: acceptance rate, working hours, delivery time, accepted and declined orders, the conversion from notified to completed, and notified against accepted day by day"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null,
+    "pkg": "dashboard"
   }
 ]
