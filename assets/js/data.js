@@ -4,17 +4,16 @@
 window.SITE_CONTACT = { email: 'islaamkhattab@gmail.com', whatsapp: '+201146349905' };
 
 window.SITE_COUNTRIES = [
-  { ar: 'السعودية', en: 'Saudi Arabia', n: 370 },
-  { ar: 'الأردن', en: 'Jordan', n: 16 },
-  { ar: 'مصر', en: 'Egypt', n: 9 },
+  { ar: 'السعودية', en: 'Saudi Arabia', n: 295 },
+  { ar: 'الأردن', en: 'Jordan', n: 14 },
+  { ar: 'مصر', en: 'Egypt', n: 7 },
   { ar: 'العراق', en: 'Iraq', n: 5 },
-  { ar: 'الإمارات', en: 'UAE', n: 4 },
-  { ar: 'المغرب', en: 'Morocco', n: 3 },
-  { ar: 'فلسطين', en: 'Palestine', n: 2 },
+  { ar: 'الإمارات', en: 'UAE', n: 3 },
+  { ar: 'السودان', en: 'Sudan', n: 2 },
+  { ar: 'المغرب', en: 'Morocco', n: 2 },
+  { ar: 'فلسطين', en: 'Palestine', n: 1 },
   { ar: 'الكويت', en: 'Kuwait', n: 1 },
   { ar: 'اليمن', en: 'Yemen', n: 1 },
-  { ar: 'السودان', en: 'Sudan', n: 1 },
-  { ar: 'ليبيا', en: 'Libya', n: 1 },
   { ar: 'ألمانيا', en: 'Germany', n: 1 },
   { ar: 'نيوزيلندا', en: 'New Zealand', n: 1 }
 ];

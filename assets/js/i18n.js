@@ -37,8 +37,8 @@ window.SITE_I18N = {
   'intro.label': { ar: 'نبذة سريعة', en: 'At a glance' },
   'intro.title': { ar: 'أعمل بشكل مستقل على بيانات الشركات منذ سبتمبر 2022', en: 'Working independently on business data since September 2022' },
   'intro.lead': {
-    ar: 'بدأت العمل الحر على خمسات في سبتمبر 2022، ومنذ ذلك الحين أنجزت 415 مشروعًا لعملاء في 13 دولة. أغلب العمل في لوحات المعلومات وتقارير الأداء لفرق المبيعات والتحصيل والموارد البشرية والعقارات، مع تقييم 5.0 من 5 بناءً على 65 تقييمًا.',
-    en: 'I started freelancing on Khamsat in September 2022, and since then I have delivered 415 projects for clients in 13 countries. Most of the work is dashboards and performance reporting for sales, collections, HR and real estate teams, with a 5.0 out of 5 rating from 65 reviews.'
+    ar: 'بدأت العمل الحر على خمسات في سبتمبر 2022، ومنذ ذلك الحين أنجزت 342 مشروعًا لعملاء في 12 دولة. أغلب العمل في لوحات المعلومات وتقارير الأداء لفرق المبيعات والتحصيل والموارد البشرية والعقارات، مع تقييم 5.0 من 5 بناءً على 65 تقييمًا.',
+    en: 'I started freelancing on Khamsat in September 2022, and since then I have delivered 342 projects for clients in 12 countries. Most of the work is dashboards and performance reporting for sales, collections, HR and real estate teams, with a 5.0 out of 5 rating from 65 reviews.'
   },
   'stats.label': { ar: 'الأرقام', en: 'The numbers' },
   'stats.title': { ar: 'شغلي بالأرقام', en: 'My work in numbers' },
@@ -49,7 +49,7 @@ window.SITE_I18N = {
   'stats.c4l': { ar: 'تقييم من ٥', en: 'rating out of 5' },
   'stats.c4s': { ar: 'من 65 تقييمًا', en: 'from 65 reviews' },
   'stats.top': { ar: 'أكثر الدول', en: 'Top countries' },
-  'stats.note': { ar: 'عملت مع عملاء في 13 دولة.', en: 'I have worked with clients in 13 countries.' },
+  'stats.note': { ar: 'عملت مع عملاء في 12 دولة.', en: 'I have worked with clients in 12 countries.' },
   'stats.src': { ar: 'المصدر: سجل مشاريعي وتقييمات العملاء.', en: 'Source: my own project log and client reviews.' },
 
   'svc.label': { ar: 'الخدمات', en: 'Services' },
@@ -138,7 +138,7 @@ window.SITE_I18N = {
   'a.recordLabel': { ar: 'السجل', en: 'Track record' },
   'a.recordTitle': { ar: 'ما تراكم من العمل', en: 'What the work adds up to' },
   'a.r1': { ar: 'بدأت العمل الحر على خمسات في سبتمبر 2022 وما زلت أعمل عليه.', en: 'I started freelancing on Khamsat in September 2022 and still work there.' },
-  'a.r2': { ar: '415 مشروعًا منفذًا لعملاء في 13 دولة.', en: '415 projects delivered for clients in 13 countries.' },
+  'a.r2': { ar: '342 مشروعًا منفذًا لعملاء في 12 دولة.', en: '342 projects delivered for clients in 12 countries.' },
   'a.r3': { ar: 'تقييم 5.0 من 5 بناءً على 65 تقييمًا من عملاء.', en: 'A 5.0 out of 5 rating from 65 client reviews.' },
   'a.r4': { ar: 'أغلب المشاريع لوحات معلومات وتقارير أداء في ⁨Excel⁩، ⁨Power BI⁩، ⁨Looker Studio⁩.', en: 'Most projects are dashboards and performance reports in Excel, Power BI and Looker Studio.' },
   'a.r5': { ar: 'عمل مدفوع على بيانات الشركات منذ سبتمبر 2022.', en: 'Paid work on business data since September 2022.' },
@@ -150,7 +150,7 @@ window.SITE_I18N = {
   'a.f4': { ar: 'التسليم', en: 'Delivery' },
   'a.f4v': { ar: 'ملف قابل للتعديل مع شرح قصير', en: 'An editable file with a short walkthrough' },
   'a.f5': { ar: 'الخبرة', en: 'Experience' },
-  'a.f5v': { ar: 'أكثر من 415 مشروعًا لعملاء في 13 دولة منذ 2022', en: 'Over 415 projects for clients in 13 countries since 2022' },
+  'a.f5v': { ar: '342 مشروعًا لعملاء في 12 دولة منذ 2022', en: '342 projects for clients in 12 countries since 2022' },
   'img.aboutAlt': { ar: 'صورة شخصية لإسلام خطاب، محلل بيانات ومستشار ذكاء أعمال مقيم في القاهرة', en: 'Headshot of Islam Khattab, a Data Analyst & Business Intelligence Consultant based in Cairo' },
 
   's.eyebrow': { ar: 'الخدمات', en: 'Services' },

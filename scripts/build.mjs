@@ -494,8 +494,11 @@ function syncStats() {
       countries: stats.countries, average: stats.average,
     })) {
       const shown = key === 'average' ? Number(value).toFixed(1) : String(value);
-      const re = new RegExp(`(data-stat="${key}")[^>]*>([^<]*)<`, 'g');
-      src = src.replace(re, (m, attrPart) => `${attrPart} data-count="${shown}">${shown}<`);
+      const re = new RegExp(`<bdi([^>]*)data-stat="${key}"([^>]*)>[^<]*<`, 'g');
+      src = src.replace(re, (m, pre, post) => {
+        const attrs = (pre + post).replace(/data-count="[^"]*"/g, '').replace(/\s+/g, ' ').trimEnd();
+        return `<bdi${attrs} data-stat="${key}" data-count="${shown}">${shown}<`;
+      });
     }
     writeFileSync(path, src);
   }
