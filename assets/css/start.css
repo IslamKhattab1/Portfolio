@@ -83,6 +83,7 @@
 
 /* 9. print: packages, steps, payment and three projects, no chrome */
 @media print{
+  .reveal{opacity:1 !important;transform:none !important;transition:none !important}
   .site-head,.site-foot,.mobar,.start-actions,.rall,.work-filter,.btn,.rslider-wrap,.faq,.no-print,
   #reviews,#faq,#deliverables,#close,.trust-strip{display:none !important}
   .fgrid .fcard:nth-child(n+4){display:none !important}
