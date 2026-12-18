@@ -2788,5 +2788,104 @@
     },
     "year": null,
     "pkg": "dashboard"
+  },
+  {
+    "slug": "looker-online-payments",
+    "order": 290,
+    "featured": false,
+    "status": "published",
+    "title": {
+      "ar": "تقرير المدفوعات والعمولات على ⁨Looker Studio⁩",
+      "en": "Payments and commission report in Looker Studio"
+    },
+    "summary": {
+      "ar": "تقرير على ⁨Looker Studio⁩ لمتابعة المدفوعات والعمولات: إجمالي السجلات والمبالغ، ونصيب كل طرف، وجدول الشبكات الست بعدد السجلات وقيمة كل شبكة وأعلى قيمة وأدناها ومتوسطها، والمبالغ على الشهور والأرباع والأيام والسنوات.",
+      "en": "A Looker Studio report for tracking payments and commissions: the record count and totals, each party’s share, a table of the six networks with their record counts, totals, highest, lowest and average values, and the amounts by month, quarter, day and year."
+    },
+    "tools": [
+      "looker"
+    ],
+    "sectors": [
+      "finance"
+    ],
+    "sector_label": {
+      "ar": "المدفوعات",
+      "en": "Payments"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "إجمالي السجلات (177) وإجمالي المبالغ (1.10M) ونصيب كل طرف منهما، وجدول الشبكات الست بعدد سجلات كل شبكة وقيمتها وأعلى قيمة وأدناها ومتوسطها مع صف إجمالي، والمبالغ على الشهور الاثني عشر، ودونات لحالة العمولة وتوزيع الشبكات، والمبالغ على الأرباع والأيام مع خط المتوسط، والمبالغ على السنوات من 2014 إلى 2023، واتجاه شهري ممتد من 2014 إلى 2023.",
+          "en": "The record count (177) and the total amount (1.10M) with each party’s share of both, a table of the six networks with each one’s record count, total, highest, lowest and average value and a grand-total row, the amounts across the twelve months, donuts for commission status and the network split, the amounts by quarter and by day with an average line, the amounts by year from 2014 to 2023, and a long monthly trend from 2014 to 2023."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "سجل الدفعات: التاريخ والشبكة والمبلغ وحالة العمولة ونصيب كل طرف، مع مرشّحات للسنة والشهر واليوم والفترة وحالة العمولة واسم الشبكة.",
+          "en": "The payment record: date, network, amount, commission status and each party’s share, with filters for year, month, day, date range, commission status and network name."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Looker Studio⁩ مع ستة مرشّحات، وبطاقات مؤشرات، وجدول مفصّل، وأعمدة ودونات وخطوط ومتوسط.",
+          "en": "Looker Studio with six filters, KPI cards, a detail table, bars, donuts, lines and an average line."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "أي الشبكات تحمل أكبر قيمة وأيها أقل، وأي الشهور والأيام تتجمّع فيها المدفوعات، وأين تتأخر العمولات عن السداد على مدى السنوات.",
+          "en": "Which networks carry the most and least value, which months and weekdays the payments cluster in, and where commissions lag settlement across the years."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "looker-online-payments.jpg",
+        "width": 1200,
+        "height": 747,
+        "caption": {
+          "ar": "التقرير: إجمالي السجلات والمبالغ ونصيب كل طرف، وجدول الشبكات الست، والمبالغ على الشهور والأرباع والأيام والسنوات، ودونات حالة العمولة وتوزيع الشبكات",
+          "en": "The report: the record count, totals and each party’s share, the six-network table, the amounts by month, quarter, day and year, and the donuts for commission status and network split"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null,
+    "pkg": "dashboard"
   }
 ]
