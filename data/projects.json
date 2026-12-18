@@ -2543,7 +2543,7 @@
       {
         "file": "powerbi-kont-operations.jpg",
         "width": 1200,
-        "height": 510,
+        "height": 704,
         "caption": {
           "ar": "اللوحة: نسبة ربح التشغيل ومكافأة المنصة وتكلفة المندوبين وأرباح الطلبات، ومكافأة المنصة مقابل تكلفة المندوبين على الشهور، ونصيب التكلفة من الربح",
           "en": "The dashboard: the operating profit percentage, platform bonus, riders’ cost and orders profit, the platform bonus against the riders’ cost across the months, and the cost share of profit"
@@ -2642,10 +2642,127 @@
       {
         "file": "powerbi-ajwal-compliance.jpg",
         "width": 1200,
-        "height": 417,
+        "height": 396,
         "caption": {
           "ar": "اللوحة: نسبة القبول وساعات العمل وزمن التوصيل والطلبات المقبولة والمرفوضة، ومعدل التحويل من الإشعار إلى الإكمال، والطلبات المسلّمة مقابل المقبولة يومًا بيوم",
           "en": "The dashboard: acceptance rate, working hours, delivery time, accepted and declined orders, the conversion from notified to completed, and notified against accepted day by day"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null,
+    "pkg": "dashboard"
+  },
+  {
+    "slug": "looker-innovation-strategy",
+    "order": 280,
+    "featured": false,
+    "status": "published",
+    "title": {
+      "ar": "لوحة استراتيجية الابتكار والشراكة على ⁨Looker Studio⁩",
+      "en": "Innovation and partnership strategy in Looker Studio"
+    },
+    "summary": {
+      "ar": "تقرير على ⁨Looker Studio⁩ في ثلاث صفحات لإدارة استراتيجية الابتكار والشراكة: نتائج استبيان الموظفين حول بيئة الابتكار، وخريطة محاور الاستراتيجية، ومتابعة المشاريع بعددها ونسب الإنجاز المتوقعة والفعلية وحالتها وتوزيعها على المستشفيات والمناطق.",
+      "en": "A three-page Looker Studio report for an innovation and partnership strategy department: the staff survey on the innovation environment, a map of the strategy’s tracks, and project follow-up with counts, expected against actual completion, status, and distribution across hospitals and zones."
+    },
+    "tools": [
+      "looker"
+    ],
+    "sectors": [
+      "other"
+    ],
+    "sector_label": {
+      "ar": "الصحة",
+      "en": "Health"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "عدد المشاريع (59) ومتوسط الإنجاز المتوقع (75%) مقابل الفعلي (64%)، وجدول المسارات الثمانية بعدد مشاريع كل مسار ونسبتيه، وحالة المشاريع (قيد التنفيذ، تحتاج متابعة، متأخرة، مكتملة)، والمشاريع بحسب المستشفى والمنطقة، وخط المشاريع على الشهور، ونتائج الاستبيان لكل عبارة (موافق، محايد، غير موافق) مع التوزيع بحسب الفئة الوظيفية والمستوى التعليمي، وخريطة المحاور الأربعة.",
+          "en": "The project count (59) and average expected completion (75%) against actual (64%), a table of the eight paths with each one’s project count and both percentages, project status (on progress, need attention, delayed, completed), projects by hospital and by zone, the monthly project line, the survey result for each statement (agree, neutral, disagree) with the breakdown by job category and qualification level, and the map of the four tracks."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "سجل المشاريع: المسار والمستشفى والمنطقة وحالة المشروع ونسبة الإنجاز المتوقعة والفعلية وتاريخه، وردود الاستبيان لكل عبارة مع الفئة الوظيفية والمستوى التعليمي.",
+          "en": "The project record: path, hospital, zone, project status, expected and actual completion and date, plus the survey responses per statement with job category and qualification level."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Looker Studio⁩ بثلاث صفحات مترابطة، مع مرشّحات لمالك المشروع ومديره، وأعمدة ودونات وخطوط وبطاقات مؤشرات.",
+          "en": "Looker Studio across three linked pages, with owner and project-manager filters, bars, donuts, lines and KPI cards."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "أي المسارات تتأخر عن نسبتها المتوقعة، وأي المستشفيات والمناطق تحمل العدد الأكبر، وأين تقف البيئة الداعمة للابتكار من رأي الموظفين.",
+          "en": "Which paths fall behind their expected completion, which hospitals and zones carry the most projects, and where the innovation environment stands in staff opinion."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "looker-innovation-strategy-projects.jpg",
+        "width": 1200,
+        "height": 674,
+        "caption": {
+          "ar": "صفحة المشاريع: العدد ومتوسط الإنجاز المتوقع والفعلي، وجدول المسارات الثمانية، وحالة المشاريع، والتوزيع على المستشفيات والمناطق، وخط المشاريع على الشهور",
+          "en": "The projects page: the count, average expected and actual completion, the eight paths, project status, the split by hospital and zone, and the monthly project line"
+        }
+      },
+      {
+        "file": "looker-innovation-strategy-map.jpg",
+        "width": 1200,
+        "height": 674,
+        "caption": {
+          "ar": "خريطة الاستراتيجية: الإدارة ومركزها، ومسارات ريادة الأعمال واستراتيجية الشراكة وحاضنة الأعمال والملكية الفكرية",
+          "en": "The strategy map: the department at the centre, with entrepreneurship, partnership strategy, the business incubator and intellectual property around it"
+        }
+      },
+      {
+        "file": "looker-innovation-strategy-survey.jpg",
+        "width": 1200,
+        "height": 995,
+        "caption": {
+          "ar": "صفحة الاستبيان: نتيجة كل عبارة (موافق، محايد، غير موافق)، والتوزيع بحسب الفئة الوظيفية والمستوى التعليمي",
+          "en": "The survey page: each statement’s result (agree, neutral, disagree), and the breakdown by job category and qualification level"
         }
       }
     ],
