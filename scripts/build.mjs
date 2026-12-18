@@ -448,7 +448,7 @@ function startPage(lang) {
     STAT_SAUDI_PCT: String(Math.round((stats.saudi_projects / stats.projects) * 100)),
     PACKAGES: packages.map((p) => packageCard(p, lang)).join('\n'),
     PKG_CHOICES: packages.map((p) => choiceChip(p, lang)).join('\n'),
-    WORK_CARDS: published.map((p, i) => workSlide(lang, p, i)).join('\n'),
+    WORK_CARDS: published.slice(0, 3).map((p, i) => workSlide(lang, p, i)).join('\n'),
     REVIEWS_SLIDER: sliderBlock(lang),
     LD_OFFER: JSON.stringify({
       '@context': 'https://schema.org',
