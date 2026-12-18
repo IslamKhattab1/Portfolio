@@ -1549,6 +1549,24 @@
           "ar": "المستهدف المتبقي للسنوات 2023-2025 مقابل المتحقق، وتوزيع تقييم الخطر ومتوسطه لكل قسم فرعي، والتقييم شهريًا، والمتحقق شهريًا",
           "en": "The rest-year target for 2023-2025 against what was achieved, the risk-rating distribution, the average rating by sub-section, the rating by month and the monthly achievement"
         }
+      },
+      {
+        "file": "excel-ovr-workbook-incidents.jpg",
+        "width": 1200,
+        "height": 675,
+        "caption": {
+          "ar": "ملف العمل: سجل الحوادث، صف لكل حادثة مع القسم المُبلِّغ والوظيفة ونوع الحادثة وحالتها وتواريخها",
+          "en": "The workbook: the incident log, one row per incident with the reporting department, job, incident type, status and dates"
+        }
+      },
+      {
+        "file": "excel-ovr-workbook-classification.jpg",
+        "width": 1200,
+        "height": 686,
+        "caption": {
+          "ar": "ملف العمل: تصنيف الحوادث، مستوى الضرر ودرجة الخطورة والتصنيف الفرعي لكل حادثة",
+          "en": "The workbook: the incident classification, with the level of harm, risk grade and sub-category for each incident"
+        }
       }
     ],
     "embed": null,
@@ -2541,12 +2559,30 @@
     ],
     "images": [
       {
-        "file": "powerbi-kont-operations.jpg",
+        "file": "powerbi-kont-1.jpg",
         "width": 1200,
-        "height": 704,
+        "height": 751,
         "caption": {
-          "ar": "اللوحة: نسبة ربح التشغيل ومكافأة المنصة وتكلفة المندوبين وأرباح الطلبات، ومكافأة المنصة مقابل تكلفة المندوبين على الشهور، ونصيب التكلفة من الربح",
-          "en": "The dashboard: the operating profit percentage, platform bonus, riders’ cost and orders profit, the platform bonus against the riders’ cost across the months, and the cost share of profit"
+          "ar": "الصفحة الأولى: نسبة القبول وإجمالي الطلبات والمسلّمة وغير المسلّمة، وجدول المندوبين بأسمائهم ومدفوعاتهم ومكافآتهم، والطلبات المسلّمة مقابل غير المسلّمة على الشهور، وأعلى وأدنى المندوبين في التسليم",
+          "en": "Page one: the acceptance rate, total orders, delivered and undelivered, the rider table with names, pay and bonuses, delivered against undelivered across the months, and the best and worst riders by deliveries"
+        }
+      },
+      {
+        "file": "powerbi-kont-2.jpg",
+        "width": 1200,
+        "height": 748,
+        "caption": {
+          "ar": "الصفحة الثانية: الطلبات المسلّمة وإجمالي المدفوعات والمستهدف والمكافأة، وجدول المندوبين، وكل المدفوعات على التواريخ، وعلاقة التسليم بالدفع",
+          "en": "Page two: delivered orders, total payment, target and bonus, the rider table, all payments by date, and the delivery-to-payment relationship"
+        }
+      },
+      {
+        "file": "powerbi-kont-3.jpg",
+        "width": 1200,
+        "height": 753,
+        "caption": {
+          "ar": "الصفحة الثالثة: نسبة ربح التشغيل ومكافأة المنصة وتكلفة المندوبين وأرباح الطلبات، وجدول المندوبين، ومكافأة المنصة مقابل تكلفة المندوبين، ونصيب التكلفة من الربح، وأعلى المندوبين في الأرباح",
+          "en": "Page three: the operating profit percentage, platform bonus, riders cost and orders profit, the rider table, the platform bonus against the riders cost, the cost share of profit, and the top riders by profit"
         }
       }
     ],
