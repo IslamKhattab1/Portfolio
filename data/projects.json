@@ -1231,5 +1231,104 @@
     },
     "year": null,
     "pkg": "dashboard"
+  },
+  {
+    "slug": "excel-shipments-dashboard",
+    "order": 140,
+    "featured": false,
+    "status": "published",
+    "title": {
+      "ar": "لوحة شحنات ومبيعات على ⁨Excel⁩",
+      "en": "Shipments and sales dashboard in Excel"
+    },
+    "summary": {
+      "ar": "لوحة على ⁨Excel⁩ لشركة شحن: الشهر الحالي مقابل السابق في المبيعات والدفع عند الاستلام والشحنات، مع سجلات العملاء وتكاليفهم، وتوزيع الدفع والحالة، وتكلفة الشحنة يومًا بيوم.",
+      "en": "An Excel dashboard for a shipping company: this month against last in sales, cash on delivery and shipments, with client records and their cost, the payment and status split, and the shipment cost day by day."
+    },
+    "tools": [
+      "excel"
+    ],
+    "sectors": [
+      "sales"
+    ],
+    "sector_label": {
+      "ar": "المبيعات",
+      "en": "Sales"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "المبيعات والدفع عند الاستلام والشحنات في الشهر الحالي مقابل الشهر السابق، وعدد الشحنات والمبيعات وإجمالي تكلفة المبيعات، والعملاء الجدد والعملاء الفريدون، وسجلات العملاء وتكاليفهم، ونسبة الدفع عند الاستلام إلى المدفوع مقدمًا، ونسبة المسلَّم إلى الملغي، وتكلفة الشحنة يومًا بيوم مع خط الاتجاه من 18 يونيو إلى 7 يوليو.",
+          "en": "Sales, cash on delivery and shipments this month against last, the number of shipments, sales and total sales cost, new and unique clients, client records and their cost, the share of cash on delivery against prepaid, delivered against cancelled, and the shipment cost day by day with its trend line from June 18 to July 7."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "سجل الشحنات: التاريخ والعميل والحالة وطريقة الدفع والتكلفة والكمية المشحونة.",
+          "en": "The shipment record: date, client, status, payment method, cost and shipped quantity."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Excel⁩ مع مرشّحات السنة والربع والشهر والحالة وطريقة الدفع والعميل، وبطاقات مؤشرات، وأعمدة ودونات وخط مع خط اتجاه.",
+          "en": "Excel with year, quarter, month, status, payment and client filters, KPI cards, bars, donuts and a line with a trend line."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "أي العملاء يحملون أعلى تكلفة وأعلى مبيعات، وأين تتراجع الشحنات شهرًا بعد شهر، وهل يغلب الدفع عند الاستلام، وكم تكلّف الشحنة يومًا بيوم.",
+          "en": "Which clients carry the most cost and the most sales, where shipments fall month after month, whether cash on delivery dominates, and what a shipment costs day by day."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "excel-shipments-dashboard.jpg",
+        "width": 1200,
+        "height": 603,
+        "caption": {
+          "ar": "لوحة الشحنات والمبيعات: الشهر الحالي مقابل السابق، والمؤشرات، وسجلات العملاء وتكاليفهم، وتوزيع الدفع والحالة، وتكلفة الشحنة يومًا بيوم",
+          "en": "The shipments and sales dashboard: this month against last, the indicators, client records and their cost, the payment and status split, and shipment cost day by day"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null,
+    "pkg": "dashboard"
   }
 ]
