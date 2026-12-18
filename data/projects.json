@@ -1456,5 +1456,122 @@
     },
     "year": null,
     "pkg": "dashboard"
+  },
+  {
+    "slug": "excel-ovr-dashboard",
+    "order": 160,
+    "featured": false,
+    "status": "published",
+    "title": {
+      "ar": "لوحة تقارير الحوادث والانحرافات على ⁨Excel⁩",
+      "en": "Occurrence variance reports dashboard in Excel"
+    },
+    "summary": {
+      "ar": "لوحة على ⁨Excel⁩ مع ⁨Power Pivot⁩ لمجمع النور الطبي تقرأ تقارير الحوادث والانحرافات: عددها ونوع الضرر وحالة الخطر والأقسام المبلّغة، وحالة كل تقرير وتصنيفه، والمستهدف مقابل المتحقق.",
+      "en": "An Excel dashboard with Power Pivot for Al-Noor Medical Complex that reads occurrence variance reports: how many there are, the harm type, the risk status, the departments reporting, each report's status and category, and the target against what was achieved."
+    },
+    "tools": [
+      "excel"
+    ],
+    "sectors": [
+      "other"
+    ],
+    "sector_label": {
+      "ar": "الجودة والسلامة",
+      "en": "Quality and safety"
+    },
+    "case_items": [
+      {
+        "label": {
+          "ar": "ما تتابعه اللوحة",
+          "en": "What the dashboard tracks"
+        },
+        "value": {
+          "ar": "عدد التقارير والأقسام المبلّغة والوظائف المبلّغة ومواقع الحوادث، والتقارير بحسب الوظيفة المبلّغة، وبنوع الضرر وحالة الخطر وفئات الاقتراب من الخطأ، وأعلى خمسة أقسام، والعدد اليومي على مدار السنة، وحالة كل تقرير وتصنيفه وتصنيفه الفرعي وتفاصيله، وأخطاء الأدوية، والمستهدف المتبقي للسنوات 2023-2025 مقابل المتحقق، وتوزيع تقييم الخطر ومتوسطه لكل قسم فرعي، والتقييم شهريًا، والمتحقق شهريًا.",
+          "en": "The number of reports, reporting departments, reporting jobs and incident locations; reports by reporting job, by harm type, by risk status and by near-miss category; the top five departments; the daily count across the year; each report status, category, sub-category and detail; medication-error categories; the rest-year target for 2023-2025 against what was achieved; the risk-rating distribution and the average rating by sub-section; the rating by month and the monthly achievement."
+        }
+      },
+      {
+        "label": {
+          "ar": "البيانات التي تبدأ منها",
+          "en": "The data it starts from"
+        },
+        "value": {
+          "ar": "سجل التقارير: القسم والوظيفة المبلّغة وموقع الحادث والشهر وحالة التقرير وتاريخ الإغلاق ونوع الضرر ومستوى الضرر وحالة الخطر وتصنيف الحادث وتصنيفه الفرعي وتفاصيله والتقييم.",
+          "en": "The report record: department, reporting job, incident location, month, report status, closing date, harm type, harm level, risk status, incident category, sub-category, detail and rating."
+        }
+      },
+      {
+        "label": {
+          "ar": "الأدوات",
+          "en": "Tools"
+        },
+        "value": {
+          "ar": "⁨Excel⁩ مع ⁨Power Pivot⁩ وجداول محورية، ومرشّحات السنة والربع والشهر وحالة الخطر والوظيفة المبلّغة والقسم، وشريط مقسّم ونسبة مساحية وخط ومنطقة مكدّسة.",
+          "en": "Excel with Power Pivot and pivot tables, filters for year, quarter, month, risk status, reporting job and department, and a stacked bar, a treemap, a line and a stacked area."
+        }
+      },
+      {
+        "label": {
+          "ar": "القرارات التي تدعمها",
+          "en": "Decisions it supports"
+        },
+        "value": {
+          "ar": "أي الأقسام والوظائف تحمل العدد الأكبر من التقارير، وأين يتركّز الخطر العالي والمتطرف، وأي أنواع الضرر وأخطاء الأدوية تتكرر، وهل يتحقق المستهدف الشهري أم يتأخر.",
+          "en": "Which departments and jobs carry the most reports, where high and extreme risk concentrate, which harm types and medication errors repeat, and whether the monthly target is met or falls behind."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "excel-ovr-dashboard.jpg",
+        "width": 1200,
+        "height": 592,
+        "caption": {
+          "ar": "اللوحة الرئيسية: عدد التقارير والأقسام والوظائف ومواقع الحوادث، والتقارير بحسب الوظيفة المبلّغة ونوع الضرر وحالة الخطر وأعلى الأقسام والعدد اليومي",
+          "en": "The main dashboard: reports, departments, reporting jobs and incident locations, plus reports by reporting job, by harm type, by risk status, the top departments and the daily count"
+        }
+      },
+      {
+        "file": "excel-ovr-status.jpg",
+        "width": 1200,
+        "height": 599,
+        "caption": {
+          "ar": "حالة كل تقرير وتصنيفه وتصنيفه الفرعي وتفاصيله، وأخطاء الأدوية، والعدد شهريًا",
+          "en": "Each report's status, category, sub-category and detail, the medication-error categories, and the monthly count"
+        }
+      },
+      {
+        "file": "excel-ovr-targets.jpg",
+        "width": 1200,
+        "height": 675,
+        "caption": {
+          "ar": "المستهدف المتبقي للسنوات 2023-2025 مقابل المتحقق، وتوزيع تقييم الخطر ومتوسطه لكل قسم فرعي، والتقييم شهريًا، والمتحقق شهريًا",
+          "en": "The rest-year target for 2023-2025 against what was achieved, the risk-rating distribution, the average rating by sub-section, the rating by month and the monthly achievement"
+        }
+      }
+    ],
+    "embed": null,
+    "sample_file": "",
+    "metrics": [],
+    "deliverables": [],
+    "client_type": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "result": {
+      "ar": "",
+      "en": ""
+    },
+    "year": null,
+    "pkg": "dashboard"
   }
 ]
