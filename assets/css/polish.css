@@ -691,5 +691,6 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 @media (min-width:900px){.case-gallery{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 .case-gallery .case-shot{margin:0;background:var(--surface);box-shadow:var(--shadow-sm)}
 .case-gallery .case-shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+.case-hero-shot figcaption{padding:11px 15px 13px;font-size:.86rem;line-height:1.6;color:var(--muted);border-top:1px solid var(--line-soft)}
 .case-gallery figcaption{padding:11px 15px 13px;font-size:.86rem;line-height:1.6;color:var(--muted);border-top:1px solid var(--line-soft)}
 html[data-theme="dark"] .case-gallery .case-shot{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.10)}

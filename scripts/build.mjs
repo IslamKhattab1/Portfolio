@@ -148,7 +148,10 @@ function hero(p, lang) {
   const img = p.images[0];
   const pre = lang === 'en' ? '../' : '';
   const stem = img.file.replace(/\.jpe?g$/i, '');
-  return `<picture><source type="image/webp" srcset="${pre}assets/img/projects/webp/${stem}-600.webp 600w, ${pre}assets/img/projects/webp/${stem}-1200.webp 1200w" sizes="(min-width:1140px) 1080px, 92vw"><img src="${pre}assets/img/projects/${img.file}" width="${img.width || 1200}" height="${img.height || 630}" alt="${attr(plain(img.caption[lang]))}" loading="eager" decoding="async" class="zoom"></picture>`;
+  const cap = p.hero_caption && img.caption && img.caption[lang]
+    ? `\n      <figcaption>${rich(img.caption[lang])}</figcaption>`
+    : '';
+  return `<picture><source type="image/webp" srcset="${pre}assets/img/projects/webp/${stem}-600.webp 600w, ${pre}assets/img/projects/webp/${stem}-1200.webp 1200w" sizes="(min-width:1140px) 1080px, 92vw"><img src="${pre}assets/img/projects/${img.file}" width="${img.width || 1200}" height="${img.height || 630}" alt="${attr(plain(img.caption[lang]))}" loading="eager" decoding="async" class="zoom"></picture>${cap}`;
 }
 
 function caseItems(p, lang) {

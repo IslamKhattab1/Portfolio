@@ -1956,21 +1956,21 @@
     ],
     "images": [
       {
-        "file": "excel-msq-sales-light.jpg",
+        "file": "excel-msq-sales-dark.jpg",
         "width": 1200,
         "height": 559,
         "caption": {
-          "ar": "النسخة الفاتحة: إجمالي المبيعات والأرباح وعدد المشاريع، وأعلى الشركات والمدن، وحالة المشاريع، والتحصيل مقابل المتأخر",
-          "en": "The light theme: total sales, profit and projects, the top companies and cities, project status, and collected against outstanding"
+          "ar": "النسخة الداكنة: إجمالي المبيعات والأرباح وعدد المشاريع، وأعلى الشركات والمدن، وحالة المشاركات، مع لوحة المرشّحات للربع والشهر",
+          "en": "The dark version: total sales, profit and project count, the top companies and cities, the participation status, with the quarter and month filter panel"
         }
       },
       {
-        "file": "excel-msq-sales-dark.jpg",
+        "file": "excel-msq-sales-light.jpg",
         "width": 1200,
         "height": 558,
         "caption": {
-          "ar": "النسخة الداكنة: اللوحة نفسها بالبيانات ذاتها، مع لوحة المرشّحات للربع والشهر",
-          "en": "The dark theme: the same dashboard on the same data, with the quarter and month filter panel"
+          "ar": "النسخة الفاتحة: اللوحة نفسها بالبيانات ذاتها والمرشّحات ذاتها",
+          "en": "The light version: the same dashboard with the same data and the same filters"
         }
       }
     ],
@@ -1995,7 +1995,8 @@
       "en": ""
     },
     "year": null,
-    "pkg": "dashboard"
+    "pkg": "dashboard",
+    "hero_caption": true
   },
   {
     "slug": "excel-ncmc-complaints",
