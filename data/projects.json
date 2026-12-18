@@ -2067,10 +2067,19 @@
       {
         "file": "excel-ncmc-complaints.jpg",
         "width": 1200,
-        "height": 509,
+        "height": 534,
         "caption": {
-          "ar": "التقرير: إجمالي الشكاوى والتكاليف، وجدول المناطق بأيام الحل ونسب الرضا والشكاوى وتكلفة الإصلاح، وأكثر عشر فئات للشكاوى، ومرشّح الشهر والسنة",
-          "en": "The report: total tickets and costs, the region table with resolution days, satisfaction and complaints ratios and repair cost, the top ten complaint categories, and the month and year filter"
+          "ar": "اللوحة: إجمالي التكاليف والتذاكر، وجدول المناطق بعدد التذاكر ونسبة الرضا ونسبة الشكاوى وتكلفة الإصلاح والمتوسط، ومرشّح السنة والشهر والمنطقة، وأعلى عشر فئات للشكاوى، وأدنى عشر مديري مناطق ومديري فروع",
+          "en": "The dashboard: total costs and tickets, the region table with ticket counts, satisfaction, complaints ratio, repair cost and average, the year, month and region filters, the top ten complaint categories, and the bottom ten area and branch managers"
+        }
+      },
+      {
+        "file": "excel-ncmc-tickets.jpg",
+        "width": 1200,
+        "height": 523,
+        "caption": {
+          "ar": "سجل التذاكر: صف لكل شكوى مع التصنيف والفئة الفرعية وتفاصيل العطل والمنطقة والمدينة والماركة والموديل والسنة والمسؤول عن كل مستوى",
+          "en": "The ticket log: one row per complaint with the category, sub-category, fault detail, region, city, make, model, year and the owner at each level"
         }
       }
     ],
