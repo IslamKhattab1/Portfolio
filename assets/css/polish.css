@@ -685,3 +685,11 @@ html[data-theme="dark"] .svc-more{background:rgba(255,255,255,.03);border-color:
 .yt-body em{font-style:normal;font-size:.85rem;font-weight:600;color:var(--brand-ink);margin-top:auto;padding-top:6px}
 .icon-btn.yt-btn:hover{color:#ff0033;border-color:color-mix(in srgb,#ff0033 40%,var(--line))}
 .foot-social{display:flex;align-items:center;gap:8px;margin-top:10px}
+
+/* 25. extra screenshots under a project's cover */
+.case-gallery{display:grid;gap:clamp(14px,2vw,20px);margin-top:clamp(16px,2.4vw,26px)}
+@media (min-width:900px){.case-gallery{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.case-gallery .case-shot{margin:0;background:var(--surface);box-shadow:var(--shadow-sm)}
+.case-gallery .case-shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+.case-gallery figcaption{padding:11px 15px 13px;font-size:.86rem;line-height:1.6;color:var(--muted);border-top:1px solid var(--line-soft)}
+html[data-theme="dark"] .case-gallery .case-shot{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.10)}

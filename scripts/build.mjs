@@ -173,6 +173,20 @@ function ldJson(p, lang) {
   }, null, 2);
 }
 
+function gallery(p, lang) {
+  const rest = (Array.isArray(p.images) ? p.images : []).slice(1);
+  if (rest.length === 0) return '';
+  const pre = lang === 'en' ? '../' : '';
+  const figs = rest.map((img) => {
+    const stem = img.file.replace(/\.jpe?g$/i, '');
+    return `      <figure class="case-shot reveal">
+        <picture><source type="image/webp" srcset="${pre}assets/img/projects/webp/${stem}-600.webp 600w, ${pre}assets/img/projects/webp/${stem}-1200.webp 1200w" sizes="(min-width:900px) 540px, 92vw"><img src="${pre}assets/img/projects/${img.file}" width="${img.width || 1200}" height="${img.height || 630}" alt="${attr(plain(img.caption[lang]))}" loading="lazy" decoding="async" class="zoom"></picture>
+        <figcaption>${rich(img.caption[lang])}</figcaption>
+      </figure>`;
+  }).join('\n');
+  return `    <div class="case-gallery">\n${figs}\n    </div>`;
+}
+
 function page(lang, p, prev, next) {
   const tpl = readFileSync(join(ROOT, 'scripts/templates', `project.${lang}.html`), 'utf8');
   const u = urls(p);
@@ -187,6 +201,7 @@ function page(lang, p, prev, next) {
     LEAD: rich(p.summary[lang]),
     CHIPS: chips(p, lang),
     HERO: hero(p, lang),
+    GALLERY: gallery(p, lang),
     CASE_ITEMS: caseItems(p, lang),
     PREV_URL: `project-${prev.slug}.html`,
     PREV_TITLE: esc(prev.title[lang]),
@@ -197,6 +212,8 @@ function page(lang, p, prev, next) {
   };
   let out = tpl;
   for (const [k, v] of Object.entries(map)) out = out.split(`{{${k}}}`).join(v);
+  /* a project with one screenshot leaves the gallery slot empty: no blank line */
+  out = out.replace(/<\/figure>\n\n(\s*<div class="case-grid">)/, '</figure>\n$1');
   const left = out.match(/\{\{[A-Z0-9_]+\}\}/g);
   if (left) fail(`template project.${lang}.html has unused placeholders: ${[...new Set(left)].join(', ')}`);
   return out;
