@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales report for a laundry service — Case study | Islam Khattab</title>
+<meta name="description" content="A Looker Studio report that reads a laundry service's sales: requests, revenue and quantity for each service, and how requests fall across days, months and years.">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="alternate" hreflang="en" href="https://islamkhattab1.github.io/Portfolio/en/project-laundry-sales-report.html">
+<link rel="alternate" hreflang="ar" href="https://islamkhattab1.github.io/Portfolio/project-laundry-sales-report.html">
+<link rel="alternate" hreflang="x-default" href="https://islamkhattab1.github.io/Portfolio/project-laundry-sales-report.html">
+<link rel="canonical" href="https://islamkhattab1.github.io/Portfolio/project-laundry-sales-report.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Islam Khattab">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta property="og:title" content="Sales report for a laundry service — Case study | Islam Khattab">
+<meta property="og:description" content="A Looker Studio report that reads a laundry service's sales: requests, revenue and quantity for each service, and how requests fall across days, months and years.">
+<meta property="og:url" content="https://islamkhattab1.github.io/Portfolio/project-laundry-sales-report.html">
+<meta property="og:image" content="https://islamkhattab1.github.io/Portfolio/assets/img/og/laundry-sales-report.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sales report for a laundry service — Case study | Islam Khattab">
+<meta name="twitter:description" content="A Looker Studio report that reads a laundry service's sales: requests, revenue and quantity for each service, and how requests fall across days, months and years.">
+<meta name="twitter:image" content="https://islamkhattab1.github.io/Portfolio/assets/img/og/laundry-sales-report.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d9488'/%3E%3Cpath d='M8 21l5-6 4 3 7-9' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=14">
+<link rel="stylesheet" href="../assets/css/polish.css?v=38">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Sales report for a laundry service",
+  "description": "A Looker Studio report that reads a laundry service's sales: requests, revenue and quantity for each service, and how requests fall across days, months and years.",
+  "url": "https://islamkhattab1.github.io/Portfolio/en/project-laundry-sales-report.html",
+  "image": "https://islamkhattab1.github.io/Portfolio/assets/img/og/laundry-sales-report.jpg",
+  "creator": {
+    "@type": "Person",
+    "name": "Islam Khattab",
+    "url": "https://islamkhattab1.github.io/Portfolio/"
+  },
+  "inLanguage": "en"
+}
+</script>
+</head>
+<body data-page="project">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><span class="ik">IK</span></span>
+      <span class="brand-txt"><b class="brand-name" data-i18n="brand.name">Islam Khattab</b><small data-i18n="brand.tag">Data Analyst &amp; Business Intelligence Consultant</small></span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="صفحات الموقع">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="projects.html" data-i18n="nav.projects" aria-current="page">Projects</a>
+      <a href="services.html" data-i18n="nav.services">Services</a>
+      <a href="request.html" data-i18n="nav.request">Pricing</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <a class="icon-btn wa-btn" href="https://wa.me/201146349905" target="_blank" rel="noopener" aria-label="Message on WhatsApp" data-i18n-aria="wa.aria"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"></path></svg></a>
+      <a class="icon-btn lang-btn" href="../project-laundry-sales-report.html" lang="ar" aria-label="Switch to Arabic">AR</a>
+      <button class="icon-btn" type="button" data-theme-toggle="" aria-label="تبديل الوضع الليلي">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"></path></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"></path></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle="" aria-expanded="false" aria-controls="site-nav" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="section" style="padding-block:clamp(34px,5vw,58px) clamp(18px,3vw,26px)">
+  <div class="wrap">
+    <div class="section-head reveal" style="max-width:820px">
+      <span class="eyebrow" data-i18n="case.label">Case study</span>
+      <h1 style="font-size:clamp(1.9rem,3.8vw,2.8rem);margin-top:12px;letter-spacing:-.022em">Sales report for a laundry service</h1>
+      <p style="margin-top:14px;color:var(--muted);font-size:1.06rem">A Looker Studio report that reads a laundry service's sales: requests, revenue and quantity for each service, and how requests fall across days, months and years.</p>
+      <div class="case-head" style="justify-content:center;margin:16px 0 0"><span class="chip" data-tool="looker">Looker Studio</span><span class="chip" data-sector="sales">Sales</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <figure class="case-hero-shot reveal" style="margin:0">
+<picture><source type="image/webp" srcset="../assets/img/projects/webp/laundry-sales-report-600.webp 600w, ../assets/img/projects/webp/laundry-sales-report-1200.webp 1200w" sizes="(min-width:1140px) 1080px, 92vw"><img src="../assets/img/projects/laundry-sales-report.jpg" width="1200" height="751" alt="The laundry sales report: the service table with quantity and revenue, requests by day, month and year, and the revenue trend" loading="eager" decoding="async" class="zoom"></picture>
+    </figure>
+    <div class="case-grid">
+          <div class="case-item"><h2>What the dashboard tracks</h2><p>Revenue, quantity, the number of requests, services and items, a table with each service quantity, revenue and average, requests by weekday, quarter, year and month, and the revenue trend since 2020.</p></div>
+          <div class="case-item"><h2>The data it starts from</h2><p>The request record: service, item, quantity, revenue and date.</p></div>
+          <div class="case-item"><h2>Tools</h2><p>Looker Studio with day, month, year, service and date-range filters, plus tables, bars and lines.</p></div>
+          <div class="case-item"><h2>Decisions it supports</h2><p>Which services carry the most revenue, which days and months concentrate the requests, and how revenue moves year after year.</p></div>
+    </div>
+    <p class="muted" style="margin-top:18px;font-size:.84rem;max-width:70ch" data-i18n="p.note">These dashboards come from real projects. The figures and names inside the screenshots appear as they were in the delivered files, and no client is named.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <nav class="case-nav" aria-label="Project navigation">
+      <a class="cn-prev" href="project-financial-sales-report-powerbi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span><span class="cn-dir" data-i18n="case.prev">Previous project</span>Financial and sales report in Power BI</span></a>
+      <a class="cn-all" href="projects.html" data-i18n="case.all">All projects</a>
+      <a class="cn-next" href="project-financial-collections.html"><span><span class="cn-dir" data-i18n="case.next">Next project</span>Financial and collections dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;padding-bottom:clamp(16px,3vw,26px)">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2 data-i18n="wa.bandT">Want a dashboard like this?</h2>
+      <p data-i18n="wa.bandP">Order a dashboard in the same style, and pick the package that fits on the prices page.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="start.html?pkg=dashboard&ref=laundry-sales-report"><span class="shine" aria-hidden="true"></span><span>Start a dashboard like this</span></a>
+        <a class="btn btn-wa" href="https://wa.me/201146349905" data-wa="201146349905" data-wa-msg="wa.msg" target="_blank" rel="noopener"><span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg></span><span>Message me on WhatsApp about this project</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><span class="ik">IK</span></span>
+        <span><span data-i18n="brand.name">Islam Khattab</span><small data-i18n="f.note">Data Analyst &amp; Business Intelligence Consultant — Islam Khattab</small></span>
+      </a>
+    </div>
+    <nav class="foot-nav" aria-label="صفحات الموقع">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="projects.html" data-i18n="nav.projects">Projects</a>
+      <a href="services.html" data-i18n="nav.services">Services</a>
+      <a href="request.html" data-i18n="nav.request">Pricing</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+      <a href="assets/cv/Islam-Khattab-CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+    <div class="foot-social"><a class="icon-btn yt-btn" href="https://www.youtube.com/channel/UC1g4jktPkAI3TmXCFbwC91g" target="_blank" rel="noopener" aria-label="YouTube channel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.6-.46-5.32a2.78 2.78 0 00-1.94-1.96C18.88 4.25 12 4.25 12 4.25s-6.88 0-8.6.47A2.78 2.78 0 001.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.32a2.78 2.78 0 001.94 1.96c1.72.47 8.6.47 8.6.47s6.88 0 8.6-.47a2.78 2.78 0 001.94-1.96C23 15.6 23 12 23 12zM9.75 15.5v-7l6 3.5-6 3.5z"/></svg></a></div>
+    <p class="foot-note"><span data-i18n="f.rights">All rights reserved</span> © <span id="year">2026</span></p>
+  </div>
+</footer>
+<script src="../assets/js/i18n.js?v=23"></script>
+<script src="../assets/js/data.js?v=13"></script>
+<script src="../assets/js/app.js?v=21"></script>
+<div class="lightbox" id="lightbox" hidden="" role="dialog" aria-modal="true" aria-label="View the full-size image" data-i18n-aria="lb.label">
+  <button class="lb-close" type="button" aria-label="Close" data-i18n-aria="lb.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  <img alt="">
+</div>
+
+
+<script data-goatcounter="https://islamkhattab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

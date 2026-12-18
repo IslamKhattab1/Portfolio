@@ -232,7 +232,7 @@ window.SITE_I18N = {
   /* --- v3: services + projects pages --- */
   'k.eyebrow': { ar: 'الأعمال', en: 'Projects' },
   'k.title': { ar: 'أعمالي', en: 'My work' },
-  'k.lead': { ar: 'تسع لوحات من مشاريع حقيقية. اختر ما يشبه احتياجك.', en: 'Nine dashboards from real projects. Pick the one closest to what you need.' },
+  'k.lead': { ar: 'لوحات من مشاريع حقيقية. اختر ما يشبه احتياجك.', en: 'Dashboards from real projects. Pick the one closest to what you need.' },
   'k.fin': { ar: 'المالية', en: 'Finance' },
   'k.sales': { ar: 'المبيعات', en: 'Sales' },
   'k.pm': { ar: 'إدارة المشاريع', en: 'Project management' },
