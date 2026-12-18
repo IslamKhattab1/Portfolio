@@ -1,4 +1,4 @@
-/* the «ابدأ مشروعك» page: print button, the phone bar, and the two things a
+/* the «ابدأ مشروعك» page: the phone bar, and the two things a
    shared link can carry: ?pkg= to point at a package and ?ref= to say where
    the message came from. */
 (function () {
@@ -31,13 +31,7 @@
     }
   }
 
-  /* 3. print */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-print]') : null;
-    if (b) { window.print(); }
-  });
-
-  /* 4. the phone bar appears after a little scrolling */
+  /* 3. the phone bar appears after a little scrolling */
   var bar = document.getElementById('mobar');
   if (bar) {
     var on = false;

@@ -81,21 +81,6 @@
 .mobar-wa{background:#25d366;color:#fff}
 .mobar-pkg{background:var(--surface);border:1px solid var(--line);color:var(--text)}
 
-/* 9. print: packages, steps, payment and three projects, no chrome */
-@media print{
-  .reveal{opacity:1 !important;transform:none !important;transition:none !important}
-  .site-head,.site-foot,.mobar,.start-actions,.rall,.work-filter,.btn,.rslider-wrap,.faq,.no-print,
-  #reviews,#faq,#deliverables,#close,.trust-strip{display:none !important}
-  .fgrid .fcard:nth-child(n+4){display:none !important}
-  body{background:#fff;color:#000}
-  .section{padding-block:10px !important;border:0 !important;background:#fff !important}
-  .pkg,.step,.pay-card,.dl-item{break-inside:avoid;box-shadow:none;border-color:#ccc}
-  .pkgs,.dl-grid,.pay-grid{grid-template-columns:repeat(2,1fr) !important}
-  .fgrid{grid-template-columns:repeat(3,1fr) !important}
-  .fcard{break-inside:avoid}
-  a[href]::after{content:""}
-}
-
 /* the package chips inside the quote panel */
 .q-pkgs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .q-pkg{position:relative;display:inline-flex}
