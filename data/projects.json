@@ -2640,12 +2640,30 @@
     ],
     "images": [
       {
-        "file": "powerbi-ajwal-compliance.jpg",
+        "file": "powerbi-ajwal-1.jpg",
         "width": 1200,
-        "height": 396,
+        "height": 677,
         "caption": {
-          "ar": "اللوحة: نسبة القبول وساعات العمل وزمن التوصيل والطلبات المقبولة والمرفوضة، ومعدل التحويل من الإشعار إلى الإكمال، والطلبات المسلّمة مقابل المقبولة يومًا بيوم",
-          "en": "The dashboard: acceptance rate, working hours, delivery time, accepted and declined orders, the conversion from notified to completed, and notified against accepted day by day"
+          "ar": "الصفحة الأولى: نسبة القبول وساعات العمل وزمن التوصيل والطلبات المقبولة والمرفوضة، والمندوبون النشطون وغير النشطون يومًا بيوم، ومعدل التحويل من الإشعار إلى الإكمال، وحالة الطلبات، والطلبات المسلّمة مقابل المقبولة، وجدول المندوبين",
+          "en": "Page one: the acceptance rate, working hours and delivery time, accepted and declined orders, active against inactive riders day by day, the conversion from notified to completed, the order status mix, notified against accepted, and the rider table"
+        }
+      },
+      {
+        "file": "powerbi-ajwal-2.jpg",
+        "width": 1200,
+        "height": 677,
+        "caption": {
+          "ar": "الصفحة الثانية: عدد مخالفات الالتزام وأنواعها (عدم الحضور، تسليم وهمي، مشكلة معدات، مشكلة سيارة)، ومتوسط ساعات عمل المندوبين، وعدد المخالفات بحسب التاريخ، وتفصيل كل مخالفة",
+          "en": "Page two: the compliance count and its types (no show, fake delivery, equipment issue, car problems), riders average working hours, compliance cases by date, and each case in detail"
+        }
+      },
+      {
+        "file": "powerbi-ajwal-3.jpg",
+        "width": 1200,
+        "height": 674,
+        "caption": {
+          "ar": "الصفحة الثالثة: نسبة القبول ومدفوعات المنصة والمكتملة والطلبات المكدّسة والمندوبين الذين سلّموها، ومستويات التكرار، والطلبات العادية مقابل المكدّسة، وجدول المندوبين وأعلى المندوبين في الطلبات المكدّسة والمكافآت",
+          "en": "Page three: the acceptance rate, the platform payment, completed orders, stacked orders and the riders who delivered them, the frequency levels, normal against stacked orders, the rider table, and the top riders by stacked orders and by reward"
         }
       }
     ],
