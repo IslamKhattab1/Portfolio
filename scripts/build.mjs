@@ -445,7 +445,9 @@ function startPage(lang) {
     STAT_PROJECTS: String(stats.projects),
     STAT_RATING: Number(stats.average).toFixed(1),
     STAT_REVIEWS: String(stats.reviews),
-    STAT_SAUDI_PCT: String(Math.round((stats.saudi_projects / stats.projects) * 100)),
+    /* the Saudi share is his published figure; the count and the total move
+       independently, so it is stated in stats.json rather than recomputed */
+    STAT_SAUDI_PCT: String(stats.saudi_pct != null ? stats.saudi_pct : Math.round((stats.saudi_projects / stats.projects) * 100)),
     PACKAGES: packages.map((p) => packageCard(p, lang)).join('\n'),
     PKG_CHOICES: packages.map((p) => choiceChip(p, lang)).join('\n'),
     WORK_CARDS: published.slice(0, 3).map((p, i) => workSlide(lang, p, i)).join('\n'),
